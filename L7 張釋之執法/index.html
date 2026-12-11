@@ -3237,15 +3237,17 @@
         <div class="card-header" style="flex-wrap:wrap; gap:10px;">
           <div class="card-title">🎯 7. 習作配合題 ‧ 史記名句活用（習作 P.49）</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="tool-btn" onclick="checkMatchPart2()" style="background:#0284c7; color:#fff; border:none; font-size:14pt;">✔️ 檢查作答</button>
+            <button type="button" id="btnMatchPart2Check" class="tool-btn" onclick="checkMatchPart2()" style="background:#0284c7; color:#fff; border:none; font-size:14pt;">✔️ 檢查作答</button>
+            <button type="button" id="btnMatchPart2Retry" class="tool-btn" onclick="retryMatchPart2()" style="display:none; background:#dc2626; color:#fff; border:none; font-size:14pt; font-weight:bold;">🔁 進行錯題重答</button>
             <button type="button" class="tool-btn" onclick="revealMatchPart2()" style="background:#f59e0b; color:#fff; border:none; font-size:14pt;">💡 顯示答案</button>
-            <button type="button" class="tool-btn" onclick="resetMatchPart2()" style="background:#64748b; color:#fff; border:none; font-size:14pt;">🔄 重新作答</button>
+            <button type="button" id="btnMatchPart2Reset" class="tool-btn" onclick="resetMatchPart2()" style="background:#64748b; color:#fff; border:none; font-size:14pt;">🔄 重新作答</button>
           </div>
         </div>
 
         <div style="padding:16px 20px;">
+          <div id="matchPart2RetryBanner" style="display:none; background:#fef3c7; border:2px solid #f59e0b; border-radius:10px; padding:10px 16px; margin-bottom:14px; font-size:15pt; font-weight:bold; color:#92400e;"></div>
           <p style="font-size:17pt; color:#475569; margin-bottom:14px; line-height:1.6;">
-            📜 請根據各題文意，從下方【《史記》名句小辭典】中選出最適當的名句代號填入括弧中：
+            📜 請根據各題文意，從下方選項中選出最適當的《史記》名句（選項隨機重排，A～D 依序呈現）：
           </p>
 
           <div style="background:#fffbeb; border:2px solid #fcd34d; border-radius:12px; padding:16px; margin-bottom:18px;">
@@ -3254,7 +3256,7 @@
               
   <div style="background:#ffffff; border:1.5px solid #fde047; border-radius:10px; padding:12px 16px;">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-      <div style="font-size:17pt; font-weight:bold; color:#92400e;">(A) 無顏見江東父老</div>
+      <div style="font-size:17pt; font-weight:bold; color:#92400e;">無顏見江東父老</div>
       <button type="button" class="tool-btn" onclick="speakText('無顏見江東父老。意思是：指心懷羞愧，沒臉見自己人。')" style="font-size:12pt; padding:3px 8px;">🔊</button>
     </div>
     <div style="font-size:14.5pt; color:#64748b; margin-top:4px;">📌 釋義：指心懷羞愧，沒臉見自己人。</div>
@@ -3262,7 +3264,7 @@
 
   <div style="background:#ffffff; border:1.5px solid #fde047; border-radius:10px; padding:12px 16px;">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-      <div style="font-size:17pt; font-weight:bold; color:#92400e;">(B) 智者千慮，必有一失</div>
+      <div style="font-size:17pt; font-weight:bold; color:#92400e;">智者千慮，必有一失</div>
       <button type="button" class="tool-btn" onclick="speakText('智者千慮，必有一失。意思是：聰明的人對問題雖然深思熟慮，偶爾也會失誤出錯。')" style="font-size:12pt; padding:3px 8px;">🔊</button>
     </div>
     <div style="font-size:14.5pt; color:#64748b; margin-top:4px;">📌 釋義：聰明的人對問題雖然深思熟慮，偶爾也會失誤出錯。</div>
@@ -3270,7 +3272,7 @@
 
   <div style="background:#ffffff; border:1.5px solid #fde047; border-radius:10px; padding:12px 16px;">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-      <div style="font-size:17pt; font-weight:bold; color:#92400e;">(C) 當斷不斷，反受其亂</div>
+      <div style="font-size:17pt; font-weight:bold; color:#92400e;">當斷不斷，反受其亂</div>
       <button type="button" class="tool-btn" onclick="speakText('當斷不斷，反受其亂。意思是：辦事猶豫不決，反遭受禍害牽累。')" style="font-size:12pt; padding:3px 8px;">🔊</button>
     </div>
     <div style="font-size:14.5pt; color:#64748b; margin-top:4px;">📌 釋義：辦事猶豫不決，反遭受禍害牽累。</div>
@@ -3278,7 +3280,7 @@
 
   <div style="background:#ffffff; border:1.5px solid #fde047; border-radius:10px; padding:12px 16px;">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-      <div style="font-size:17pt; font-weight:bold; color:#92400e;">(D) 忠言逆耳利於行，良藥苦口利於病</div>
+      <div style="font-size:17pt; font-weight:bold; color:#92400e;">忠言逆耳利於行，良藥苦口利於病</div>
       <button type="button" class="tool-btn" onclick="speakText('忠言逆耳利於行，良藥苦口利於病。意思是：有益於人的諫言多令人不悅，能治病的藥物多苦口難嚥。')" style="font-size:12pt; padding:3px 8px;">🔊</button>
     </div>
     <div style="font-size:14.5pt; color:#64748b; margin-top:4px;">📌 釋義：有益於人的諫言多令人不悅，能治病的藥物多苦口難嚥。</div>
@@ -3297,13 +3299,15 @@
         <div class="card-header" style="flex-wrap:wrap; gap:10px;">
           <div class="card-title">📝 大題二：習作 P.46 形音義伸展秀綜合選字填空（共 12 題）</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="tool-btn" onclick="checkMatchPart1()" style="background:#0284c7; color:#fff; border:none; font-size:14pt;">✔️ 檢查作答</button>
+            <button type="button" id="btnMatchPart1Check" class="tool-btn" onclick="checkMatchPart1()" style="background:#0284c7; color:#fff; border:none; font-size:14pt;">✔️ 檢查作答</button>
+            <button type="button" id="btnMatchPart1Retry" class="tool-btn" onclick="retryMatchPart1()" style="display:none; background:#dc2626; color:#fff; border:none; font-size:14pt; font-weight:bold;">🔁 進行錯題重答</button>
             <button type="button" class="tool-btn" onclick="revealMatchPart1()" style="background:#f59e0b; color:#fff; border:none; font-size:14pt;">💡 顯示答案</button>
-            <button type="button" class="tool-btn" onclick="resetMatchPart1()" style="background:#64748b; color:#fff; border:none; font-size:14pt;">🔄 重新作答</button>
+            <button type="button" id="btnMatchPart1Reset" class="tool-btn" onclick="resetMatchPart1()" style="background:#64748b; color:#fff; border:none; font-size:14pt;">🔄 重新作答</button>
           </div>
         </div>
 
         <div style="padding:16px 20px;">
+          <div id="matchPart1RetryBanner" style="display:none; background:#fef3c7; border:2px solid #f59e0b; border-radius:10px; padding:10px 16px; margin-bottom:14px; font-size:15pt; font-weight:bold; color:#92400e;"></div>
           <div id="matchPart1List" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:12px;"></div>
           <div id="matchPart1Result" style="margin-top:16px; font-size:17pt; font-weight:bold;"></div>
         </div>
@@ -3314,12 +3318,14 @@
         <div class="card-header" style="flex-wrap:wrap; gap:10px;">
           <div class="card-title">🧩 大題三：課文事件脈絡排序（起 ➔ 承 ➔ 轉 ➔ 合）</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="tool-btn" onclick="checkL7Seq()" style="background:#10b981; color:#fff; border:none; font-size:14pt;">✔️ 檢查順序</button>
+            <button type="button" id="btnL7SeqCheck" class="tool-btn" onclick="checkL7Seq()" style="background:#10b981; color:#fff; border:none; font-size:14pt;">✔️ 檢查順序</button>
+            <button type="button" id="btnL7SeqRetry" class="tool-btn" onclick="retryL7Seq()" style="display:none; background:#dc2626; color:#fff; border:none; font-size:14pt; font-weight:bold;">🔁 進行錯題重答</button>
             <button type="button" class="tool-btn" onclick="revealL7Seq()" style="background:#f59e0b; color:#fff; border:none; font-size:14pt;">💡 顯示順序</button>
-            <button type="button" class="tool-btn" onclick="resetL7Seq()" style="background:#64748b; color:#fff; border:none; font-size:14pt;">🔄 重新排列</button>
+            <button type="button" id="btnL7SeqReset" class="tool-btn" onclick="resetL7Seq()" style="background:#64748b; color:#fff; border:none; font-size:14pt;">🔄 重新排列</button>
           </div>
         </div>
         <div style="padding:16px 20px;">
+          <div id="l7SeqRetryBanner" style="display:none; background:#fef3c7; border:2px solid #f59e0b; border-radius:10px; padding:10px 16px; margin-bottom:14px; font-size:15pt; font-weight:bold; color:#92400e;"></div>
           <p style="font-size:16.5pt; color:#475569; margin-bottom:14px;">
             📌 請依課文事件發展的先後順序，依序點擊下方四張情節卡片（1 ➔ 2 ➔ 3 ➔ 4）：
           </p>
@@ -3433,7 +3439,7 @@
             <button id="rq_L_btnRetryWrong" class="tool-btn" onclick="startReadingRetryMode('L')" style="background:#f59e0b; color:#fff; border:none; font-size:16pt; padding:12px 30px; font-weight:bold; border-radius:30px; box-shadow:0 4px 12px rgba(245,158,11,0.3);">
               🔁 進行錯題強化練習（針對錯題反覆練習直到全對）
             </button>
-            <button class="tool-btn" onclick="resetReadingQuizFull('L')" style="background:#0284c7; color:#fff; border:none; font-size:16pt; padding:12px 30px; font-weight:bold; border-radius:30px; box-shadow:0 4px 12px rgba(2,132,199,0.3);">
+            <button id="rq_L_btnResetFull" class="tool-btn" onclick="resetReadingQuizFull('L')" style="background:#0284c7; color:#fff; border:none; font-size:16pt; padding:12px 30px; font-weight:bold; border-radius:30px; box-shadow:0 4px 12px rgba(2,132,199,0.3);">
               🔄 重新抽題完整重測（題目與選項全新亂序）
             </button>
           </div>
@@ -3552,7 +3558,7 @@
             <button id="rq_H_btnRetryWrong" class="tool-btn" onclick="startReadingRetryMode('H')" style="background:#f59e0b; color:#fff; border:none; font-size:16pt; padding:12px 30px; font-weight:bold; border-radius:30px; box-shadow:0 4px 12px rgba(245,158,11,0.3);">
               🔁 進行錯題強化練習（針對錯題反覆練習直到全對）
             </button>
-            <button class="tool-btn" onclick="resetReadingQuizFull('H')" style="background:#0284c7; color:#fff; border:none; font-size:16pt; padding:12px 30px; font-weight:bold; border-radius:30px; box-shadow:0 4px 12px rgba(2,132,199,0.3);">
+            <button id="rq_H_btnResetFull" class="tool-btn" onclick="resetReadingQuizFull('H')" style="background:#0284c7; color:#fff; border:none; font-size:16pt; padding:12px 30px; font-weight:bold; border-radius:30px; box-shadow:0 4px 12px rgba(2,132,199,0.3);">
               🔄 重新抽題完整重測（題目與選項全新亂序）
             </button>
           </div>
@@ -3947,7 +3953,7 @@
 // ==========================================
 // 115 國文二上 第七課〈張釋之執法〉專屬核心資料庫
 // ==========================================
-const CURRENT_LESSON_KEY = "115上B3L7";
+const CURRENT_LESSON_KEY = "L7 張釋之執法";
 
 const WORDS1_DATA = [
   {
@@ -5658,68 +5664,191 @@ function toggleSimGroupHint(gIdx) {
 }
 
 // 【Tab 7】習作配合題（P.49 史記名句活用 + P.46 形音義選字填空 + 課文脈絡排序）
-function renderMatchQuestions() {
+const MATCH_PART2_DICT = [
+  { id: 'A', label: '無顏見江東父老' },
+  { id: 'B', label: '智者千慮，必有一失' },
+  { id: 'C', label: '當斷不斷，反受其亂' },
+  { id: 'D', label: '忠言逆耳利於行，良藥苦口利於病' }
+];
+
+let matchPart1State = { startTime: Date.now(), isRetryMode: false, retryRound: 0, mastered: false, lockedCorrect: {}, wrongIndices: [], optionOrders: {} };
+let matchPart2State = { startTime: Date.now(), isRetryMode: false, retryRound: 0, mastered: false, lockedCorrect: {}, wrongIndices: [], optionOrders: {} };
+let l7SeqState = { startTime: Date.now(), isRetryMode: false, retryRound: 0, mastered: false, submitted: false };
+
+function _shuffleArr(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function renderMatchPart1List() {
   const p1 = document.getElementById('matchPart1List');
-  if (p1) {
-    p1.innerHTML = MATCH_DATA_PART1.map((item, idx) => `
-      <div style="background:#fff; border:1.5px solid #e2e8f0; border-radius:10px; padding:12px 14px;">
+  if (!p1) return;
+  p1.innerHTML = MATCH_DATA_PART1.map((item, idx) => {
+    const isLocked = !!matchPart1State.lockedCorrect[idx];
+    const inRetryHidden = matchPart1State.isRetryMode && isLocked;
+    if (!matchPart1State.optionOrders[idx]) {
+      matchPart1State.optionOrders[idx] = _shuffleArr(item.options);
+    }
+    const opts = matchPart1State.optionOrders[idx];
+    return `
+      <div id="matchPart1Card_${idx}" style="background:${isLocked ? '#f0fdf4' : '#fff'}; border:1.5px solid ${isLocked ? '#86efac' : '#e2e8f0'}; border-radius:10px; padding:12px 14px; ${inRetryHidden ? 'opacity:0.72;' : ''}">
         <div style="font-size:16.5pt; color:#1e293b; margin-bottom:8px; line-height:1.7;">
           <strong>${idx + 1}.</strong> ${item.stem.replace('（　　）', `
-            <select id="matchPart1Select_${idx}" style="font-size:16pt; padding:2px 8px; border:2px solid #0284c7; border-radius:6px; font-weight:bold; color:#0284c7;">
+            <select id="matchPart1Select_${idx}" ${isLocked ? 'disabled' : ''} style="font-size:16pt; padding:2px 8px; border:2px solid ${isLocked ? '#16a34a' : '#0284c7'}; border-radius:6px; font-weight:bold; color:${isLocked ? '#15803d' : '#0284c7'}; background:${isLocked ? '#dcfce7' : '#fff'};">
               <option value="">--請選擇--</option>
-              ${item.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+              ${opts.map(opt => `<option value="${opt}" ${isLocked && opt === item.ans ? 'selected' : ''}>${opt}</option>`).join('')}
             </select>
           `)}
         </div>
-        <div id="matchPart1Feedback_${idx}" style="font-size:14pt; font-weight:bold; display:none;"></div>
+        <div id="matchPart1Feedback_${idx}" style="font-size:14pt; font-weight:bold; color:${isLocked ? '#15803d' : ''}; display:${isLocked ? 'block' : 'none'};">${isLocked ? '✅ 已答對鎖定' : ''}</div>
       </div>
-    `).join('');
-  }
+    `;
+  }).join('');
+}
 
+function renderMatchPart2List() {
   const p2 = document.getElementById('matchPart2List');
-  if (p2) {
-    p2.innerHTML = MATCH_DATA_PART2.map((item, idx) => `
-      <div style="background:#fff; border:1.5px solid #fde047; border-radius:10px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+  if (!p2) return;
+  const letters = ['A', 'B', 'C', 'D'];
+  p2.innerHTML = MATCH_DATA_PART2.map((item, idx) => {
+    const isLocked = !!matchPart2State.lockedCorrect[idx];
+    if (!matchPart2State.optionOrders[idx]) {
+      matchPart2State.optionOrders[idx] = _shuffleArr(MATCH_PART2_DICT);
+    }
+    const opts = matchPart2State.optionOrders[idx];
+    return `
+      <div id="matchPart2Card_${idx}" style="background:${isLocked ? '#f0fdf4' : '#fff'}; border:1.5px solid ${isLocked ? '#86efac' : '#fde047'}; border-radius:10px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; ${matchPart2State.isRetryMode && isLocked ? 'opacity:0.72;' : ''}">
         <div style="font-size:17.5pt; color:#1e293b; flex:1; min-width:280px; line-height:1.7;">
           <strong>${idx + 1}.</strong> ${item.stem}
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <button type="button" class="tool-btn" onclick="speakText('${item.stem.replace(/（　+）/g, '什麼').replace(/'/g, '')}')" style="font-size:13pt; padding:4px 8px;">🔊</button>
-          <select id="matchPart2Select_${idx}" style="font-size:15.5pt; padding:6px 12px; border:2px solid #f59e0b; border-radius:8px; font-weight:bold; color:#92400e;">
+          <select id="matchPart2Select_${idx}" ${isLocked ? 'disabled' : ''} style="font-size:15.5pt; padding:6px 12px; border:2px solid ${isLocked ? '#16a34a' : '#f59e0b'}; border-radius:8px; font-weight:bold; color:${isLocked ? '#15803d' : '#92400e'}; background:${isLocked ? '#dcfce7' : '#fff'};">
             <option value="">-- 請選名句 --</option>
-            <option value="A">(A) 無顏見江東父老</option>
-            <option value="B">(B) 智者千慮，必有一失</option>
-            <option value="C">(C) 當斷不斷，反受其亂</option>
-            <option value="D">(D) 忠言逆耳利於行，良藥苦口利於病</option>
+            ${opts.map((opt, oIdx) => `<option value="${opt.id}" ${isLocked && opt.id === item.ans ? 'selected' : ''}>(${letters[oIdx]}) ${opt.label}</option>`).join('')}
           </select>
-          <span id="matchPart2Feedback_${idx}" style="font-size:15pt; font-weight:bold;"></span>
+          <span id="matchPart2Feedback_${idx}" style="font-size:15pt; font-weight:bold; color:${isLocked ? '#15803d' : ''};">${isLocked ? '✅ 已答對鎖定' : ''}</span>
         </div>
       </div>
-    `).join('');
+    `;
+  }).join('');
+}
+
+function updateMatchResetLockUI(partNum, locked) {
+  const btn = document.getElementById(partNum === 1 ? 'btnMatchPart1Reset' : 'btnMatchPart2Reset');
+  if (!btn) return;
+  if (locked) {
+    btn.style.background = '#cbd5e1';
+    btn.style.color = '#475569';
+    btn.textContent = '🔒 完成錯題重答後解鎖新一輪';
+  } else {
+    btn.style.background = '#64748b';
+    btn.style.color = '#fff';
+    btn.textContent = '🔄 開始新一輪練習';
   }
 }
 
+function renderMatchQuestions() {
+  matchPart1State = { startTime: Date.now(), isRetryMode: false, retryRound: 0, mastered: false, lockedCorrect: {}, wrongIndices: [], optionOrders: {} };
+  matchPart2State = { startTime: Date.now(), isRetryMode: false, retryRound: 0, mastered: false, lockedCorrect: {}, wrongIndices: [], optionOrders: {} };
+  renderMatchPart1List();
+  renderMatchPart2List();
+  ['btnMatchPart1Retry', 'btnMatchPart2Retry'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+  ['matchPart1RetryBanner', 'matchPart2RetryBanner'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+  updateMatchResetLockUI(1, false);
+  updateMatchResetLockUI(2, false);
+}
+
 function checkMatchPart1() {
-  let correct = 0;
-  MATCH_DATA_PART1.forEach((item, idx) => {
+  let wrongIndices = [];
+  let wrongLabels = [];
+  const targetIndices = matchPart1State.isRetryMode
+    ? matchPart1State.wrongIndices
+    : MATCH_DATA_PART1.map((_, idx) => idx);
+
+  targetIndices.forEach(idx => {
+    const item = MATCH_DATA_PART1[idx];
     const sel = document.getElementById('matchPart1Select_' + idx);
     const fb = document.getElementById('matchPart1Feedback_' + idx);
     if (!sel || !fb) return;
     fb.style.display = 'block';
     if (sel.value === item.ans) {
-      correct++;
+      matchPart1State.lockedCorrect[idx] = true;
+      sel.disabled = true;
+      sel.style.borderColor = '#16a34a';
+      sel.style.background = '#dcfce7';
+      sel.style.color = '#15803d';
       fb.style.color = '#15803d';
-      fb.innerText = '✅ 正確！';
+      fb.innerText = '✅ 正確！已鎖定';
     } else {
+      wrongIndices.push(idx);
+      wrongLabels.push(`第${idx + 1}題`);
       fb.style.color = '#b91c1c';
-      fb.innerText = '❌ 需訂正（正解：' + item.ans + '）';
+      fb.innerText = '❌ 尚未正確，請透過「🔁 進行錯題重答」再練！';
     }
   });
+
+  const total = MATCH_DATA_PART1.length;
+  const totalCorrect = Object.keys(matchPart1State.lockedCorrect).length;
+  const durationSec = Math.max(1, Math.round((Date.now() - matchPart1State.startTime) / 1000));
   const res = document.getElementById('matchPart1Result');
-  if (res) {
-    res.style.color = correct === MATCH_DATA_PART1.length ? '#15803d' : '#0369a1';
-    res.innerText = `🎉 檢查結果：答對 ${correct} / ${MATCH_DATA_PART1.length} 題（得分：${Math.round((correct / MATCH_DATA_PART1.length) * 100)} 分）`;
+  const retryBtn = document.getElementById('btnMatchPart1Retry');
+  const banner = document.getElementById('matchPart1RetryBanner');
+
+  let quizStatus = '';
+  let noteText = '';
+  if (wrongIndices.length === 0) {
+    quizStatus = matchPart1State.isRetryMode ? '錯題全對精熟' : '首次即滿分';
+    noteText = matchPart1State.isRetryMode ? `錯題訂正第${matchPart1State.retryRound}輪後全對精熟` : '習作P.46一次全對';
+    matchPart1State.mastered = true;
+    matchPart1State.isRetryMode = false;
+    matchPart1State.wrongIndices = [];
+    if (retryBtn) retryBtn.style.display = 'none';
+    if (banner) banner.style.display = 'none';
+    updateMatchResetLockUI(1, false);
+    if (res) {
+      res.style.color = '#15803d';
+      res.innerText = `🎉 太棒了！全部 ${total} 題皆已答對（得分：100 分 ‧ 狀態：${quizStatus}），已自動登錄至成績庫，現可進行新一輪練習！`;
+    }
+  } else {
+    quizStatus = matchPart1State.isRetryMode ? `錯題重答中(剩${wrongIndices.length}題)` : '初測待訂正';
+    noteText = matchPart1State.isRetryMode ? `第${matchPart1State.retryRound}輪錯題訂正(剩${wrongIndices.length}題)` : '習作P.46初測完成';
+    matchPart1State.mastered = false;
+    matchPart1State.wrongIndices = wrongIndices;
+    if (retryBtn) {
+      retryBtn.style.display = 'inline-block';
+      retryBtn.textContent = `🔁 進行錯題重答（共 ${wrongIndices.length} 題，直到全對）`;
+    }
+    updateMatchResetLockUI(1, true);
+    if (res) {
+      res.style.color = '#b91c1c';
+      res.innerText = `⚠️ 目前答對 ${totalCorrect} / ${total} 題（尚餘 ${wrongIndices.length} 題需訂正，狀態：${quizStatus}）。請點「🔁 進行錯題重答」直到全對後，才可開始新一輪！`;
+    }
   }
+  sendAssessmentRecord('習作 P.46 ‧ 形音義選字填空（共 12 題）', totalCorrect, total, wrongLabels, durationSec, noteText, null, quizStatus);
+}
+
+function retryMatchPart1() {
+  if (!matchPart1State.wrongIndices || matchPart1State.wrongIndices.length === 0) return;
+  matchPart1State.isRetryMode = true;
+  matchPart1State.retryRound = (matchPart1State.retryRound || 0) + 1;
+  matchPart1State.wrongIndices.forEach(idx => {
+    matchPart1State.optionOrders[idx] = _shuffleArr(MATCH_DATA_PART1[idx].options);
+  });
+  renderMatchPart1List();
+  const banner = document.getElementById('matchPart1RetryBanner');
+  if (banner) {
+    banner.style.display = 'block';
+    banner.innerText = `🔁 錯題循環重答中（第 ${matchPart1State.retryRound} 輪訂正・尚有 ${matchPart1State.wrongIndices.length} 題，全部答對後即可解鎖新一輪練習！）`;
+  }
+  const retryBtn = document.getElementById('btnMatchPart1Retry');
+  if (retryBtn) retryBtn.style.display = 'none';
+  const res = document.getElementById('matchPart1Result');
+  if (res) res.innerText = '';
 }
 
 function revealMatchPart1() {
@@ -5735,67 +5864,167 @@ function revealMatchPart1() {
 }
 
 function resetMatchPart1() {
-  MATCH_DATA_PART1.forEach((_, idx) => {
-    const sel = document.getElementById('matchPart1Select_' + idx);
-    const fb = document.getElementById('matchPart1Feedback_' + idx);
-    if (sel) sel.value = '';
-    if (fb) fb.style.display = 'none';
-  });
+  if (!matchPart1State.mastered && Object.keys(matchPart1State.lockedCorrect).length > 0 || (matchPart1State.wrongIndices && matchPart1State.wrongIndices.length > 0 && !matchPart1State.mastered)) {
+    if (matchPart1State.wrongIndices && matchPart1State.wrongIndices.length > 0) {
+      alert(`🔒 尚有 ${matchPart1State.wrongIndices.length} 題錯題未訂正完成！請先點擊「🔁 進行錯題重答」直到全對精熟，再開始新一輪練習。`);
+      return;
+    }
+  }
+  matchPart1State = { startTime: Date.now(), isRetryMode: false, retryRound: 0, mastered: false, lockedCorrect: {}, wrongIndices: [], optionOrders: {} };
+  renderMatchPart1List();
+  const retryBtn = document.getElementById('btnMatchPart1Retry');
+  if (retryBtn) retryBtn.style.display = 'none';
+  const banner = document.getElementById('matchPart1RetryBanner');
+  if (banner) banner.style.display = 'none';
   const res = document.getElementById('matchPart1Result');
   if (res) res.innerText = '';
+  updateMatchResetLockUI(1, false);
 }
 
 function checkMatchPart2() {
-  let correct = 0;
-  MATCH_DATA_PART2.forEach((item, idx) => {
+  let wrongIndices = [];
+  let wrongLabels = [];
+  const targetIndices = matchPart2State.isRetryMode
+    ? matchPart2State.wrongIndices
+    : MATCH_DATA_PART2.map((_, idx) => idx);
+
+  targetIndices.forEach(idx => {
+    const item = MATCH_DATA_PART2[idx];
     const sel = document.getElementById('matchPart2Select_' + idx);
     const fb = document.getElementById('matchPart2Feedback_' + idx);
     if (!sel || !fb) return;
     if (sel.value === item.ans) {
-      correct++;
+      matchPart2State.lockedCorrect[idx] = true;
+      sel.disabled = true;
+      sel.style.borderColor = '#16a34a';
+      sel.style.background = '#dcfce7';
+      sel.style.color = '#15803d';
       fb.style.color = '#15803d';
-      fb.innerText = '✅ 正確！';
+      fb.innerText = '✅ 正確！已鎖定';
     } else {
+      wrongIndices.push(idx);
+      wrongLabels.push(`第${idx + 1}題`);
       fb.style.color = '#b91c1c';
-      fb.innerText = '❌ 正解：(' + item.ans + ') ' + item.label;
+      fb.innerText = '❌ 尚未正確，請進行錯題重答';
     }
   });
+
+  const total = MATCH_DATA_PART2.length;
+  const totalCorrect = Object.keys(matchPart2State.lockedCorrect).length;
+  const durationSec = Math.max(1, Math.round((Date.now() - matchPart2State.startTime) / 1000));
   const res = document.getElementById('matchPart2Result');
-  if (res) {
-    const score = Math.round((correct / MATCH_DATA_PART2.length) * 100);
-    res.style.color = correct === MATCH_DATA_PART2.length ? '#15803d' : '#92400e';
-    res.innerText = `🎉 史記名句活用檢查結果：答對 ${correct} / ${MATCH_DATA_PART2.length} 題（得分：${score} 分）`;
+  const retryBtn = document.getElementById('btnMatchPart2Retry');
+  const banner = document.getElementById('matchPart2RetryBanner');
+
+  let quizStatus = '';
+  let noteText = '';
+  if (wrongIndices.length === 0) {
+    quizStatus = matchPart2State.isRetryMode ? '錯題全對精熟' : '首次即滿分';
+    noteText = matchPart2State.isRetryMode ? `史記名句訂正第${matchPart2State.retryRound}輪後全對精熟` : '史記名句一次全對';
+    matchPart2State.mastered = true;
+    matchPart2State.isRetryMode = false;
+    matchPart2State.wrongIndices = [];
+    if (retryBtn) retryBtn.style.display = 'none';
+    if (banner) banner.style.display = 'none';
+    updateMatchResetLockUI(2, false);
+    if (res) {
+      res.style.color = '#15803d';
+      res.innerText = `🎉 史記名句活用全數答對（${total}/${total} ‧ 100 分 ‧ 狀態：${quizStatus}），已自動登錄至成績庫，現可進行新一輪練習！`;
+    }
+  } else {
+    quizStatus = matchPart2State.isRetryMode ? `錯題重答中(剩${wrongIndices.length}題)` : '初測待訂正';
+    noteText = matchPart2State.isRetryMode ? `史記名句第${matchPart2State.retryRound}輪訂正(剩${wrongIndices.length}題)` : '史記名句初測完成';
+    matchPart2State.mastered = false;
+    matchPart2State.wrongIndices = wrongIndices;
+    if (retryBtn) {
+      retryBtn.style.display = 'inline-block';
+      retryBtn.textContent = `🔁 進行錯題重答（共 ${wrongIndices.length} 題，直到全對）`;
+    }
+    updateMatchResetLockUI(2, true);
+    if (res) {
+      res.style.color = '#b91c1c';
+      res.innerText = `⚠️ 目前答對 ${totalCorrect} / ${total} 題（尚餘 ${wrongIndices.length} 題需訂正，狀態：${quizStatus}）。請點「🔁 進行錯題重答」直到全對後，才可開始新一輪！`;
+    }
   }
+  sendAssessmentRecord('習作 P.49 ‧ 史記名句活用（共 4 題）', totalCorrect, total, wrongLabels, durationSec, noteText, null, quizStatus);
+}
+
+function retryMatchPart2() {
+  if (!matchPart2State.wrongIndices || matchPart2State.wrongIndices.length === 0) return;
+  matchPart2State.isRetryMode = true;
+  matchPart2State.retryRound = (matchPart2State.retryRound || 0) + 1;
+  // 重新亂序選項，且 A～D 字母依序重新標示
+  matchPart2State.wrongIndices.forEach(idx => {
+    matchPart2State.optionOrders[idx] = _shuffleArr(MATCH_PART2_DICT);
+  });
+  renderMatchPart2List();
+  const banner = document.getElementById('matchPart2RetryBanner');
+  if (banner) {
+    banner.style.display = 'block';
+    banner.innerText = `🔁 錯題循環重答中（第 ${matchPart2State.retryRound} 輪訂正・選項已重新洗牌並依序編排 A～D，尚有 ${matchPart2State.wrongIndices.length} 題！）`;
+  }
+  const retryBtn = document.getElementById('btnMatchPart2Retry');
+  if (retryBtn) retryBtn.style.display = 'none';
+  const res = document.getElementById('matchPart2Result');
+  if (res) res.innerText = '';
 }
 
 function revealMatchPart2() {
+  const letters = ['A', 'B', 'C', 'D'];
   MATCH_DATA_PART2.forEach((item, idx) => {
     const sel = document.getElementById('matchPart2Select_' + idx);
     const fb = document.getElementById('matchPart2Feedback_' + idx);
     if (!sel || !fb) return;
     sel.value = item.ans;
+    const opts = matchPart2State.optionOrders[idx] || MATCH_PART2_DICT;
+    const visIdx = opts.findIndex(o => o.id === item.ans);
+    const visLetter = visIdx >= 0 ? letters[visIdx] : item.ans;
     fb.style.color = '#15803d';
-    fb.innerText = '💡 正解：(' + item.ans + ') ' + item.label;
+    fb.innerText = '💡 正解：(' + visLetter + ') ' + item.label;
   });
 }
 
 function resetMatchPart2() {
-  MATCH_DATA_PART2.forEach((_, idx) => {
-    const sel = document.getElementById('matchPart2Select_' + idx);
-    const fb = document.getElementById('matchPart2Feedback_' + idx);
-    if (sel) sel.value = '';
-    if (fb) fb.innerText = '';
-  });
+  if (matchPart2State.wrongIndices && matchPart2State.wrongIndices.length > 0 && !matchPart2State.mastered) {
+    alert(`🔒 尚有 ${matchPart2State.wrongIndices.length} 題錯題未訂正完成！請先點擊「🔁 進行錯題重答」直到全對精熟，再開始新一輪練習。`);
+    return;
+  }
+  matchPart2State = { startTime: Date.now(), isRetryMode: false, retryRound: 0, mastered: false, lockedCorrect: {}, wrongIndices: [], optionOrders: {} };
+  renderMatchPart2List();
+  const retryBtn = document.getElementById('btnMatchPart2Retry');
+  if (retryBtn) retryBtn.style.display = 'none';
+  const banner = document.getElementById('matchPart2RetryBanner');
+  if (banner) banner.style.display = 'none';
   const res = document.getElementById('matchPart2Result');
   if (res) res.innerText = '';
+  updateMatchResetLockUI(2, false);
 }
 
 // L7 課文脈絡排序互動
 let l7SeqPicked = [];
 let l7SeqShuffled = [];
+function updateL7SeqResetLockUI(locked) {
+  const btn = document.getElementById('btnL7SeqReset');
+  if (!btn) return;
+  if (locked) {
+    btn.style.background = '#cbd5e1';
+    btn.style.color = '#475569';
+    btn.textContent = '🔒 排對後解鎖新一輪';
+  } else {
+    btn.style.background = '#64748b';
+    btn.style.color = '#fff';
+    btn.textContent = '🔄 開始新一輪排列';
+  }
+}
 function initL7Seq() {
   l7SeqPicked = [];
   l7SeqShuffled = [...SEQ_DATA].sort(() => Math.random() - 0.5);
+  l7SeqState = { startTime: Date.now(), isRetryMode: false, retryRound: 0, mastered: false, submitted: false };
+  const retryBtn = document.getElementById('btnL7SeqRetry');
+  if (retryBtn) retryBtn.style.display = 'none';
+  const banner = document.getElementById('l7SeqRetryBanner');
+  if (banner) banner.style.display = 'none';
+  updateL7SeqResetLockUI(false);
   renderL7Seq();
 }
 function renderL7Seq() {
@@ -5835,14 +6064,53 @@ function checkL7Seq() {
     return;
   }
   const correctOrder = [...SEQ_DATA].sort((a, b) => a.originalOrder - b.originalOrder).map(x => x.id);
-  const ok = l7SeqPicked.every((id, i) => id === correctOrder[i]);
+  let matchedCount = 0;
+  const wrongTags = [];
+  l7SeqPicked.forEach((id, i) => {
+    if (id === correctOrder[i]) matchedCount++;
+    else wrongTags.push(`位置${i + 1}`);
+  });
+  const ok = (matchedCount === correctOrder.length);
+  const durationSec = Math.max(1, Math.round((Date.now() - l7SeqState.startTime) / 1000));
+  const retryBtn = document.getElementById('btnL7SeqRetry');
+  const banner = document.getElementById('l7SeqRetryBanner');
+  l7SeqState.submitted = true;
+
   if (ok) {
+    const statusVal = l7SeqState.isRetryMode ? '錯題全對精熟' : '首次即滿分';
+    l7SeqState.mastered = true;
+    l7SeqState.isRetryMode = false;
+    if (retryBtn) retryBtn.style.display = 'none';
+    if (banner) banner.style.display = 'none';
+    updateL7SeqResetLockUI(false);
     fb.style.color = '#15803d';
-    fb.textContent = '🎉 完全正確！事件脈絡為：乙（事件緣起）➔ 丁（依法審判）➔ 甲（文帝震怒）➔ 丙（據理力爭與認同）';
+    fb.textContent = `🎉 完全正確！事件脈絡為：乙（事件緣起）➔ 丁（依法審判）➔ 甲（文帝震怒）➔ 丙（據理力爭與認同）｜狀態：${statusVal}，已登錄成績庫！`;
+    sendAssessmentRecord('課文順序 ‧ 情節脈絡排序（共 4 段）', 4, 4, [], durationSec, statusVal === '錯題全對精熟' ? '課文順序錯題重答精熟' : '課文順序一次排對', null, statusVal);
   } else {
+    const statusVal = l7SeqState.isRetryMode ? `錯題重答中(剩${wrongTags.length}題)` : '初測待訂正';
+    l7SeqState.mastered = false;
+    if (retryBtn) retryBtn.style.display = 'inline-block';
+    updateL7SeqResetLockUI(true);
     fb.style.color = '#b91c1c';
-    fb.textContent = '❌ 順序再想一想喔！提示：先從中渭橋驚馬開始，再審判罰金、文帝發怒，最後張釋之據理力爭。';
+    fb.textContent = `❌ 本次排對 ${matchedCount} / 4 個順序（狀態：${statusVal}）！提示：先從中渭橋驚馬開始，再審判罰金、文帝發怒，最後張釋之據理力爭。請點擊「🔁 進行錯題重答」直到全對！`;
+    sendAssessmentRecord('課文順序 ‧ 情節脈絡排序（共 4 段）', matchedCount, 4, wrongTags, durationSec, l7SeqState.isRetryMode ? `課文順序第${l7SeqState.retryRound}輪重答` : '課文順序初測完成', null, statusVal);
   }
+}
+function retryL7Seq() {
+  l7SeqState.isRetryMode = true;
+  l7SeqState.retryRound = (l7SeqState.retryRound || 0) + 1;
+  l7SeqPicked = [];
+  l7SeqShuffled = [...SEQ_DATA].sort(() => Math.random() - 0.5);
+  renderL7Seq();
+  const banner = document.getElementById('l7SeqRetryBanner');
+  if (banner) {
+    banner.style.display = 'block';
+    banner.textContent = `🔁 錯題循環重答中（第 ${l7SeqState.retryRound} 輪訂正・請依「起 ➔ 承 ➔ 轉 ➔ 合」重新點選 4 張卡片，排對後即可解鎖新一輪！）`;
+  }
+  const retryBtn = document.getElementById('btnL7SeqRetry');
+  if (retryBtn) retryBtn.style.display = 'none';
+  const fb = document.getElementById('l7SeqFeedback');
+  if (fb) fb.textContent = '';
 }
 function revealL7Seq() {
   l7SeqPicked = [...SEQ_DATA].sort((a, b) => a.originalOrder - b.originalOrder).map(x => x.id);
@@ -5854,6 +6122,10 @@ function revealL7Seq() {
   }
 }
 function resetL7Seq() {
+  if (l7SeqState.submitted && !l7SeqState.mastered) {
+    alert('🔒 尚有課文順序錯誤尚未訂正！請先點擊「🔁 進行錯題重答」直到全部排對，再開始新一輪練習。');
+    return;
+  }
   const fb = document.getElementById('l7SeqFeedback');
   if (fb) fb.textContent = '';
   initL7Seq();
@@ -9311,10 +9583,17 @@ function startW2Quiz(subKey) {
     const bank = UNIT_QUIZ_BANKS[subKey];
     if (!bank) return;
     const shuffledOrder = [...Array(bank.questions.length).keys()].sort(() => Math.random() - 0.5);
+    const optionShuffles = {};
+    bank.questions.forEach((q, idx) => {
+      if (q && Array.isArray(q.options) && (q.type === 'choice_img' || q.type === 'choice_audio' || q.type === 'choice_fill')) {
+        optionShuffles[idx] = shuffleOptionsRelabelABCD(q.options, q.ans);
+      }
+    });
     unitQuizStates[subKey] = {
       started: true,
       curIdx: 0,
       order: shuffledOrder,
+      optionShuffles: optionShuffles,
       answers: {},
       zhuyinDrafts: {},
       activeCharSlot: {},
@@ -9324,9 +9603,24 @@ function startW2Quiz(subKey) {
       audioFinished: {},
       startTime: Date.now(),
       submitted: false,
+      isRetryMode: false,
+      retryRound: 0,
+      isRetryCompleted: false,
+      mastered: false,
+      originalScore: null,
+      parentState: null,
       lastResult: null
     };
     renderActiveW2Quiz(subKey);
+  }
+
+  function requestNewW2Round(subKey) {
+    const st = unitQuizStates[subKey];
+    if (st && ((st.submitted && !st.mastered) || st.isRetryMode)) {
+      alert('🔒 本單元尚有錯題未訂正完成！請先點擊「🔁 進行錯題重答」，將所有錯題答對至 100% 精熟後，才可開始新一輪練習。');
+      return;
+    }
+    startW2Quiz(subKey);
   }
 
   // 5. 渲染作答中題目
@@ -9373,12 +9667,15 @@ function startW2Quiz(subKey) {
     const total = st.order.length;
     const qRealIdx = st.order[st.curIdx];
     const qObj = bank.questions[qRealIdx];
+    const effQ = (st.optionShuffles && st.optionShuffles[qRealIdx])
+      ? Object.assign({}, qObj, { options: st.optionShuffles[qRealIdx].options, ans: st.optionShuffles[qRealIdx].ans })
+      : qObj;
     const selectedAns = st.answers[qRealIdx];
 
         // 依題型決定上方標籤，避免提早洩漏答案
     let typeBadge = '';
     if (st.isRetryMode) {
-      typeBadge = `<span style="font-size:13pt; color:#b91c1c; background:#fee2e2; border:1.5px solid #fca5a5; padding:3px 12px; border-radius:20px; font-weight:bold;">🎯 錯題重點加強練習模式（共 ${total} 題）</span>`;
+      typeBadge = `<span style="font-size:13pt; color:#92400e; background:#fef3c7; border:1.5px solid #f59e0b; padding:3px 12px; border-radius:20px; font-weight:bold;">🔁 錯題循環重答中（第 ${st.retryRound || 1} 輪・共 ${total} 題，答對為止）</span>`;
     } else if (subKey === 'sim_zhuyin') {
       typeBadge = '<span style="font-size:13pt; color:#0284c7; background:#e0f2fe; padding:3px 12px; border-radius:6px; font-weight:bold;">⌨️ 題型一：看詞寫注音</span>';
     } else if (subKey === 'sim_write') {
@@ -9433,7 +9730,7 @@ function startW2Quiz(subKey) {
           <div style="display:flex; align-items:center; gap:10px;">
             ${typeBadge}
             <span style="font-size:14pt; color:#64748b; font-weight:bold;">第 ${st.curIdx + 1} / ${total} 題</span>
-            <button type="button" class="tool-btn" onclick="startW2Quiz('${subKey}')" style="font-size:12pt; padding:4px 10px;">🎲 洗牌</button>
+            <button type="button" class="tool-btn" onclick="requestNewW2Round('${subKey}')" style="font-size:12pt; padding:4px 10px;">🎲 洗牌</button>
           </div>
         </div>
     `;
@@ -9461,7 +9758,7 @@ function startW2Quiz(subKey) {
           </div>
           <div style="font-size:15pt; color:#475569; margin-bottom:12px;">${qObj.q}</div>
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
-            ${qObj.options.map((opt, oIdx) => {
+            ${effQ.options.map((opt, oIdx) => {
               const isSelected = (selectedAns === oIdx);
               return `
                 <button type="button"
@@ -9490,7 +9787,7 @@ function startW2Quiz(subKey) {
             </button>
           </div>
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
-            ${qObj.options.map((opt, oIdx) => {
+            ${effQ.options.map((opt, oIdx) => {
               const isSelected = (selectedAns === oIdx);
               return `
                 <button type="button"
@@ -9671,7 +9968,7 @@ function startW2Quiz(subKey) {
         </div>
 
         <div class="unit-opt-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-bottom:20px;">
-          ${qObj.options.map((optText, oIdx) => {
+          ${effQ.options.map((optText, oIdx) => {
             const isPicked = (selectedAns === oIdx);
             return `<button type="button" class="unit-opt-btn ${isPicked ? 'selected' : ''}" onclick="selectW2ChoiceOpt('${subKey}', ${qRealIdx}, ${oIdx})" style="font-size:18pt; padding:14px; text-align:center;">${optText}</button>`;
           }).join('')}
@@ -10312,10 +10609,11 @@ function startW2Quiz(subKey) {
 
     // 1. 選擇題型 (choice_audio, choice_img, choice_fill)
     if (qObj.type === 'choice_audio' || qObj.type === 'choice_img' || qObj.type === 'choice_fill') {
+      const effQ = (st.optionShuffles && st.optionShuffles[qRealIdx]) ? st.optionShuffles[qRealIdx] : qObj;
       const uAns = st.answers[qRealIdx];
-      isCorrect = (uAns === qObj.ans);
-      userAnsText = (uAns !== undefined && qObj.options && qObj.options[uAns] !== undefined) ? qObj.options[uAns] : '未選答';
-      correctAnsText = (qObj.options && qObj.options[qObj.ans] !== undefined) ? qObj.options[qObj.ans] : '';
+      isCorrect = (uAns === effQ.ans);
+      userAnsText = (uAns !== undefined && effQ.options && effQ.options[uAns] !== undefined) ? effQ.options[uAns] : '未選答';
+      correctAnsText = (effQ.options && effQ.options[effQ.ans] !== undefined) ? effQ.options[effQ.ans] : '';
     }
     // 2. 積木選字題型 (puzzle)
     else if (qObj.type === 'puzzle') {
@@ -10488,14 +10786,15 @@ function startW2Quiz(subKey) {
     const st = unitQuizStates[subKey];
     const shortName = getModuleShortName(subKey, bank);
 
-    // 🌟 特教精熟原則：若為錯題加強練習完成，直接就地更新原紀錄，不新增零碎題數紀錄！
+    // 🌟 特教精熟原則：若為錯題加強練習完成，更新本機累積清單（僅全對精熟時覆寫，或標記重答狀態）
     if (st && st.isRetryCompleted) {
       const existingIdx = sessionQuizRecords.findIndex(r => r.subKey === subKey);
       if (existingIdx !== -1) {
         const targetRec = sessionQuizRecords[existingIdx];
         targetRec.correctCount = total;
         targetRec.score = 100;
-        targetRec.title = targetRec.title.replace(/（第 d+ 次）/, '') + '（錯題已訂正全對 100分）';
+        targetRec.quizStatus = '錯題全對精熟';
+        targetRec.title = targetRec.title.replace(/（第 \d+ 次）/, '') + '（錯題已訂正全對 100分）';
         targetRec.note = customNote || `初測 ${st.originalScore}分 ➔ 錯題已加強練習，訂正全對通過！(100% 精熟)`;
         if (st.hwCanvases) {
           targetRec.hwCanvases = JSON.parse(JSON.stringify(st.hwCanvases));
@@ -10512,6 +10811,11 @@ function startW2Quiz(subKey) {
       }
     }
 
+    const scoreNum = Math.round((correctCount / total) * 100);
+    const derivedStatus = (st && st.retryRemainingIndices && st.retryRemainingIndices.length > 0)
+      ? `錯題重答中(剩${st.retryRemainingIndices.length}題)`
+      : (scoreNum >= 100 ? (st && st.isRetryCompleted ? '錯題全對精熟' : '首次即滿分') : '初測待訂正');
+
     const record = {
       id: Date.now(),
       subKey: subKey,
@@ -10520,7 +10824,8 @@ function startW2Quiz(subKey) {
       shortName: shortName,
       correctCount: correctCount,
       total: total,
-      score: Math.round((correctCount / total) * 100),
+      score: scoreNum,
+      quizStatus: derivedStatus,
       durationSec: durationSec,
       timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
       date: getTodayDateStr(),
@@ -10648,31 +10953,114 @@ function startW2Quiz(subKey) {
       return;
     }
 
+    // 非手寫題：若正處於錯題循環重答模式，檢查並合併回原始全卷狀態
+    if (st.isRetryMode && st.parentState) {
+      const stillWrongIndices = [];
+      st.order.forEach(rIdx => {
+        const res = evaluateQuestionResult(subKey, rIdx);
+        if (st.optionShuffles && st.optionShuffles[rIdx]) {
+          st.parentState.optionShuffles[rIdx] = st.optionShuffles[rIdx];
+        }
+        if (st.answers[rIdx] !== undefined) st.parentState.answers[rIdx] = st.answers[rIdx];
+        if (st.zhuyinDrafts && st.zhuyinDrafts[rIdx]) st.parentState.zhuyinDrafts[rIdx] = JSON.parse(JSON.stringify(st.zhuyinDrafts[rIdx]));
+        if (st.puzzleProgress && st.puzzleProgress[rIdx]) st.parentState.puzzleProgress[rIdx] = [...st.puzzleProgress[rIdx]];
+        if (!res.isCorrect) {
+          stillWrongIndices.push(rIdx);
+        }
+      });
+
+      const pSt = st.parentState;
+      const parentTotal = pSt.order.length;
+      if (stillWrongIndices.length === 0) {
+        // 所有錯題皆已訂正全對！還原全卷狀態並標記精熟
+        unitQuizStates[subKey] = {
+          started: true,
+          curIdx: parentTotal - 1,
+          order: pSt.order,
+          optionShuffles: pSt.optionShuffles || {},
+          answers: pSt.answers,
+          zhuyinDrafts: pSt.zhuyinDrafts,
+          puzzleProgress: pSt.puzzleProgress,
+          startTime: pSt.startTime,
+          submitted: true,
+          isRetryMode: false,
+          retryRound: st.retryRound || 1,
+          isRetryCompleted: true,
+          mastered: true,
+          originalScore: pSt.originalScore,
+          parentState: null
+        };
+        finalizeW2QuizResult(subKey, '錯題全對精熟');
+      } else {
+        // 仍有錯題未對：保留剩餘錯題，回報「錯題重答中(剩X題)」並繼續鎖定新一輪
+        unitQuizStates[subKey] = {
+          started: true,
+          curIdx: 0,
+          order: pSt.order,
+          optionShuffles: pSt.optionShuffles || {},
+          answers: pSt.answers,
+          zhuyinDrafts: pSt.zhuyinDrafts,
+          puzzleProgress: pSt.puzzleProgress,
+          startTime: pSt.startTime,
+          submitted: true,
+          isRetryMode: true,
+          retryRound: st.retryRound || 1,
+          retryRemainingIndices: stillWrongIndices,
+          isRetryCompleted: false,
+          mastered: false,
+          originalScore: pSt.originalScore,
+          parentState: pSt
+        };
+        finalizeW2QuizResult(subKey, `錯題重答中(剩${stillWrongIndices.length}題)`);
+      }
+      return;
+    }
+
     finalizeW2QuizResult(subKey);
   }
 
   // 👩‍🏫 教師現場集中批閱介面（集中顯示所有手寫題目與筆跡，支援一鍵全對或個別勾選）
   
-  // 🎯 錯題 / 需再練習題目專屬加強練習模式（只做被老師標記為待加強的題目）
+  // 🎯 錯題循環重答啟動器（手寫與非手寫通用：只抽取答錯題目、重排選項 ABCD 並鎖定新一輪直到全對）
   function startHwRetryQuiz(subKey, retryOrder) {
     const bank = UNIT_QUIZ_BANKS[subKey];
     const prevSt = unitQuizStates[subKey];
     if (!bank || !retryOrder || retryOrder.length === 0 || !prevSt) return;
 
-    // 保留原始完整測驗狀態，避免全卷資料與總題數丟失
-    const passCount = prevSt.order.filter(r => prevSt.teacherGrades && prevSt.teacherGrades[r] === true).length;
-    const parentState = {
-      order: [...prevSt.order],
-      hwCanvases: JSON.parse(JSON.stringify(prevSt.hwCanvases || {})),
-      teacherGrades: Object.assign({}, prevSt.teacherGrades || {}),
-      originalScore: Math.round((passCount / prevSt.order.length) * 100),
-      startTime: prevSt.startTime || Date.now()
-    };
+    const isHwQuiz = (subKey.startsWith('w1_write') || subKey === 'w2_write' || subKey === 'sim_write');
+    let parentState = prevSt.parentState;
+    if (!parentState) {
+      const passCount = isHwQuiz
+        ? prevSt.order.filter(r => prevSt.teacherGrades && prevSt.teacherGrades[r] === true).length
+        : Math.max(0, prevSt.order.length - retryOrder.length);
+      parentState = {
+        order: [...prevSt.order],
+        optionShuffles: JSON.parse(JSON.stringify(prevSt.optionShuffles || {})),
+        answers: JSON.parse(JSON.stringify(prevSt.answers || {})),
+        zhuyinDrafts: JSON.parse(JSON.stringify(prevSt.zhuyinDrafts || {})),
+        puzzleProgress: JSON.parse(JSON.stringify(prevSt.puzzleProgress || {})),
+        hwCanvases: JSON.parse(JSON.stringify(prevSt.hwCanvases || {})),
+        teacherGrades: Object.assign({}, prevSt.teacherGrades || {}),
+        originalScore: Math.round((passCount / prevSt.order.length) * 100),
+        startTime: prevSt.startTime || Date.now()
+      };
+    }
+
+    // 錯題順序亂數重排 + 選擇題選項重新洗牌並依序標示 ABCD
+    const shuffledRetryOrder = [...retryOrder].sort(() => Math.random() - 0.5);
+    const nextOptionShuffles = {};
+    shuffledRetryOrder.forEach(rIdx => {
+      const q = bank.questions[rIdx];
+      if (q && Array.isArray(q.options) && (q.type === 'choice_img' || q.type === 'choice_audio' || q.type === 'choice_fill')) {
+        nextOptionShuffles[rIdx] = shuffleOptionsRelabelABCD(q.options, q.ans);
+      }
+    });
 
     unitQuizStates[subKey] = {
       started: true,
       curIdx: 0,
-      order: [...retryOrder],
+      order: shuffledRetryOrder,
+      optionShuffles: nextOptionShuffles,
       answers: {},
       zhuyinDrafts: {},
       activeCharSlot: {},
@@ -10683,7 +11071,9 @@ function startW2Quiz(subKey) {
       startTime: Date.now(),
       submitted: false,
       isRetryMode: true,
-      parentState: parentState, // 關聯父狀態
+      retryRound: (prevSt.retryRound || 0) + 1,
+      mastered: false,
+      parentState: parentState,
       teacherReviewed: false,
       teacherGrades: {},
       hwCanvases: {}
@@ -10869,7 +11259,7 @@ function startW2Quiz(subKey) {
   }
 
   // 正式結算評量成績
-  function finalizeW2QuizResult(subKey) {
+  function finalizeW2QuizResult(subKey, overrideStatus) {
     const bank = UNIT_QUIZ_BANKS[subKey];
     const st = unitQuizStates[subKey];
     if (!bank || !st) return;
@@ -10886,27 +11276,38 @@ function startW2Quiz(subKey) {
       if (res.isCorrect || isTeacherPass) {
         correctCount++;
       } else {
-        wrongList.push({
-          word: res.wordTitle || (q.item && q.item.word) || q.targetChar || ('第' + (qRealIdx + 1) + '題'),
-          meaning: (q.item && (q.item.meaning || q.item.quizMeaning)) || q.meaning || q.clue || '',
-          correctZhuyin: (q.item && (q.item.fullZhuyin || q.item.zhuyin)) || q.targetZhuyin || ''
-        });
+        wrongList.push(res.wordTitle || (q.item && q.item.word) || q.targetChar || ('第' + (qRealIdx + 1) + '題'));
       }
     });
 
     st.submitted = true;
-    const durationSec = Math.round((Date.now() - st.startTime) / 1000);
+    const durationSec = Math.max(1, Math.round((Date.now() - st.startTime) / 1000));
+    const isAllRight = (correctCount === total);
+    if (isAllRight) {
+      st.mastered = true;
+      st.isRetryMode = false;
+    } else {
+      st.mastered = false;
+    }
+
+    const quizStatus = overrideStatus || (
+      st.isRetryCompleted ? '錯題全對精熟'
+      : (isAllRight ? '首次即滿分' : '初測待訂正')
+    );
 
     let noteRemark = '評量結算完成';
-    if (st.isRetryCompleted) {
-      noteRemark = `初測 ${st.originalScore}分 ➔ 錯題已加強練習，訂正全對通過！(100% 精熟)`;
+    if (st.isRetryCompleted || quizStatus === '錯題全對精熟') {
+      noteRemark = `初測 ${st.originalScore !== null && st.originalScore !== undefined ? st.originalScore : '--'}分 ➔ 錯題已加強練習，訂正全對通過！(100% 精熟)`;
+    } else if (quizStatus.startsWith('錯題重答中')) {
+      noteRemark = `初測 ${st.originalScore !== null && st.originalScore !== undefined ? st.originalScore : '--'}分 ➔ ${quizStatus}（第${st.retryRound || 1}輪訂正）`;
     }
 
     // 儲存至本機持久清單（離線保險箱）
     const savedRec = saveToClassSessionRecords(subKey, correctCount, total, wrongList, durationSec, noteRemark);
+    if (savedRec) savedRec.quizStatus = quizStatus;
 
     // 傳送評量紀錄至雲端（Google 試算表 submitOnlineQuiz）
-    sendAssessmentRecord(bank.title, correctCount, total, wrongList, durationSec, noteRemark, savedRec ? savedRec.id : null);
+    sendAssessmentRecord(bank.title, correctCount, total, wrongList, durationSec, noteRemark, savedRec ? savedRec.id : null, quizStatus);
 
     // 渲染專屬成績頁面
     renderW2ResultScorePage(subKey, correctCount, total, wrongList, durationSec);
@@ -11035,14 +11436,23 @@ function startW2Quiz(subKey) {
           </div>
         </div>
 
-        <!-- 核心操作按鈕：錯題加強練習 ＋ 繼續練習其他大題 ＋ 結束當節課匯出今日總成績單 ＋ 重新練習 -->
+        <!-- 核心操作按鈕：錯題重答（必過關） ＋ 繼續練習其他大題 ＋ 結束當節課匯出今日總成績單 ＋ 新一輪練習（需全對後解鎖） -->
         <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:24px;">
           ${(() => {
-            const wrongIndices = st.order.filter(rIdx => evalResults[rIdx] && !evalResults[rIdx].isCorrect);
-            if (wrongIndices.length > 0) {
+            const wrongIndices = (st.retryRemainingIndices && st.retryRemainingIndices.length > 0)
+              ? st.retryRemainingIndices
+              : st.order.filter(rIdx => {
+                  const res = evalResults[rIdx] || evaluateQuestionResult(subKey, rIdx);
+                  const isTeacherPass = (st.teacherGrades && st.teacherGrades[rIdx] === true);
+                  return !(res.isCorrect || isTeacherPass);
+                });
+            if (wrongIndices.length > 0 && !st.mastered) {
+              const btnLabel = st.isRetryMode
+                ? `🔁 繼續錯題重答（尚剩 ${wrongIndices.length} 題，直到全對）`
+                : `🔁 進行錯題重答（共 ${wrongIndices.length} 題，答對為止）`;
               return `
                 <button type="button" class="tool-btn" onclick="startHwRetryQuiz('${subKey}', [${wrongIndices.join(',')}])" style="background:#dc2626; color:#fff; border:none; font-size:17pt; padding:12px 30px; border-radius:30px; font-weight:900; box-shadow:0 4px 14px rgba(220,38,38,0.35);">
-                  🎯 針對錯題重點加強練習（共 ${wrongIndices.length} 題）
+                  ${btnLabel}
                 </button>
               `;
             }
@@ -11054,8 +11464,8 @@ function startW2Quiz(subKey) {
           <button type="button" class="tool-btn" onclick="exportSessionCumulativePdf()" style="background:#10b981; color:#fff; border:none; font-size:17pt; padding:12px 32px; border-radius:30px; font-weight:900; box-shadow:0 4px 14px rgba(16,185,129,0.35);">
             📋 結束當節課，匯出今日總成績單 (PDF) 📄
           </button>
-          <button type="button" class="tool-btn" onclick="startW2Quiz('${subKey}')" style="background:#f1f5f9; color:#475569; border:1.5px solid #cbd5e1; font-size:14pt; padding:10px 20px; border-radius:30px;">
-            🔄 重新測驗此題型
+          <button type="button" class="tool-btn" onclick="requestNewW2Round('${subKey}')" style="${st.mastered ? 'background:#0284c7; color:#fff; border:none;' : 'background:#e2e8f0; color:#64748b; border:1.5px dashed #94a3b8;'} font-size:14pt; padding:10px 20px; border-radius:30px; font-weight:bold;">
+            ${st.mastered ? '🔄 開始新一輪完整練習' : '🔒 完成錯題重答後解鎖新一輪'}
           </button>
         </div>
 
@@ -11688,6 +12098,11 @@ function startW2Quiz(subKey) {
 
     let html = `
       <div style="background:#ffffff; border:2px solid #cbd5e1; border-radius:16px; padding:22px; box-shadow:0 4px 14px rgba(0,0,0,0.04);">
+        ${st.isRetryMode ? `
+          <div style="background:#fef3c7; border:2px solid #f59e0b; border-radius:10px; padding:10px 16px; margin-bottom:14px; font-size:15pt; font-weight:bold; color:#92400e;">
+            🔁 錯題循環重答中（第 ${st.retryRound || 1} 輪訂正・尚有 ${total} 題，全部答對後即可解鎖新一輪練習！）
+          </div>
+        ` : ''}
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; border-bottom:1.5px solid #e2e8f0; padding-bottom:12px;">
           <div style="font-size:18pt; font-weight:900; color:#0369a1;">
             第 ${st.curIdx + 1} / ${total} 題 ‧ 詞釋配對
@@ -11707,7 +12122,7 @@ function startW2Quiz(subKey) {
             const col = (isCur || isAns) ? '#ffffff' : '#334155';
             const border = isCur ? '2px solid #0369a1' : '1px solid transparent';
             return `
-              <button type="button" onclick="jumpNotesChoice(${sIdx})" title="第 ${sIdx + 1} 題 (${isAns ? '已答' : '未答'})" style="width:34px; height:34px; border-radius:50%; border:${border}; background:${bg}; color:${col}; font-weight:bold; font-size:13pt; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; box-shadow:${isCur ? '0 2px 6px rgba(2,132,199,0.35)' : 'none'}; transition:all 0.15s;">
+              <button type="button" onclick="jumpNotesMatch(${sIdx})" title="第 ${sIdx + 1} 題 (${isAns ? '已答' : '未答'})" style="width:34px; height:34px; border-radius:50%; border:${border}; background:${bg}; color:${col}; font-weight:bold; font-size:13pt; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; box-shadow:${isCur ? '0 2px 6px rgba(2,132,199,0.35)' : 'none'}; transition:all 0.15s;">
                 ${sIdx + 1}
               </button>
             `;
@@ -11774,9 +12189,65 @@ function startW2Quiz(subKey) {
       order: shuffled,
       answers: {},
       startTime: Date.now(),
-      submitted: false
+      submitted: false,
+      isRetryMode: false,
+      retryRound: 0,
+      isRetryCompleted: false,
+      mastered: false,
+      originalScore: null,
+      parentState: null
     };
     renderNotesMatchView();
+  }
+
+  function requestNewNotesMatchRound() {
+    const st = unitQuizStates['notes_match'];
+    if (st && ((st.submitted && !st.mastered) || st.isRetryMode)) {
+      alert('🔒 詞釋配對尚有錯題未訂正完成！請先點擊「🔁 進行錯題重答」，直到全對精熟後再開始新一輪。');
+      return;
+    }
+    startNotesMatchQuiz();
+  }
+
+  function startNotesMatchRetry(retryIndices) {
+    const subKey = 'notes_match';
+    const prevSt = unitQuizStates[subKey];
+    if (!prevSt || !retryIndices || retryIndices.length === 0) return;
+    let pSt = prevSt.parentState;
+    if (!pSt) {
+      const firstCorrect = prevSt.order.length - retryIndices.length;
+      pSt = {
+        order: [...prevSt.order],
+        answers: Object.assign({}, prevSt.answers),
+        originalScore: Math.round((firstCorrect / prevSt.order.length) * 100),
+        startTime: prevSt.startTime || Date.now()
+      };
+    }
+    const shuffledRetry = [...retryIndices].sort(() => Math.random() - 0.5);
+    unitQuizStates[subKey] = {
+      started: true,
+      curIdx: 0,
+      order: shuffledRetry,
+      answers: {},
+      startTime: Date.now(),
+      submitted: false,
+      isRetryMode: true,
+      retryRound: (prevSt.retryRound || 0) + 1,
+      isRetryCompleted: false,
+      mastered: false,
+      originalScore: pSt.originalScore,
+      parentState: pSt
+    };
+    renderNotesMatchView();
+  }
+
+  function jumpNotesMatch(idx) {
+    const st = unitQuizStates['notes_match'];
+    if (!st || st.submitted) return;
+    if (idx >= 0 && idx < st.order.length) {
+      st.curIdx = idx;
+      renderNotesMatchView();
+    }
   }
 
   function selectNotesMatchTerm(qRealIdx, term) {
@@ -11803,43 +12274,87 @@ function startW2Quiz(subKey) {
     const st = unitQuizStates[subKey];
     if (!bank || !st) return;
 
+    const durationSec = Math.max(1, Math.round((Date.now() - st.startTime) / 1000));
+    let displayOrder = st.order;
+    let displayAnswers = st.answers;
+    let wrongIndices = [];
+    let wrongList = [];
     let correctCount = 0;
-    const total = st.order.length;
-    const wrongList = [];
+    let total = st.order.length;
+    let quizStatus = '';
+    let noteRemark = '';
 
-    st.order.forEach((qRealIdx) => {
-      const qObj = bank.questions[qRealIdx];
-      const ans = st.answers[qRealIdx];
-      if (ans === qObj.targetTerm) {
-        correctCount++;
+    if (st.isRetryMode && st.parentState) {
+      const pSt = st.parentState;
+      st.order.forEach(qRealIdx => {
+        const qObj = bank.questions[qRealIdx];
+        const ans = st.answers[qRealIdx];
+        pSt.answers[qRealIdx] = ans;
+        if (ans !== qObj.targetTerm) {
+          wrongIndices.push(qRealIdx);
+          wrongList.push(qObj.targetTerm);
+        }
+      });
+      displayOrder = pSt.order;
+      displayAnswers = pSt.answers;
+      total = pSt.order.length;
+      correctCount = total - wrongIndices.length;
+
+      if (wrongIndices.length === 0) {
+        st.order = pSt.order;
+        st.answers = pSt.answers;
+        st.isRetryCompleted = true;
+        st.isRetryMode = false;
+        st.mastered = true;
+        quizStatus = '錯題全對精熟';
+        noteRemark = `初測 ${pSt.originalScore}分 ➔ 詞釋配對第${st.retryRound}輪訂正全對精熟`;
       } else {
-        wrongList.push(qObj.targetTerm);
+        st.mastered = false;
+        quizStatus = `錯題重答中(剩${wrongIndices.length}題)`;
+        noteRemark = `初測 ${pSt.originalScore}分 ➔ 詞釋配對第${st.retryRound}輪重答(剩${wrongIndices.length}題)`;
       }
-    });
+    } else {
+      st.order.forEach(qRealIdx => {
+        const qObj = bank.questions[qRealIdx];
+        const ans = st.answers[qRealIdx];
+        if (ans === qObj.targetTerm) {
+          correctCount++;
+        } else {
+          wrongIndices.push(qRealIdx);
+          wrongList.push(qObj.targetTerm);
+        }
+      });
+      st.mastered = (wrongIndices.length === 0);
+      quizStatus = st.mastered ? '首次即滿分' : '初測待訂正';
+      noteRemark = st.mastered ? '詞釋配對一次全對' : '詞釋配對初測完成';
+    }
 
     st.submitted = true;
-    const durationSec = Math.round((Date.now() - st.startTime) / 1000);
-    const savedRecMatch = saveToClassSessionRecords('notes_match', correctCount, total, wrongList, durationSec);
-    sendAssessmentRecord('解釋 ‧ 詞釋配對測驗', correctCount, total, wrongList, durationSec, '詞釋配對全卷完成', savedRecMatch ? savedRecMatch.id : null);
+    const savedRecMatch = saveToClassSessionRecords('notes_match', correctCount, total, wrongList, durationSec, noteRemark);
+    if (savedRecMatch) savedRecMatch.quizStatus = quizStatus;
+    sendAssessmentRecord('解釋 ‧ 詞釋配對測驗', correctCount, total, wrongList, durationSec, noteRemark, savedRecMatch ? savedRecMatch.id : null, quizStatus);
 
     const pct = Math.round((correctCount / total) * 100);
     const mount = document.getElementById('notes-match-container');
     mount.innerHTML = `
-      <div style="background:#ffffff; border:2px solid #22c55e; border-radius:16px; padding:28px 24px; text-align:center; box-shadow:0 8px 24px rgba(34,197,94,0.12);">
-        <div style="font-size:32pt; margin-bottom:8px;">🎉</div>
-        <div style="font-size:24pt; font-weight:900; color:#15803d; margin-bottom:10px;">詞釋配對測驗 ‧ 成績結算</div>
-        <div style="font-size:18pt; color:#334155; margin-bottom:16px;">
+      <div style="background:#ffffff; border:2px solid ${st.mastered ? '#22c55e' : '#f59e0b'}; border-radius:16px; padding:28px 24px; text-align:center; box-shadow:0 8px 24px rgba(34,197,94,0.12);">
+        <div style="font-size:32pt; margin-bottom:8px;">${st.mastered ? '🎉' : '🔁'}</div>
+        <div style="font-size:24pt; font-weight:900; color:${st.mastered ? '#15803d' : '#b45309'}; margin-bottom:10px;">詞釋配對測驗 ‧ 成績結算</div>
+        <div style="font-size:18pt; color:#334155; margin-bottom:12px;">
           作答結果：答對 <strong style="color:#16a34a; font-size:24pt;">${correctCount}</strong> / ${total} 題（正確率：<strong style="color:#2563eb; font-size:24pt;">${pct}%</strong>）
         </div>
+        <div style="display:inline-block; margin-bottom:16px; padding:4px 16px; border-radius:20px; font-weight:bold; font-size:14pt; background:${st.mastered ? '#dcfce7' : '#fef3c7'}; color:${st.mastered ? '#166534' : '#92400e'};">
+          精熟狀態：${quizStatus}
+        </div>
         <div style="font-size:14pt; color:#64748b; margin-bottom:20px;">
-          ⏱️ 作答時間：${durationSec} 秒 ｜ 成績已上傳 Google 試算表
+          ⏱️ 作答時間：${durationSec} 秒 ｜ 成績與狀態已上傳 Google 試算表
         </div>
         <div style="margin-bottom:24px; text-align:left; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:16px;">
           <div style="font-weight:bold; font-size:16pt; color:#0f172a; margin-bottom:10px;">📋 題目對錯與解答檢閱：</div>
           <div style="display:flex; flex-direction:column; gap:10px;">
-            ${st.order.map((qRealIdx, seqIdx) => {
+            ${displayOrder.map((qRealIdx, seqIdx) => {
               const qObj = bank.questions[qRealIdx];
-              const ans = st.answers[qRealIdx];
+              const ans = displayAnswers[qRealIdx];
               const isCor = (ans === qObj.targetTerm);
               return `
                 <div style="border:1px solid ${isCor ? '#bbf7d0' : '#fecaca'}; background:${isCor ? '#f0fdf4' : '#fef2f2'}; border-radius:10px; padding:12px 16px;">
@@ -11848,7 +12363,7 @@ function startW2Quiz(subKey) {
                   </div>
                   <div style="font-size:14pt; margin-top:4px; color:#475569;">
                     學生作答：${ans ? `<strong>${ans}</strong>` : '<span style="color:#ef4444;">未選答</span>'} ｜ 
-                    ${isCor ? '<span style="color:#16a34a; font-weight:bold;">配對正確！</span>' : `<span style="color:#dc2626; font-weight:bold;">配對錯誤 ‧ 正確詞語應為：【${qObj.targetTerm}】</span>`}
+                    ${isCor ? '<span style="color:#16a34a; font-weight:bold;">配對正確！</span>' : `<span style="color:#dc2626; font-weight:bold;">尚未配對正確（請透過錯題重答完成訂正）</span>`}
                   </div>
                 </div>
               `;
@@ -11866,14 +12381,19 @@ function startW2Quiz(subKey) {
         </div>
 
         <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:24px;">
+          ${wrongIndices.length > 0 ? `
+            <button type="button" class="tool-btn" onclick="startNotesMatchRetry([${wrongIndices.join(',')}])" style="background:#dc2626; color:#fff; border:none; font-size:17pt; padding:12px 30px; border-radius:30px; font-weight:900; box-shadow:0 4px 14px rgba(220,38,38,0.35);">
+              ${st.isRetryMode ? `🔁 繼續錯題重答（尚剩 ${wrongIndices.length} 題，直到全對）` : `🔁 進行錯題重答（共 ${wrongIndices.length} 題，答對為止）`}
+            </button>
+          ` : ''}
           <button type="button" class="tool-btn primary" onclick="switchNotesQuizType('choice')" style="font-size:17pt; padding:12px 32px; border-radius:30px; font-weight:900; box-shadow:0 4px 14px rgba(2,132,199,0.3);">
             ▶️ 繼續練習「題型二：注釋單選測驗」
           </button>
           <button type="button" class="tool-btn" onclick="exportSessionCumulativePdf()" style="background:#10b981; color:#fff; border:none; font-size:17pt; padding:12px 32px; border-radius:30px; font-weight:900; box-shadow:0 4px 14px rgba(16,185,129,0.35);">
             📋 結束當節課，匯出今日總成績單 (PDF) 📄
           </button>
-          <button type="button" class="tool-btn" onclick="startNotesMatchQuiz()" style="background:#f1f5f9; color:#475569; border:1.5px solid #cbd5e1; font-size:14pt; padding:10px 20px; border-radius:30px;">
-            🔄 重新開始配對測驗
+          <button type="button" class="tool-btn" onclick="requestNewNotesMatchRound()" style="${st.mastered ? 'background:#0284c7; color:#fff; border:none;' : 'background:#e2e8f0; color:#64748b; border:1.5px dashed #94a3b8;'} font-size:14pt; padding:10px 20px; border-radius:30px; font-weight:bold;">
+            ${st.mastered ? '🔄 開始新一輪配對測驗' : '🔒 完成錯題重答後解鎖新一輪'}
           </button>
         </div>
         <div style="background:#eff6ff; border:2px dashed #3b82f6; border-radius:14px; padding:18px 22px; text-align:center;">
@@ -11940,12 +12460,21 @@ function startW2Quiz(subKey) {
     const st = unitQuizStates[subKey];
     const total = st.order.length;
     const qRealIdx = st.order[st.curIdx];
-    const qObj = bank.questions[qRealIdx].item;
+    const rawQObj = bank.questions[qRealIdx].item;
+    const effOpts = (st.optionShuffles && st.optionShuffles[qRealIdx])
+      ? st.optionShuffles[qRealIdx]
+      : { options: rawQObj.options, ans: rawQObj.ans };
+    const qObj = rawQObj;
     const selectedAns = st.answers[qRealIdx];
     const isHintOpen = !!st.hintsUsed[qRealIdx];
 
     let html = `
       <div style="background:#ffffff; border:2px solid #cbd5e1; border-radius:16px; padding:22px; box-shadow:0 4px 14px rgba(0,0,0,0.04);">
+        ${st.isRetryMode ? `
+          <div style="background:#fef3c7; border:2px solid #f59e0b; border-radius:10px; padding:10px 16px; margin-bottom:14px; font-size:15pt; font-weight:bold; color:#92400e;">
+            🔁 錯題循環重答中（第 ${st.retryRound || 1} 輪訂正・選項已重新洗牌並依序編排 (A)(B)(C)(D)，尚有 ${total} 題，全部答對後即可解鎖新一輪！）
+          </div>
+        ` : ''}
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; border-bottom:1.5px solid #e2e8f0; padding-bottom:12px;">
           <div style="display:flex; align-items:center; gap:10px;">
             <span style="font-size:18pt; font-weight:900; color:#0369a1;">第 ${st.curIdx + 1} / ${total} 題 ‧ 文意單選</span>
@@ -11979,7 +12508,7 @@ function startW2Quiz(subKey) {
 
         <!-- 4 個選項 -->
         <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:24px;">
-          ${qObj.options.map((opt, oIdx) => {
+          ${effOpts.options.map((opt, oIdx) => {
             const isPicked = (selectedAns === oIdx);
             return `
               <button type="button" class="tool-btn" onclick="selectNotesChoiceOpt(${qRealIdx}, ${oIdx})" style="font-size:17pt; padding:14px 18px; text-align:left; font-weight:bold; background:${isPicked ? '#eff6ff' : '#ffffff'}; color:${isPicked ? '#1d4ed8' : '#1e293b'}; border:2.5px solid ${isPicked ? '#2563eb' : '#cbd5e1'}; border-radius:10px; cursor:pointer; line-height:1.5;">
@@ -12016,14 +12545,77 @@ function startW2Quiz(subKey) {
     const subKey = 'notes_choice';
     const bank = UNIT_QUIZ_BANKS[subKey];
     const shuffled = [...Array(bank.questions.length).keys()].sort(() => Math.random() - 0.5);
+    const optionShuffles = {};
+    shuffled.forEach(qIdx => {
+      const item = bank.questions[qIdx].item;
+      optionShuffles[qIdx] = shuffleOptionsRelabelABCD(item.options, item.ans, 'halfParen');
+    });
     unitQuizStates[subKey] = {
       started: true,
       curIdx: 0,
       order: shuffled,
+      optionShuffles: optionShuffles,
       answers: {},
       hintsUsed: {},
       startTime: Date.now(),
-      submitted: false
+      submitted: false,
+      isRetryMode: false,
+      retryRound: 0,
+      isRetryCompleted: false,
+      mastered: false,
+      originalScore: null,
+      parentState: null
+    };
+    renderNotesChoiceView();
+  }
+
+  function requestNewNotesChoiceRound() {
+    const st = unitQuizStates['notes_choice'];
+    if (st && ((st.submitted && !st.mastered) || st.isRetryMode)) {
+      alert('🔒 注釋單選尚有錯題未訂正完成！請先點擊「🔁 進行錯題重答」，直到全對精熟後再開始新一輪。');
+      return;
+    }
+    startNotesChoiceQuiz();
+  }
+
+  function startNotesChoiceRetry(retryIndices) {
+    const subKey = 'notes_choice';
+    const bank = UNIT_QUIZ_BANKS[subKey];
+    const prevSt = unitQuizStates[subKey];
+    if (!bank || !prevSt || !retryIndices || retryIndices.length === 0) return;
+    let pSt = prevSt.parentState;
+    if (!pSt) {
+      const firstCorrect = prevSt.order.length - retryIndices.length;
+      pSt = {
+        order: [...prevSt.order],
+        optionShuffles: JSON.parse(JSON.stringify(prevSt.optionShuffles || {})),
+        answers: Object.assign({}, prevSt.answers),
+        hintsUsed: Object.assign({}, prevSt.hintsUsed),
+        originalScore: Math.round((firstCorrect / prevSt.order.length) * 100),
+        startTime: prevSt.startTime || Date.now()
+      };
+    }
+    const shuffledRetry = [...retryIndices].sort(() => Math.random() - 0.5);
+    const nextOptionShuffles = {};
+    shuffledRetry.forEach(qIdx => {
+      const item = bank.questions[qIdx].item;
+      nextOptionShuffles[qIdx] = shuffleOptionsRelabelABCD(item.options, item.ans, 'halfParen');
+    });
+    unitQuizStates[subKey] = {
+      started: true,
+      curIdx: 0,
+      order: shuffledRetry,
+      optionShuffles: nextOptionShuffles,
+      answers: {},
+      hintsUsed: Object.assign({}, pSt.hintsUsed),
+      startTime: Date.now(),
+      submitted: false,
+      isRetryMode: true,
+      retryRound: (prevSt.retryRound || 0) + 1,
+      isRetryCompleted: false,
+      mastered: false,
+      originalScore: pSt.originalScore,
+      parentState: pSt
     };
     renderNotesChoiceView();
   }
@@ -12081,46 +12673,101 @@ function startW2Quiz(subKey) {
       if (!confirmSend) return;
     }
 
+    const durationSec = Math.max(1, Math.round((Date.now() - st.startTime) / 1000));
+    let displayOrder = st.order;
+    let displayAnswers = st.answers;
+    let displayShuffles = st.optionShuffles || {};
+    let wrongIndices = [];
+    let wrongList = [];
     let correctCount = 0;
-    const total = st.order.length;
-    const wrongList = [];
+    let total = st.order.length;
+    let quizStatus = '';
+    let noteRemark = '';
 
-    st.order.forEach((qRealIdx) => {
-      const qObj = bank.questions[qRealIdx].item;
-      const ans = st.answers[qRealIdx];
-      if (ans === qObj.ans) {
-        correctCount++;
+    if (st.isRetryMode && st.parentState) {
+      const pSt = st.parentState;
+      st.order.forEach(qRealIdx => {
+        const qObj = bank.questions[qRealIdx].item;
+        const eff = (st.optionShuffles && st.optionShuffles[qRealIdx]) ? st.optionShuffles[qRealIdx] : qObj;
+        const ans = st.answers[qRealIdx];
+        pSt.answers[qRealIdx] = ans;
+        if (st.optionShuffles && st.optionShuffles[qRealIdx]) {
+          pSt.optionShuffles[qRealIdx] = st.optionShuffles[qRealIdx];
+        }
+        if (ans !== eff.ans) {
+          wrongIndices.push(qRealIdx);
+          wrongList.push(qObj.term);
+        }
+      });
+      displayOrder = pSt.order;
+      displayAnswers = pSt.answers;
+      displayShuffles = pSt.optionShuffles;
+      total = pSt.order.length;
+      correctCount = total - wrongIndices.length;
+
+      if (wrongIndices.length === 0) {
+        st.order = pSt.order;
+        st.answers = pSt.answers;
+        st.optionShuffles = pSt.optionShuffles;
+        st.isRetryCompleted = true;
+        st.isRetryMode = false;
+        st.mastered = true;
+        quizStatus = '錯題全對精熟';
+        noteRemark = `初測 ${pSt.originalScore}分 ➔ 文意單選第${st.retryRound}輪訂正全對精熟`;
       } else {
-        wrongList.push(qObj.term);
+        st.mastered = false;
+        quizStatus = `錯題重答中(剩${wrongIndices.length}題)`;
+        noteRemark = `初測 ${pSt.originalScore}分 ➔ 文意單選第${st.retryRound}輪重答(剩${wrongIndices.length}題)`;
       }
-    });
+    } else {
+      st.order.forEach((qRealIdx) => {
+        const qObj = bank.questions[qRealIdx].item;
+        const eff = (st.optionShuffles && st.optionShuffles[qRealIdx]) ? st.optionShuffles[qRealIdx] : qObj;
+        const ans = st.answers[qRealIdx];
+        if (ans === eff.ans) {
+          correctCount++;
+        } else {
+          wrongIndices.push(qRealIdx);
+          wrongList.push(qObj.term);
+        }
+      });
+      st.mastered = (wrongIndices.length === 0);
+      quizStatus = st.mastered ? '首次即滿分' : '初測待訂正';
+      noteRemark = st.mastered
+        ? `文意單選一次全對（提示使用：${Object.keys(st.hintsUsed).length}題）`
+        : `文意單選初測完成（提示使用：${Object.keys(st.hintsUsed).length}題）`;
+    }
 
     st.submitted = true;
-    const durationSec = Math.round((Date.now() - st.startTime) / 1000);
-    const savedRecChoice = saveToClassSessionRecords('notes_choice', correctCount, total, wrongList, durationSec);
-    sendAssessmentRecord('解釋 ‧ 注釋文意單選測驗', correctCount, total, wrongList, durationSec, '文意單選完成（提示使用：' + Object.keys(st.hintsUsed).length + '題）', savedRecChoice ? savedRecChoice.id : null);
+    const savedRecChoice = saveToClassSessionRecords('notes_choice', correctCount, total, wrongList, durationSec, noteRemark);
+    if (savedRecChoice) savedRecChoice.quizStatus = quizStatus;
+    sendAssessmentRecord('解釋 ‧ 注釋文意單選測驗', correctCount, total, wrongList, durationSec, noteRemark, savedRecChoice ? savedRecChoice.id : null, quizStatus);
 
     const pct = Math.round((correctCount / total) * 100);
     const mount = document.getElementById('notes-choice-container');
     mount.innerHTML = `
-      <div style="background:#ffffff; border:2px solid #22c55e; border-radius:16px; padding:28px 24px; text-align:center; box-shadow:0 8px 24px rgba(34,197,94,0.12);">
-        <div style="font-size:32pt; margin-bottom:8px;">🎉</div>
-        <div style="font-size:24pt; font-weight:900; color:#15803d; margin-bottom:10px;">注釋文意單選測驗 ‧ 成績結算</div>
-        <div style="font-size:18pt; color:#334155; margin-bottom:16px;">
+      <div style="background:#ffffff; border:2px solid ${st.mastered ? '#22c55e' : '#f59e0b'}; border-radius:16px; padding:28px 24px; text-align:center; box-shadow:0 8px 24px rgba(34,197,94,0.12);">
+        <div style="font-size:32pt; margin-bottom:8px;">${st.mastered ? '🎉' : '🔁'}</div>
+        <div style="font-size:24pt; font-weight:900; color:${st.mastered ? '#15803d' : '#b45309'}; margin-bottom:10px;">注釋文意單選測驗 ‧ 成績結算</div>
+        <div style="font-size:18pt; color:#334155; margin-bottom:12px;">
           作答結果：答對 <strong style="color:#16a34a; font-size:24pt;">${correctCount}</strong> / ${total} 題（正確率：<strong style="color:#2563eb; font-size:24pt;">${pct}%</strong>）
         </div>
+        <div style="display:inline-block; margin-bottom:14px; padding:4px 16px; border-radius:20px; font-weight:bold; font-size:14pt; background:${st.mastered ? '#dcfce7' : '#fef3c7'}; color:${st.mastered ? '#166534' : '#92400e'};">
+          精熟狀態：${quizStatus}
+        </div>
         <div style="font-size:14pt; color:#64748b; margin-bottom:20px;">
-          ⏱️ 作答時間：${durationSec} 秒 ｜ 提示引導查看：${Object.keys(st.hintsUsed).length} 題 ｜ 成績已上傳 Google 試算表
+          ⏱️ 作答時間：${durationSec} 秒 ｜ 提示引導查看：${Object.keys(st.hintsUsed).length} 題 ｜ 成績與狀態已上傳 Google 試算表
         </div>
         <div style="margin-bottom:24px; text-align:left; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:16px;">
           <div style="font-weight:bold; font-size:16pt; color:#0f172a; margin-bottom:12px;">📋 題目對錯、正解與詳盡解析（解析可點擊語音朗讀）：</div>
           <div style="display:flex; flex-direction:column; gap:16px;">
-            ${st.order.map((qRealIdx, seqIdx) => {
+            ${displayOrder.map((qRealIdx, seqIdx) => {
               const qObj = bank.questions[qRealIdx].item;
-              const ans = st.answers[qRealIdx];
-              const isCor = (ans === qObj.ans);
-              const userOptText = (ans !== undefined) ? qObj.options[ans] : '<span style="color:#ef4444;">未作答</span>';
-              const correctOptText = qObj.options[qObj.ans];
+              const eff = (displayShuffles && displayShuffles[qRealIdx]) ? displayShuffles[qRealIdx] : qObj;
+              const ans = displayAnswers[qRealIdx];
+              const isCor = (ans === eff.ans);
+              const userOptText = (ans !== undefined && eff.options[ans] !== undefined) ? eff.options[ans] : '<span style="color:#ef4444;">未作答</span>';
+              const correctOptText = eff.options[eff.ans];
               return `
                 <div style="border:1.5px solid ${isCor ? '#bbf7d0' : '#fecaca'}; background:${isCor ? '#f0fdf4' : '#fef2f2'}; border-radius:10px; padding:14px 18px;">
                   <div style="font-size:16pt; font-weight:bold; color:#1e293b; margin-bottom:6px;">
@@ -12128,7 +12775,7 @@ function startW2Quiz(subKey) {
                   </div>
                   <div style="font-size:14pt; color:#475569; margin-bottom:8px;">
                     您的選擇：${userOptText} ｜ 
-                    ${isCor ? '<span style="color:#16a34a; font-weight:bold;">答對！</span>' : `<span style="color:#dc2626; font-weight:bold;">答錯 ‧ 標準解答為：${correctOptText}</span>`}
+                    ${isCor ? '<span style="color:#16a34a; font-weight:bold;">答對！</span>' : `<span style="color:#dc2626; font-weight:bold;">答錯 ‧ 請先看解析再點「錯題重答」直到全對</span>`}
                   </div>
                   <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:10px 14px; font-size:14pt; color:#334155; line-height:1.5;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
@@ -12161,14 +12808,19 @@ function startW2Quiz(subKey) {
         </div>
 
         <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:24px;">
+          ${wrongIndices.length > 0 ? `
+            <button type="button" class="tool-btn" onclick="startNotesChoiceRetry([${wrongIndices.join(',')}])" style="background:#dc2626; color:#fff; border:none; font-size:17pt; padding:12px 30px; border-radius:30px; font-weight:900; box-shadow:0 4px 14px rgba(220,38,38,0.35);">
+              ${st.isRetryMode ? `🔁 繼續錯題重答（尚剩 ${wrongIndices.length} 題，直到全對）` : `🔁 進行錯題重答（共 ${wrongIndices.length} 題，答對為止）`}
+            </button>
+          ` : ''}
           <button type="button" class="tool-btn primary" onclick="switchTab('tab-similar', document.querySelectorAll('.tab-btn')[5])" style="font-size:17pt; padding:12px 32px; border-radius:30px; font-weight:900; box-shadow:0 4px 14px rgba(2,132,199,0.3);">
             ▶️ 前往下一單元「相似字」挑戰
           </button>
           <button type="button" class="tool-btn" onclick="exportSessionCumulativePdf()" style="background:#10b981; color:#fff; border:none; font-size:17pt; padding:12px 32px; border-radius:30px; font-weight:900; box-shadow:0 4px 14px rgba(16,185,129,0.35);">
             📋 結束當節課，匯出今日總成績單 (PDF) 📄
           </button>
-          <button type="button" class="tool-btn" onclick="startNotesChoiceQuiz()" style="background:#f1f5f9; color:#475569; border:1.5px solid #cbd5e1; font-size:14pt; padding:10px 20px; border-radius:30px;">
-            🔄 重新開始單選測驗
+          <button type="button" class="tool-btn" onclick="requestNewNotesChoiceRound()" style="${st.mastered ? 'background:#0284c7; color:#fff; border:none;' : 'background:#e2e8f0; color:#64748b; border:1.5px dashed #94a3b8;'} font-size:14pt; padding:10px 20px; border-radius:30px; font-weight:bold;">
+            ${st.mastered ? '🔄 開始新一輪單選測驗' : '🔒 完成錯題重答後解鎖新一輪'}
           </button>
         </div>
         <div style="background:#eff6ff; border:2px dashed #3b82f6; border-radius:14px; padding:18px 22px; text-align:center;">
@@ -12189,18 +12841,63 @@ function startW2Quiz(subKey) {
     `;
   }
 
-  // 格式化今日日期 yyyy/MM/dd
+  // 格式化今日日期 yyyy/MM/dd 與現在時間 HH:mm:ss
   function getTodayDateStr() {
     const d = new Date();
     const pad = n => String(n).padStart(2, '0');
     return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())}`;
   }
 
+  function getNowTimeStr() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+
+  function stripAbcdPrefix(text) {
+    return String(text || '').replace(/^\s*(?:（[A-Da-d]）|\([A-Da-d]\)|[A-Da-d][\.、:：])\s*/, '').trim();
+  }
+
+  function shuffleOptionsRelabelABCD(options, ansIdx, forceStyle) {
+    if (!Array.isArray(options) || options.length === 0) return { options: [], ans: 0 };
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+    let style = forceStyle;
+    if (!style) {
+      const sample = String(options[0] || '');
+      if (/^（[A-Da-d]）/.test(sample)) style = 'fullParen';
+      else if (/^\([A-Da-d]\)/.test(sample)) style = 'halfParen';
+      else if (/^[A-Da-d]\./.test(sample)) style = 'dot';
+      else if (/^[A-Da-d]、/.test(sample)) style = 'dun';
+      else style = 'none';
+    }
+    const items = options.map((opt, idx) => ({
+      clean: stripAbcdPrefix(opt),
+      isCorrect: idx === ansIdx
+    }));
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    const newOptions = items.map((it, oIdx) => {
+      const L = letters[oIdx] || String.fromCharCode(65 + oIdx);
+      if (style === 'fullParen') return `（${L}）${it.clean}`;
+      if (style === 'halfParen') return `(${L}) ${it.clean}`;
+      if (style === 'dot') return `${L}. ${it.clean}`;
+      if (style === 'dun') return `${L}、${it.clean}`;
+      return it.clean;
+    });
+    return {
+      options: newOptions,
+      ans: Math.max(0, items.findIndex(it => it.isCorrect))
+    };
+  }
+
   // 跨題型成績送出：完全對齊 115 國文特教課堂教學管理系統後端規範 (submitOnlineQuiz)
-  async function sendAssessmentRecord(testTitle, correctCount, total, wrongList, durationSec, notes, recordId) {
+  async function sendAssessmentRecord(testTitle, correctCount, total, wrongList, durationSec, notes, recordId, quizStatus) {
     const scoreNum = Math.round((correctCount / total) * 100);
     const seat = currentUserSeat || '01';
     const dateStr = getTodayDateStr();
+    const timeStr = getNowTimeStr();
     
     // 依題型自動設定大題分類
     let category = "詞語評量";
@@ -12210,21 +12907,28 @@ function startW2Quiz(subKey) {
       category = "解釋評量";
     } else if (testTitle.includes("相似字")) {
       category = "相似字評量";
-    } else if (testTitle.includes("句型") || testTitle.includes("句子") || testTitle.includes("習作")) {
-      category = "習作與句型評量";
+    } else if (testTitle.includes("詞語一")) {
+      category = "詞語一評量";
+    } else if (testTitle.includes("詞語二")) {
+      category = "詞語二評量";
+    } else if (testTitle.includes("句型") || testTitle.includes("句子") || testTitle.includes("習作") || testTitle.includes("史記") || testTitle.includes("順序")) {
+      category = "習作與課文順序";
     }
 
+    const finalStatus = quizStatus || (scoreNum >= 100 ? '首次即滿分' : '初測待訂正');
     const wrongStr = (Array.isArray(wrongList) && wrongList.length > 0) ? wrongList.join("、") : "全對";
-    const noteText = notes ? `${notes} (正確率${scoreNum}%，耗時${durationSec}秒，錯題:${wrongStr})` : `正確率${scoreNum}%，耗時${durationSec}秒，錯題:${wrongStr}`;
+    const baseNote = notes ? `${notes} (正確率${scoreNum}%，耗時${durationSec}秒，錯題:${wrongStr})` : `正確率${scoreNum}%，耗時${durationSec}秒，錯題:${wrongStr}`;
+    const noteText = baseNote.includes('[時間:') ? baseNote : `${baseNote} [時間:${timeStr}]`;
 
     const payload = {
       action: "submitOnlineQuiz",
       date: dateStr,
-      lesson: CURRENT_LESSON_KEY || "115上B3L7",
+      lesson: CURRENT_LESSON_KEY || "L7 張釋之執法",
       category: category,
       subCategory: testTitle,
       seat: seat,
       score: scoreNum,
+      status: finalStatus,
       maxScore: 100,
       note: noteText
     };
@@ -12312,8 +13016,9 @@ function startW2Quiz(subKey) {
           rec.total,
           [],
           rec.durationSec,
-          '開機/離線自動補傳',
-          rec.id
+          rec.note || '開機/離線自動補傳',
+          rec.id,
+          rec.quizStatus
         );
       } catch (e) {
         console.warn(`[Google試算表] 補傳紀錄 ID ${rec.id} 失敗:`, e);
@@ -12780,14 +13485,12 @@ function initReadingQuiz(mode, isNewShuffle = true) {
     // 題序亂序
     const shuffledRaw = shuffleList(state.rawQuestions);
     state.activeQuestions = shuffledRaw.map(q => {
-      // 選項亂序：將原本的選項轉為物件陣列，記錄是否為正確解答
+      // 選項亂序：剝除舊選項代號並轉換為物件陣列，確保 ABCD 依序重新標示
       const opts = q.options.map((optText, idx) => ({
-        text: optText,
+        text: typeof stripAbcdPrefix === 'function' ? stripAbcdPrefix(optText) : optText,
         isCorrect: (idx === q.answer)
       }));
       const shuffledOpts = shuffleList(opts);
-      // 確保打亂後，新陣列的索引 0, 1, 2, 3 分別對應顯示 (A), (B), (C), (D)
-      // 如此既達成選項亂序，螢幕上的 ABCD 永遠保持正常順序排列不紊亂
       return {
         ...q,
         shuffledOptions: shuffledOpts,
@@ -12799,6 +13502,8 @@ function initReadingQuiz(mode, isNewShuffle = true) {
   state.userAnswers = {};
   state.isSubmitted = false;
   state.isRetryMode = false;
+  state.isRetryCompleted = false;
+  state.firstAttemptScore = null;
   state.retryQuestions = [];
   state.startTime = Date.now();
 
@@ -13019,23 +13724,44 @@ function submitReadingQuiz(mode) {
 
       // 登錄成果至試算表 (記錄達成全數訂正)
       sendAssessmentRecord(
-        (mode === 'H' ? '課文理解H' : '課文理解L'),
+        (mode === 'H' ? '課文理解二（普通版）' : '課文理解一（易讀版）'),
         10,
         10,
         [],
         state.durationSec,
-        `【錯題精熟達標】第一次得分:${state.firstAttemptScore}分(耗時${state.firstAttemptDuration}秒)，錯題已全數訂正練習至全對！`
+        `初測 ${state.firstAttemptScore}分(耗時${state.firstAttemptDuration}秒) ➔ 錯題已全數訂正精熟！`,
+        null,
+        '錯題全對精熟'
       );
 
-      alert(`🎉 恭喜！所有錯題已全數自主訂正練習完成，達成 100% 精熟達標！成績已同步更新至中央試算表。`);
+      alert(`🎉 恭喜！所有錯題已全數自主訂正練習完成，達成 100% 精熟達標！成績已同步更新至中央試算表，現可開始新一輪練習。`);
       
       // 更新結算畫面
       showReadingResultPanel(mode, 100, 10, 4, 6, state.firstAttemptDuration, true);
     } else {
-      // 仍有部分錯題未答對，繼續針對剩下的錯題精練
-      state.retryQuestions = stillWrongQuestions;
+      // 仍有部分錯題未答對，選項重新洗牌後繼續針對剩下的錯題精練
+      state.retryQuestions = stillWrongQuestions.map(q => {
+        const opts = q.shuffledOptions.map(o => ({ text: typeof stripAbcdPrefix === 'function' ? stripAbcdPrefix(o.text) : o.text, isCorrect: o.isCorrect }));
+        const reShuffled = shuffleList(opts);
+        return {
+          ...q,
+          shuffledOptions: reShuffled,
+          correctShuffledIndex: reShuffled.findIndex(o => o.isCorrect)
+        };
+      });
       state.userAnswers = {};
-      alert(`訂正完成 ${retryCorrectCount} 題，尚有 ${stillWrongQuestions.length} 題未完全正確，請看解析後再次嘗試，直到全對！`);
+      const stillWrongNames = stillWrongQuestions.map(q => `Q${q.id}`);
+      sendAssessmentRecord(
+        (mode === 'H' ? '課文理解二（普通版）' : '課文理解一（易讀版）'),
+        10 - stillWrongQuestions.length,
+        10,
+        stillWrongNames,
+        state.durationSec,
+        `初測 ${state.firstAttemptScore}分 ➔ 錯題重答中(剩${stillWrongQuestions.length}題)`,
+        null,
+        `錯題重答中(剩${stillWrongQuestions.length}題)`
+      );
+      alert(`訂正完成 ${retryCorrectCount} 題，尚有 ${stillWrongQuestions.length} 題未完全正確，選項已重新排列，請看解析後再次嘗試直到全對！`);
       
       const retryCountEl = document.getElementById(`rq_${mode}_retryCountDisplay`);
       if (retryCountEl) retryCountEl.textContent = stillWrongQuestions.length;
@@ -13079,13 +13805,16 @@ function submitReadingQuiz(mode) {
 
   // 登錄試算表
   const wrongStemList = wrongQuestions.map(q => `Q${q.id}(${q.level})`);
+  const firstStatus = (totalScore === 100) ? '首次即滿分' : '初測待訂正';
   sendAssessmentRecord(
-    (mode === 'H' ? '課文理解H' : '課文理解L'),
+    (mode === 'H' ? '課文理解二（普通版）' : '課文理解一（易讀版）'),
     correctCount,
     10,
     wrongStemList,
     elapsedSec,
-    `【第一次測驗】表面語意:${surfCorrect}/4，深層語意:${deepCorrect}/6`
+    `表面語意:${surfCorrect}/4，深層語意:${deepCorrect}/6`,
+    null,
+    firstStatus
   );
 
   // 呈現結果面板
@@ -13128,6 +13857,7 @@ function showReadingResultPanel(mode, score, correctCount, surfCorrect, deepCorr
 
   const celEl = document.getElementById(`${prefix}_celebrateText`);
   const btnRetry = document.getElementById(`${prefix}_btnRetryWrong`);
+  const btnResetFull = document.getElementById(`${prefix}_btnResetFull`);
 
   const letters = ['A', 'B', 'C', 'D'];
 
@@ -13136,11 +13866,23 @@ function showReadingResultPanel(mode, score, correctCount, surfCorrect, deepCorr
       celEl.innerHTML = `<span style="color:#16a34a;">🎉 太棒了！達成 100% 精熟全對目標！表現非常優異！</span>`;
     }
     if (btnRetry) btnRetry.style.display = 'none';
+    if (btnResetFull) {
+      btnResetFull.style.background = '#0284c7';
+      btnResetFull.style.color = '#ffffff';
+      btnResetFull.style.border = 'none';
+      btnResetFull.textContent = '🔄 開始新一輪完整重測（題目與選項全新亂序）';
+    }
   } else {
     if (celEl) {
       celEl.innerHTML = `<span style="color:#ea580c;">💪 測驗完成！共有 ${10 - correctCount} 題需要訂正，請參考下方解析進行錯題強化練習！</span>`;
     }
     if (btnRetry) btnRetry.style.display = 'inline-block';
+    if (btnResetFull) {
+      btnResetFull.style.background = '#cbd5e1';
+      btnResetFull.style.color = '#475569';
+      btnResetFull.style.border = '1.5px dashed #94a3b8';
+      btnResetFull.textContent = '🔒 完成錯題強化練習後解鎖新一輪';
+    }
   }
 
   // 渲染錯題解析
@@ -13264,8 +14006,13 @@ function resetReadingQuizFull(mode) {
   const state = readingQuizState[mode];
   if (!state) return;
 
+  if (state.isSubmitted && !state.isRetryCompleted && state.firstAttemptScore !== null && state.firstAttemptScore < 100) {
+    alert('🔒 尚有錯題未訂正完成！請先點擊「🔁 進行錯題強化練習」，將所有錯題答對至 100% 精熟後，再開始新一輪重測。');
+    return;
+  }
+
   if (state.isSubmitted || state.isRetryMode || Object.keys(state.userAnswers).length > 0) {
-    if (!confirm('確定要重新抽題嗎？題目與選項將會全新亂序排列，並重新開始計時！')) {
+    if (!confirm('確定要開始新一輪完整重測嗎？題目與選項將會全新亂序排列，並重新開始計時！')) {
       return;
     }
   }
