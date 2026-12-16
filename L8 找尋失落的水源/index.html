@@ -4426,7 +4426,7 @@ const WORDS1_DATA = [
     "radical": "水部（4畫）",
     "structure": "獨體字（中間一豎勾，兩旁像水波流動）",
     "mnemonic": "中間一條主水流，左右兩邊小水花濺開就是「水」。",
-    "img": ""
+    "img": "assets/images/詞語一/水.jpg"
   },
   {
     "id": 2,
@@ -4469,7 +4469,7 @@ const WORDS1_DATA = [
     "radical": "山部（3畫）",
     "structure": "獨體字（三座高高低低的山峰）",
     "mnemonic": "中間最高峰、左右兩座小山峰並排在一起就是「山」。",
-    "img": ""
+    "img": "assets/images/詞語一/山.jpg"
   },
   {
     "id": 3,
@@ -4512,7 +4512,7 @@ const WORDS1_DATA = [
     "radical": "土部（3畫）",
     "structure": "獨體字（上短橫、中一豎、下長橫）",
     "mnemonic": "小樹苗在長長的地面「一」上長出來，上短下長就是「土」。",
-    "img": ""
+    "img": "assets/images/詞語一/土.jpg"
   },
   {
     "id": 4,
@@ -4555,7 +4555,7 @@ const WORDS1_DATA = [
     "radical": "手部（7畫）",
     "structure": "左右結構（扌＋戈）",
     "mnemonic": "左邊一隻「手（扌）」，右邊拿工具「戈」去搜尋就是「找」。",
-    "img": ""
+    "img": "assets/images/詞語一/找.jpg"
   },
   {
     "id": 5,
@@ -4598,7 +4598,7 @@ const WORDS1_DATA = [
     "radical": "冫部（6畫）",
     "structure": "左右結構（冫＋水）",
     "mnemonic": "兩點寒氣「冫」加在「水」旁邊，水就變冷成「冰」。",
-    "img": ""
+    "img": "assets/images/詞語一/冰.jpg"
   },
   {
     "id": 6,
@@ -4641,7 +4641,7 @@ const WORDS1_DATA = [
     "radical": "女部（6畫）",
     "structure": "左右結構（女＋子）",
     "mnemonic": "「女」孩子抱著小「子」孩，母子平安在一起就是「好」。",
-    "img": ""
+    "img": "assets/images/詞語一/好.jpg"
   },
   {
     "id": 7,
@@ -4684,7 +4684,7 @@ const WORDS1_DATA = [
     "radical": "口部（12畫）",
     "structure": "左右結構（口＋曷）",
     "mnemonic": "左邊一張「口」對著太陽「曷」大口吞水就是「喝」。",
-    "img": ""
+    "img": "assets/images/詞語一/喝.jpg"
   }
 ];
 
@@ -14174,5 +14174,20 @@ function resetReadingQuizFull(mode) {
 
 </script>
 
+
+  <!-- 單圖放大檢視燈箱（防洩題・隱藏切換箭頭） -->
+  <div id="imageLightboxOverlay" style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:10000; display:none; align-items:center; justify-content:center; flex-direction:column;" onclick="if(event.target===this)closeImageLightbox()">
+    <div style="position:absolute; top:20px; right:30px; display:flex; gap:16px;">
+      <button type="button" class="tool-btn" onclick="closeImageLightbox()" style="background:#ef4444; color:#fff; font-size:16pt; padding:6px 16px; border-radius:8px; border:none;">✕ 關閉</button>
+    </div>
+    <div style="display:flex; align-items:center; gap:20px; max-width:95vw; max-height:85vh;">
+      <button type="button" id="lightboxPrevBtn" class="tool-btn" onclick="switchLightboxImage(-1)" style="display:none; background:rgba(255,255,255,0.25); color:#fff; font-size:28pt; padding:12px 18px; border-radius:50%; border:none; cursor:pointer;">❮</button>
+      <div style="text-align:center;">
+        <img id="lightboxImage" alt="生活情境放大照片" style="max-width:80vw; max-height:75vh; object-fit:contain; border-radius:8px; box-shadow:0 8px 30px rgba(0,0,0,0.5);" />
+        <div id="lightboxCaption" style="color:#fff; font-size:16pt; margin-top:12px; font-weight:bold;"></div>
+      </div>
+      <button type="button" id="lightboxNextBtn" class="tool-btn" onclick="switchLightboxImage(1)" style="display:none; background:rgba(255,255,255,0.25); color:#fff; font-size:28pt; padding:12px 18px; border-radius:50%; border:none; cursor:pointer;">❯</button>
+    </div>
+  </div>
 </body>
 </html>
