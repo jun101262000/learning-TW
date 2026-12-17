@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎧 示範有聲報讀卷 ‧ 學生紙本對照專用</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --bg-page: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "標楷體", "DFKai-SB", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      padding: 24px 16px 80px;
+      line-height: 1.8;
+      font-size: 18pt;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    header {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .badge-code {
+      display: inline-block;
+      align-self: flex-start;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+    }
+    h1 {
+      font-size: 26px;
+      color: #0369a1;
+      font-weight: 900;
+    }
+    .instructions {
+      font-size: 16px;
+      color: var(--text-muted);
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      padding: 10px 14px;
+      border-radius: 6px;
+    }
+    .question-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .q-num {
+      font-size: 20px;
+      font-weight: 900;
+      color: #0369a1;
+    }
+    .speak-btn {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 18px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .speak-btn:hover { background: #0369a1; transform: scale(1.02); }
+    .speak-btn:active { transform: scale(0.98); }
+    .speak-btn.speaking { background: #10b981; animation: pulse 1s infinite alternate; }
+    @keyframes pulse {
+      from { opacity: 0.85; }
+      to { opacity: 1; transform: scale(1.03); }
+    }
+    .q-stem {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 18px;
+      padding-left: 8px;
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .opt-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .opt-btn:hover { background: #e2e8f0; }
+    .footer-bar {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 15px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge-code">🏷️ 考卷代號：SAMPLE-01</span>
+      <h1>🎧 示範有聲報讀卷（國文閱讀與理解）</h1>
+      <div class="instructions">
+        💡 <strong>作答說明：</strong>請拿出您的<strong>紙本考卷</strong>。點擊下方的「🔊 報讀本題」聽題目與選項，聽完後請直接在紙本考卷上用筆寫下答案。
+      </div>
+    </header>
+
+    <!-- 第 1 題 -->
+    <div class="question-card" id="q1">
+      <div class="q-header">
+        <span class="q-num">第 1 題</span>
+        <button class="speak-btn" onclick="speakQuestion('第1題。下列哪一個詞語的讀音正確？選項 A，予謂菊，讀音與。選項 B，陶後鮮有聞，讀音顯。選項 C，濯清漣而不妖，讀音濁。選項 D，亭亭淨植，讀音職。', this)">🔊 報讀第 1 題</button>
+      </div>
+      <div class="q-stem">下列哪一個詞語的讀音「正確」？</div>
+      <div class="options-grid">
+        <div class="option-item">
+          <button class="opt-btn" onclick="speakText('選項 A：予謂菊，讀音與')">🔊</button>
+          <span>(A) 「予」謂菊：音 ㄩˇ</span>
+        </div>
+        <div class="option-item">
+          <button class="opt-btn" onclick="speakText('選項 B：陶後鮮有聞，讀音顯')">🔊</button>
+          <span>(B) 陶後「鮮」有聞：音 ㄒㄧㄢˇ</span>
+        </div>
+        <div class="option-item">
+          <button class="opt-btn" onclick="speakText('選項 C：濯清漣而不妖，讀音濁')">🔊</button>
+          <span>(C) 「濯」清漣而不妖：音 ㄓㄨㄛˊ</span>
+        </div>
+        <div class="option-item">
+          <button class="opt-btn" onclick="speakText('選項 D：亭亭淨植，讀音職')">🔊</button>
+          <span>(D) 亭亭淨「植」：音 ㄓˊ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 2 題 -->
+    <div class="question-card" id="q2">
+      <div class="q-header">
+        <span class="q-num">第 2 題</span>
+        <button class="speak-btn" onclick="speakQuestion('第2題。在周敦頤的〈愛蓮說〉中，作者以蓮花象徵下列哪一種人的高尚品德？選項 A，隱士。選項 B，君子。選項 C，富貴者。選項 D，遊俠。', this)">🔊 報讀第 2 題</button>
+      </div>
+      <div class="q-stem">在周敦頤〈愛蓮說〉中，作者以「蓮花」象徵下列哪一種人的高尚品德？</div>
+      <div class="options-grid">
+        <div class="option-item">
+          <button class="opt-btn" onclick="speakText('選項 A：隱士')">🔊</button>
+          <span>(A) 隱居避世的隱士</span>
+        </div>
+        <div class="option-item">
+          <button class="opt-btn" onclick="speakText('選項 B：君子')">🔊</button>
+          <span>(B) 品格高尚的君子</span>
+        </div>
+        <div class="option-item">
+          <button class="opt-btn" onclick="speakText('選項 C：富貴者')">🔊</button>
+          <span>(C) 追求榮華的富貴者</span>
+        </div>
+        <div class="option-item">
+          <button class="opt-btn" onclick="speakText('選項 D：遊俠')">🔊</button>
+          <span>(D) 行俠仗義的遊俠</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      🎧 115 國文數位教學 ‧ 有聲卷報讀輔助系統
+    </div>
+  </div>
+
+  <script>
+    let currentUtterance = null;
+    let currentBtn = null;
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        alert('您的瀏覽器不支援語音合成報讀功能！');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-TW';
+      u.rate = 0.95; // 稍微放慢，適合特教學生聆聽
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakQuestion(fullText, btn) {
+      if (!('speechSynthesis' in window)) {
+        alert('您的瀏覽器不支援語音合成報讀功能！');
+        return;
+      }
+      if (currentBtn === btn && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        btn.classList.remove('speaking');
+        btn.innerHTML = btn.innerHTML.replace('⏹️ 停止報讀', '🔊 報讀');
+        currentBtn = null;
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      if (currentBtn) {
+        currentBtn.classList.remove('speaking');
+        currentBtn.innerHTML = currentBtn.innerHTML.replace('⏹️ 停止報讀', '🔊 報讀');
+      }
+
+      const u = new SpeechSynthesisUtterance(fullText);
+      u.lang = 'zh-TW';
+      u.rate = 0.9;
+      u.onstart = () => {
+        btn.classList.add('speaking');
+        btn.innerHTML = btn.innerHTML.replace('🔊 報讀', '⏹️ 停止報讀');
+        currentBtn = btn;
+      };
+      u.onend = () => {
+        btn.classList.remove('speaking');
+        btn.innerHTML = btn.innerHTML.replace('⏹️ 停止報讀', '🔊 報讀');
+        currentBtn = null;
+      };
+      u.onerror = () => {
+        btn.classList.remove('speaking');
+        btn.innerHTML = btn.innerHTML.replace('⏹️ 停止報讀', '🔊 報讀');
+        currentBtn = null;
+      };
+      window.speechSynthesis.speak(u);
+    }
+  </script>
+</body>
+</html>

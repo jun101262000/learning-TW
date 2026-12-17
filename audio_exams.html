@@ -287,18 +287,55 @@
       align-items: center;
       margin-bottom: 12px;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+    .code-badges-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
     .exam-code-badge {
       background: #0284c7;
       color: #ffffff;
       font-size: 14px;
       font-weight: 900;
-      padding: 4px 12px;
+      padding: 4px 11px;
       border-radius: 8px;
       letter-spacing: 1px;
       display: inline-flex;
       align-items: center;
       gap: 4px;
+    }
+    .exam-num-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1.5px solid #7dd3fc;
+      font-size: 13.5px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .top-key-btn {
+      font-family: inherit;
+      background: #ffffff;
+      color: #0369a1;
+      border: 1.5px solid #7dd3fc;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .top-key-btn:hover { background: #e0f2fe; }
+    .top-key-btn.unlocked {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
     }
     .exam-unit-badge {
       background: #e0f2fe;
@@ -581,31 +618,34 @@
     <!-- 頂部導航 -->
     <nav class="top-nav">
       <a href="./index.html" class="back-btn">← 返回 115數位學習首頁</a>
-      <span style="font-size:14px; color:#64748b;">115學年度 國文有聲支持體系</span>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span style="font-size:14px; color:#64748b;">115學年度 國文有聲支持體系</span>
+        <button type="button" class="top-key-btn" id="portalKeyBtn" onclick="handlePortalKeyClick()">🔑 對答案</button>
+      </div>
     </nav>
 
     <!-- 標題橫幅 -->
     <header class="hero-header">
       <h1>🎧 115 國文有聲考卷專區</h1>
       <p>
-        支援學生<strong>紙本考卷作答</strong>與<strong>語音逐題報讀</strong>。輸入考卷代號或點選清單，即可一鍵聽讀題目與選項！
+        支援學生<strong>在家或課堂紙本考卷作答</strong>與<strong>語音逐題報讀</strong>。輸入英文編碼或 3 碼數字快捷碼，即可一鍵聽讀題目與選項！
       </p>
     </header>
 
     <!-- 🔍 代號直達聽讀區 -->
     <section class="search-card">
       <div class="search-title">
-        <span>⚡ 考卷代號直達聽讀</span>
+        <span>⚡ 考卷編碼 ／ 數字快捷碼直達聽讀</span>
       </div>
       <div class="search-subtitle">
-        請看您的<strong>紙本考卷右上角</strong>標註的代號（例如：<strong>L4-01</strong> 或 <strong>L5-01</strong>）：
+        請輸入<strong>紙本考卷右上角</strong>的英文編碼（大小寫皆可，如 <strong>L8-NB</strong>、<strong>l8rl1</strong>）或 3 碼數字快捷碼（如 <strong>852</strong>、<strong>881</strong>）：
       </div>
       <form class="search-form" onsubmit="handleCodeSearch(event)">
         <input 
           type="text" 
           id="codeInput" 
           class="code-input" 
-          placeholder="輸入代號 (例: L4-01)" 
+          placeholder="輸入編碼 (例: L8-NB 或 852)" 
           autocomplete="off" 
           spellcheck="false"
           maxlength="16"
@@ -616,7 +656,7 @@
       </form>
       <!-- 快捷代號提示點選 -->
       <div class="quick-tags" id="quickTagsContainer">
-        <span>💡 常用代號快捷：</span>
+        <span>💡 第 8 課常用快捷：</span>
         <!-- 點擊直接填入搜尋 -->
       </div>
     </section>
@@ -637,23 +677,36 @@
     <!-- 老師備課說明 (可折疊) -->
     <section class="guide-accordion">
       <div class="guide-header" onclick="toggleGuide()">
-        <span>👩‍🏫 教師備課指南：如何在此專區新增一份新考卷？</span>
+        <span>👩‍🏫 雙軌編碼規則與備課上架說明</span>
         <span id="guideArrow">▼ 展開說明</span>
       </div>
       <div class="guide-body" id="guideBody">
-        <p>本專區採用<strong>「檔案資料解耦」</strong>架構，老師在其他地方做好考卷後，只要 3 步驟即可完成上架：</p>
+        <p><strong>📌 雙軌編碼邏輯（英文主碼 ＋ 3 碼數字快捷碼）：</strong></p>
         <ol>
-          <li><strong>放置 Word 卷：</strong>將製作好的空白學生紙本卷（.docx）存入資料夾 <code>./有聲考卷/word/</code> 中。（若使用 Google Drive 雲端連結亦可）。</li>
-          <li><strong>放置 HTML 報讀卷：</strong>將具有報讀按鈕的 HTML 考卷存入資料夾 <code>./有聲考卷/html/</code> 中。</li>
-          <li><strong>在清單登記代號：</strong>打開 <code>./有聲考卷/exams_data.js</code>，在清單中填寫代號（如 <code>L6-01</code>）、名稱與路徑，儲存後重新整理本頁面即可自動呈現！</li>
+          <li><strong>英文主碼（不分大小寫、漏打「-」亦相容）：</strong><code>[課別]-[題型][卷別/階段]</code>，例如 <code>L8-NA~NC</code>（解釋 A~C）、<code>L8-SB~SC</code>（相似字 B~C）、<code>L8-RH1~RH3</code>（普通版理解：1前測／2後測／3補考）、<code>L8-RL1~RL3</code>（易讀版理解：1前測／2後測／3補考）。</li>
+          <li><strong>數字快捷碼（對齊電子書分頁順序）：</strong><code>[課別] + [5=解釋 / 6=相似字 / 7=普通理解 / 8=易讀理解] + [1~3卷別]</code>，例如 <code>851~853</code>（解釋 A~C）、<code>862~863</code>（相似字 B~C）、<code>871~873</code>（普通理解）、<code>881~883</code>（易讀理解）。</li>
+          <li><strong>右上角「🔑 對答案」功能：</strong>點擊考卷右上角（或本專區右上角）的「🔑 對答案」並輸入系統第一層驗證碼，即可在任一有聲卷使用「逐題點擊揭曉」與「全卷展開解答與解析」。</li>
         </ol>
-        <p style="color:#0369a1; font-weight:bold;">✨ 小提醒：紙本考卷右上角請務必印上相同的「代號」，學生上課時只需在上方打代號就能秒開考卷！</p>
       </div>
     </section>
 
     <footer>
-      <p>115學年度教材數位化專案 ｜ 國文特教課堂教學管理系統</p>
+      <p>原版架構：米克師 ｜ 教學研發、意象多媒體與適性數位化：Jun的晨光慢步 ｜ CC BY-NC-SA 4.0</p>
     </footer>
+  </div>
+
+  <!-- 🔑 對答案驗證視窗 -->
+  <div class="modal-overlay" id="portalAuthModal" onclick="closePortalAuthModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-title">🔑 開啟對答案模式</div>
+      <div class="modal-subtitle">驗證通過後，開啟各份有聲卷皆可直接逐題或全卷對答案：</div>
+      <input type="password" id="portalPinInput" style="width:100%; font-family:inherit; font-size:18px; padding:10px 14px; border:2px solid #38bdf8; border-radius:10px; text-align:center; margin-bottom:10px; outline:none;" placeholder="請輸入第一層驗證碼..." onkeydown="if(event.key==='Enter') verifyPortalPin()">
+      <div id="portalPinMsg" style="min-height:22px; font-size:14px; font-weight:bold; color:#dc2626; margin-bottom:12px;"></div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn modal-btn-copy" id="portalVerifyBtn" onclick="verifyPortalPin()">確認解鎖</button>
+        <button type="button" class="modal-btn modal-btn-close" onclick="closePortalAuthModal()">取消</button>
+      </div>
+    </div>
   </div>
 
   <!-- QR Code 彈跳視窗 -->
@@ -712,6 +765,9 @@
       }
     ];
 
+    const MANAGEMENT_API_URL = "https://script.google.com/macros/s/AKfycbz55BvjA24C7uR5VN1oRvMGO9NvciNGBGIyrobwjHXhslDlZEMDCAnubqiNNvoBFWUemw/exec";
+    const SESSION_UNLOCK_KEY = "agy_audio_exam_teacher_unlocked_v1";
+
     let currentFilter = 'ALL';
     let currentModalUrl = '';
 
@@ -722,15 +778,123 @@
       return FALLBACK_EXAMS;
     }
 
+    function normalizeCodeKey(str) {
+      return String(str || '').trim().toUpperCase().replace(/[\s\-_－—]/g, '');
+    }
+
+    function normalizeNumericKey(str) {
+      const s = String(str || '').trim();
+      if (!/^\d+$/.test(s)) return null;
+      return String(parseInt(s, 10));
+    }
+
+    function findExamByInput(rawInput) {
+      const exams = getExamsList();
+      const norm = normalizeCodeKey(rawInput);
+      if (!norm) return null;
+      const numNorm = normalizeNumericKey(norm);
+      return exams.find(item => {
+        if (normalizeCodeKey(item.code) === norm) return true;
+        if (item.numCode && normalizeCodeKey(item.numCode) === norm) return true;
+        if (numNorm !== null && item.numCode && normalizeNumericKey(item.numCode) === numNorm) return true;
+        if (Array.isArray(item.aliases) && item.aliases.some(a => normalizeCodeKey(a) === norm)) return true;
+        return false;
+      }) || null;
+    }
+
+    function syncPortalKeyBtn() {
+      const btn = document.getElementById('portalKeyBtn');
+      if (!btn) return;
+      const unlocked = (sessionStorage.getItem(SESSION_UNLOCK_KEY) === '1');
+      btn.classList.toggle('unlocked', unlocked);
+      btn.textContent = unlocked ? '🔒 結束對答案' : '🔑 對答案';
+    }
+
+    function handlePortalKeyClick() {
+      if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === '1') {
+        sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+        syncPortalKeyBtn();
+        showToast('🔒 已結束對答案模式，恢復純淨聽讀狀態');
+        return;
+      }
+      document.getElementById('portalPinMsg').textContent = '';
+      document.getElementById('portalPinInput').value = '';
+      document.getElementById('portalAuthModal').classList.add('active');
+      setTimeout(() => document.getElementById('portalPinInput').focus(), 60);
+    }
+
+    function closePortalAuthModal() {
+      document.getElementById('portalAuthModal').classList.remove('active');
+    }
+
+    async function verifyPortalPin() {
+      const input = document.getElementById('portalPinInput');
+      const msg = document.getElementById('portalPinMsg');
+      const btn = document.getElementById('portalVerifyBtn');
+      const pin = (input.value || '').trim();
+      if (!pin) {
+        msg.style.color = '#dc2626';
+        msg.textContent = '⚠️ 請先輸入驗證碼！';
+        return;
+      }
+      msg.style.color = '#0284c7';
+      msg.textContent = '⏳ 正在連線驗證...';
+      btn.disabled = true;
+      try {
+        const resp = await fetch(MANAGEMENT_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'verifyLevel1', password: pin })
+        });
+        const res = await resp.json();
+        btn.disabled = false;
+        if (res && res.status === 'success' && res.verified) {
+          sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');
+          syncPortalKeyBtn();
+          closePortalAuthModal();
+          showToast('🔓 已開啟對答案模式！點開有聲考卷即可逐題或全卷對答案');
+        } else {
+          msg.style.color = '#dc2626';
+          msg.textContent = (res && res.message) ? ('❌ ' + res.message) : '❌ 驗證碼錯誤，請重新確認！';
+        }
+      } catch (err) {
+        btn.disabled = false;
+        msg.style.color = '#dc2626';
+        msg.textContent = '❌ 網路連線失敗，請檢查網路狀態後再試';
+      }
+    }
+
     // 初始化渲染
     window.addEventListener('DOMContentLoaded', () => {
+      syncPortalKeyBtn();
       initFilterPills();
       initQuickTags();
-      renderExamsGrid();
-      
-      // 自動聚焦於搜尋框
+
+      // 支援網址參數 ?unit=L8 或 ?code=L8-NB / ?code=852
+      const params = new URLSearchParams(window.location.search);
+      const qUnit = params.get('unit');
+      const qCode = params.get('code');
+
+      if (qUnit) {
+        const btns = Array.from(document.querySelectorAll('.filter-btn'));
+        const targetBtn = btns.find(b => b.textContent.toUpperCase().includes(qUnit.toUpperCase()));
+        if (targetBtn) {
+          targetBtn.click();
+        } else {
+          renderExamsGrid();
+        }
+      } else {
+        renderExamsGrid();
+      }
+
       const input = document.getElementById('codeInput');
-      if (input) {
+      if (qCode && input) {
+        input.value = qCode;
+        const found = findExamByInput(qCode);
+        if (found) {
+          highlightExamCard(found);
+        }
+      } else if (input) {
         input.focus();
       }
     });
@@ -750,16 +914,16 @@
       });
     }
 
-    // 初始化快速標籤 (在搜尋框下方顯示前幾組代號)
+    // 初始化快速標籤 (顯示第 8 課代表性雙軌代號)
     function initQuickTags() {
       const exams = getExamsList();
       const container = document.getElementById('quickTagsContainer');
-      const topCodes = exams.slice(0, 6);
+      const topCodes = exams.slice(0, 8);
       
       topCodes.forEach(item => {
         const pill = document.createElement('span');
         pill.className = 'quick-tag-pill';
-        pill.textContent = item.code;
+        pill.textContent = item.numCode ? `${item.code} (${item.numCode})` : item.code;
         pill.title = item.title;
         pill.onclick = () => {
           const input = document.getElementById('codeInput');
@@ -813,10 +977,18 @@
         const isExternalWord = exam.wordUrl.startsWith('http://') || exam.wordUrl.startsWith('https://');
         const wordDownloadAttr = isExternalWord ? `target="_blank"` : `download`;
 
+        const numBadgeHtml = exam.numCode
+          ? `<span class="exam-num-badge" title="數字快捷碼">🔢 ${exam.numCode}</span>`
+          : '';
+        const qrDisplayCode = exam.numCode ? `${exam.code}（快捷碼 ${exam.numCode}）` : exam.code;
+
         card.innerHTML = `
           <div>
             <div class="card-top">
-              <span class="exam-code-badge" title="紙本考卷對照代號">🏷️ ${exam.code}</span>
+              <div class="code-badges-group">
+                <span class="exam-code-badge" title="英文主編碼">🏷️ ${exam.code}</span>
+                ${numBadgeHtml}
+              </div>
               <span class="exam-unit-badge">${exam.unit || '國文考卷'}</span>
             </div>
             <h2 class="exam-title">${exam.title}</h2>
@@ -828,10 +1000,10 @@
               <span>🎧 開啟有聲報讀</span>
             </a>
             <div class="action-sub-row">
-              <a href="${exam.wordUrl}" ${wordDownloadAttr} class="action-btn-word" title="下載紙本題目卷列印">
+              <a href="${exam.wordUrl}" ${wordDownloadAttr} class="action-btn-word" title="下載空白紙本題目卷列印">
                 <span>📄 下載紙本 Word</span>
               </a>
-              <button class="action-btn-qr" onclick="openQrModal('${exam.code}', '${exam.title}', '${exam.htmlUrl}')" title="顯示專屬 QR Code">
+              <button class="action-btn-qr" onclick="openQrModal('${qrDisplayCode}', '${exam.title}', '${exam.htmlUrl}')" title="顯示專屬 QR Code">
                 <span>📱 碼</span>
               </button>
             </div>
@@ -841,47 +1013,43 @@
       });
     }
 
-    // 🔍 代號搜尋直達邏輯
+    function highlightExamCard(found) {
+      if (currentFilter !== 'ALL' && found.unit !== currentFilter) {
+        setFilter('ALL', document.querySelector('.filter-btn'));
+      }
+      const safeCode = found.code.replace(/[^a-zA-Z0-9_-]/g, '');
+      const targetCard = document.getElementById(`exam-card-${safeCode}`);
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetCard.classList.add('highlight');
+        setTimeout(() => targetCard.classList.remove('highlight'), 3500);
+      }
+    }
+
+    // 🔍 代號搜尋直達邏輯（支援英文主碼、漏打連字號容錯、3碼/4碼數字快捷碼，同步開啟防平板阻擋）
     function handleCodeSearch(e) {
       if (e) e.preventDefault();
       const input = document.getElementById('codeInput');
       const rawCode = (input.value || '').trim();
       if (!rawCode) {
-        showToast('⚠️ 請先輸入考卷代號（例如：L4-01）！');
+        showToast('⚠️ 請先輸入考卷編碼（例如：L8-NB 或 852）！');
         input.focus();
         return;
       }
 
-      const searchCode = rawCode.toUpperCase();
-      const exams = getExamsList();
-      const found = exams.find(item => item.code.toUpperCase() === searchCode);
-
+      const found = findExamByInput(rawCode);
       if (found) {
-        showToast(`🎉 找到考卷【${found.code}】！正在開啟有聲報讀...`);
-        
-        // 若當前卡片在被篩選隱藏的單元，自動切換至全部
-        if (currentFilter !== 'ALL' && found.unit !== currentFilter) {
-          setFilter('ALL', document.querySelector('.filter-btn'));
+        const label = found.numCode ? `${found.code} (${found.numCode})` : found.code;
+        showToast(`🎉 找到考卷【${label}】！正在開啟有聲報讀...`);
+        highlightExamCard(found);
+
+        // 同步於使用者點擊手勢內直接開啟，避免平板 Safari / 手機瀏覽器阻擋彈出視窗
+        const win = window.open(found.htmlUrl, '_blank');
+        if (!win) {
+          window.location.href = found.htmlUrl;
         }
-
-        // 滾動並高亮該卡片
-        const safeCode = found.code.replace(/[^a-zA-Z0-9_-]/g, '');
-        const targetCard = document.getElementById(`exam-card-${safeCode}`);
-        if (targetCard) {
-          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          targetCard.classList.add('highlight');
-          setTimeout(() => {
-            targetCard.classList.remove('highlight');
-          }, 3500);
-        }
-
-        // 1 秒後於新分頁開啟有聲報讀頁面
-        setTimeout(() => {
-          window.open(found.htmlUrl, '_blank');
-        }, 600);
-
       } else {
-        showToast(`❌ 找不到代號「${rawCode}」，請檢查是否輸入正確！`);
+        showToast(`❌ 找不到編碼「${rawCode}」，請確認紙本右上角代號（例：L8-NB 或 852）！`);
         input.select();
       }
     }

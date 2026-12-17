@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎧 [L8-RH3] 第八課〈找尋失落的水源〉課文理解學習單【普通版・補考分層亂序卷】</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --accent-warm: #f59e0b;
+      --accent-green: #10b981;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-card: #cbd5e1;
+      /* 規範 2.1: 上方功能列 16pt、有聲卷主體內容 16pt */
+      --topbar-font-size: 16pt;
+      --content-font-size: 16pt;
+    }
+    body.large-font {
+      --content-font-size: 19.5pt;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "標楷體", "DFKai-SB", "BiauKai", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: var(--content-font-size);
+      line-height: 1.75;
+      padding: 14px 76px 90px 16px;
+      position: relative;
+    }
+    @media (max-width: 768px) {
+      body { padding: 12px 60px 90px 10px; }
+    }
+
+    /* 規範 2.2: 上方功能列 (16pt、可一鍵同步收合與展開) */
+    #topBarExpandPill {
+      display: none;
+      position: fixed;
+      top: 12px;
+      left: 14px;
+      z-index: 2500;
+      background: rgba(2, 132, 199, 0.92);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-family: inherit;
+      font-size: 14pt;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+      backdrop-filter: blur(6px);
+    }
+    header.top-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 1500;
+      max-width: 980px;
+      margin: 0 auto 18px auto;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: var(--topbar-font-size);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
+    }
+    header.top-bar.collapsed { display: none !important; }
+    .top-bar-left, .top-bar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 14.5pt;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .nav-btn.primary { background: #0284c7; color: #ffffff; border-color: #0284c7; }
+    .nav-btn.primary:hover { background: #0369a1; }
+    .nav-btn.word-dl { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .nav-btn.word-dl:hover { background: #fde68a; }
+    .nav-btn.key-btn { background: #f8fafc; color: #0369a1; border-color: #7dd3fc; }
+    .nav-btn.key-btn.unlocked { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .nav-btn.danger { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+    .nav-btn.danger:hover { background: #fecaca; }
+
+    /* 主容器 */
+    .main-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* 試卷標頭卡 */
+    .exam-hero {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.06);
+    }
+    .code-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .code-pill {
+      background: #0284c7;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 15pt;
+      padding: 3px 14px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+    }
+    .num-code-pill {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1.5px solid #7dd3fc;
+      font-weight: 900;
+      font-size: 14pt;
+      padding: 2px 12px;
+      border-radius: 999px;
+    }
+    .unit-pill {
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: bold;
+      font-size: 13.5pt;
+      padding: 2px 12px;
+      border-radius: 8px;
+    }
+    .exam-hero h1 {
+      font-size: 22pt;
+      color: #0369a1;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+    .paper-notice {
+      background: #f0f9ff;
+      border-left: 5px solid #0284c7;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 15pt;
+      color: #1e293b;
+    }
+
+    /* 大題跳轉列 */
+    .section-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .jump-pill {
+      text-decoration: none;
+      background: #ffffff;
+      color: #0369a1;
+      border: 1.5px solid #7dd3fc;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 14.5pt;
+      transition: all 0.15s;
+    }
+    .jump-pill:hover { background: #0284c7; color: #ffffff; }
+
+    /* 大題區塊 */
+    .exam-section {
+      margin-bottom: 30px;
+    }
+    .section-banner {
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 16px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+    }
+    .section-banner h2 {
+      font-size: 18.5pt;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .section-banner p {
+      font-size: 14.5pt;
+      opacity: 0.96;
+      line-height: 1.6;
+    }
+    .sub-group-banner {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 2px solid #7dd3fc;
+      border-radius: 12px;
+      padding: 10px 18px;
+      margin: 18px 0 12px;
+      font-weight: 900;
+      font-size: 16.5pt;
+    }
+
+    /* 詞語參考庫 */
+    .word-bank-box {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .word-bank-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 15.5pt;
+      color: #0369a1;
+    }
+    .word-bank-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .word-bank-chip {
+      font-family: inherit;
+      font-size: 16.5pt;
+      font-weight: bold;
+      background: #f0f9ff;
+      color: #0f172a;
+      border: 2px solid #7dd3fc;
+      border-radius: 10px;
+      padding: 6px 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .word-bank-chip:hover { background: #bae6fd; transform: translateY(-1px); }
+    .word-bank-chip.speaking { background: #10b981; color: #ffffff; border-color: #059669; }
+
+    /* 題目卡片 */
+    .q-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-card);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.2s;
+    }
+    .q-card:hover { border-color: #7dd3fc; }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .q-num-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-num-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 900;
+      font-size: 15.5pt;
+      padding: 3px 12px;
+      border-radius: 8px;
+    }
+    .q-type-tag {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 13.5pt;
+      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+    .q-type-tag.tag-surface { background: #dbeafe; color: #1d4ed8; }
+    .q-type-tag.tag-deep { background: #dcfce7; color: #15803d; }
+
+    .btn-speak-main, .btn-speak-sub {
+      font-family: inherit;
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 16px;
+      font-size: 14.5pt;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-speak-sub { font-size: 13.5pt; padding: 5px 13px; }
+    .btn-speak-main:hover, .btn-speak-sub:hover { background: #0369a1; }
+    .btn-speak-main.speaking, .btn-speak-sub.speaking {
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    .q-stem {
+      font-size: var(--content-font-size);
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 12px;
+      line-height: 1.75;
+    }
+    .paper-write-hint {
+      font-size: 14pt;
+      color: #64748b;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 12px;
+    }
+
+    .opts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opts-list.opts-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .opt-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: var(--content-font-size);
+    }
+    .btn-speak-opt {
+      font-family: inherit;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 13pt;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .btn-speak-opt:hover { background: #bae6fd; }
+    .btn-speak-opt.speaking { background: #10b981; color: #ffffff; border-color: #059669; }
+    .opt-letter {
+      font-weight: 900;
+      color: #0369a1;
+      flex-shrink: 0;
+    }
+    .opt-text {
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    /* 🔑 對答案（逐題揭曉 & 全卷展開）樣式 */
+    .teacher-quick-strip {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      color: #92400e;
+      font-size: 15pt;
+      font-weight: bold;
+      line-height: 1.65;
+    }
+    .ans-toggle-wrap {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+    }
+    .btn-reveal-single {
+      font-family: inherit;
+      background: #fffbeb;
+      color: #b45309;
+      border: 1.5px solid #fcd34d;
+      border-radius: 8px;
+      padding: 5px 14px;
+      font-size: 14pt;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-reveal-single:hover { background: #fef3c7; }
+    .ans-detail-card {
+      margin-top: 10px;
+      background: #fefce8;
+      border: 1.5px solid #fde047;
+      border-left: 5px solid #eab308;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 15.5pt;
+      color: #1e293b;
+      line-height: 1.7;
+    }
+    .ans-badge-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 900;
+      color: #b91c1c;
+      font-size: 16.5pt;
+      margin-bottom: 6px;
+    }
+    .ans-meta-line {
+      margin-top: 4px;
+      font-size: 15pt;
+      color: #334155;
+    }
+
+    /* 規範 2.3: 頁尾一鍵回頂按鈕與版權宣告 */
+    .back-top-wide-btn {
+      display: block;
+      width: 100%;
+      font-family: inherit;
+      font-size: 16pt;
+      font-weight: 900;
+      background: #ffffff;
+      color: #0369a1;
+      border: 2px solid #7dd3fc;
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      margin: 24px 0 18px;
+      transition: all 0.15s;
+    }
+    .back-top-wide-btn:hover { background: #e0f2fe; }
+    footer.copyright-footer {
+      text-align: center;
+      font-size: 12.5pt;
+      color: #64748b;
+      line-height: 1.7;
+      padding-top: 10px;
+    }
+
+    /* 規範 3: 右側常置多功能輔助工具列 */
+    aside.floating-sidebar {
+      position: fixed;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2200;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid #bae6fd;
+      border-radius: 16px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+    }
+    .side-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      font-size: 19px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .side-btn:hover { background: #e0f2fe; border-color: #7dd3fc; transform: scale(1.05); }
+    .side-btn.active { background: #0284c7; color: #ffffff; border-color: #0369a1; }
+    .color-dots {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 3px 0;
+    }
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+    mark.user-highlight {
+      background-color: #fef08a;
+      padding: 1px 3px;
+      border-radius: 4px;
+    }
+
+    /* 全頁透明塗鴉畫布 */
+    #penOverlayCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1800;
+      pointer-events: none;
+    }
+    #penOverlayCanvas.drawing {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* 密碼驗證與放大鏡彈窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+      text-align: center;
+    }
+    .modal-box h3 {
+      font-size: 19pt;
+      color: #0369a1;
+      margin-bottom: 10px;
+    }
+    .pin-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 17pt;
+      padding: 10px 14px;
+      border: 2px solid #7dd3fc;
+      border-radius: 10px;
+      text-align: center;
+      margin: 10px 0;
+      outline: none;
+    }
+    .pin-msg {
+      min-height: 24px;
+      font-size: 13.5pt;
+      font-weight: bold;
+      color: #dc2626;
+      margin-bottom: 10px;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      header.top-bar, #topBarExpandPill, aside.floating-sidebar, .no-print, .btn-speak-main, .btn-speak-sub, .btn-speak-opt {
+        display: none !important;
+      }
+      .q-card, .exam-hero { box-shadow: none; border-color: #94a3b8; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="penOverlayCanvas"></canvas>
+
+  <!-- 展開功能列浮動膠囊 -->
+  <button type="button" id="topBarExpandPill" onclick="toggleTopBar()">🔽 展開選單與功能列</button>
+
+  <!-- 規範 2.1 & 2.2: 16pt 可收合上方功能列 -->
+  <header class="top-bar" id="mainTopBar">
+    <div class="top-bar-left">
+      <a href="../../../audio_exams.html" class="nav-btn">🎧 有聲考卷專區</a>
+      <a href="../../../index.html" class="nav-btn">🏠 首頁</a>
+      <a href="../../word/L8/L8-RH3_找尋失落的水源_課文理解普通版_補考卷.docx" download class="nav-btn word-dl" title="下載空白學生紙本 Word 卷">📄 下載紙本卷</a>
+    </div>
+    <div class="top-bar-right">
+      <button type="button" class="nav-btn" onclick="cycleRate(this)" id="btnSpeechRate" title="切換語音報讀速度">🐢 語速：標準</button>
+      <button type="button" class="nav-btn danger" onclick="stopSpeech()">⏹️ 停止</button>
+      <button type="button" class="nav-btn" onclick="toggleLargeFont()">🔠 大字</button>
+      <button type="button" class="nav-btn key-btn" id="btnTeacherKey" onclick="handleKeyButtonClick()">🔑 對答案</button>
+      <button type="button" class="nav-btn primary" id="btnShowAllAns" style="display:none;" onclick="toggleShowAllAnswers()">👁️ 全卷顯示解答</button>
+      <button type="button" class="nav-btn" onclick="toggleTopBar()">🔼 收合功能列</button>
+    </div>
+  </header>
+
+  <!-- 規範 3: 右側常置多功能輔助工具列 -->
+  <aside class="floating-sidebar" aria-label="輔助工具列">
+    <button type="button" class="side-btn" onclick="speakSelection()" title="🔊 報讀反白選取文字">🔊</button>
+    <button type="button" class="side-btn" id="btnPenTool" onclick="togglePenTool()" title="✏️ 畫筆塗鴉（圈關鍵字）">✏️</button>
+    <button type="button" class="side-btn" onclick="clearPenCanvas()" title="🧹 清除畫筆塗鴉">🧹</button>
+    <button type="button" class="side-btn" onclick="highlightSelection()" title="🖍️ 螢光筆標記反白文字">🖍️</button>
+    <button type="button" class="side-btn" onclick="magnifySelection()" title="🔍 36pt 特大字放大鏡">🔍</button>
+    <div class="color-dots" title="反白文字變色（紅／藍／綠）">
+      <button type="button" class="color-dot" style="background:#dc2626;" onclick="colorSelection('#dc2626')" aria-label="紅字"></button>
+      <button type="button" class="color-dot" style="background:#2563eb;" onclick="colorSelection('#2563eb')" aria-label="藍字"></button>
+      <button type="button" class="color-dot" style="background:#16a34a;" onclick="colorSelection('#16a34a')" aria-label="綠字"></button>
+    </div>
+    <button type="button" class="side-btn" onclick="scrollToTopSmooth()" title="🔝 回到頁面頂端">🔝</button>
+  </aside>
+
+  <!-- 試卷主體 -->
+  <main class="main-wrap">
+    <section class="exam-hero">
+      <div class="code-row">
+        <span class="code-pill">🏷️ 考卷編碼：L8-RH3</span>
+        <span class="num-code-pill">🔢 數字快捷碼：873</span>
+        <span class="unit-pill">第八課〈找尋失落的水源〉</span>
+      </div>
+      <h1>第八課〈找尋失落的水源〉課文理解學習單【普通版・補考分層亂序卷】</h1>
+      <div class="paper-notice">
+        💡 <strong>作答指引：</strong>請拿出您的<strong>紙本考卷（核對右上角代號 L8-RH3 或 873）</strong>，點擊各題「🔊 報讀」按鈕聆聽題目與選項，並直接在紙本上書寫作答。
+      </div>
+    </section>
+
+    
+      <section class="exam-section">
+        <div class="section-banner">
+          <div>
+            <h2>普通版 ‧ 補考卷（先表面 1~4 題，後深層 5~10 題）</h2>
+            <p>1. 本卷分成兩部分：第 1～4 題為「表面語意」（從課文直接找答案），第 5～10 題為「深層語意」（需要思考背後的道理和心情）。<br>2. 作答時請先在紙本「圈出題目關鍵字」，再於選項中「圈選出決定它是答案、或排除不對的字詞」，確認理由後再作答！</p>
+          </div>
+        </div>
+        <div id="teacherQuickKeyBanner" style="display:none;" class="teacher-quick-strip"></div>
+        
+        <div class="sub-group-banner">【第一部分：表面語意題（第 1～4 題）】—— 回到課文找線索，暖身建立信心！</div>
+        <div class="q-card" id="card_rq_1">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 1 題</span>
+              <span class="q-type-tag tag-surface">[字面理解]</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 1 題，字面理解。作者喝了甘甜的水後，建議父親可以怎麼做，不用辛苦採黃藤心？ 選項 A，建議把獵場租給別人種田收租金。 選項 B，建議帶觀光客上山來收門票。 選項 C，建議在水源地蓋工廠生產飲料。 選項 D，建議直接把這裡好喝的水拿去賣。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">作者喝了甘甜的水後，建議父親可以怎麼做，不用辛苦採黃藤心？</div>
+          <div class="opts-list">
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，建議把獵場租給別人種田收租金', this)" title="單獨聽選項 A">🔊</button>
+            <span class="opt-letter">(A)</span>
+            <span class="opt-text">建議把獵場租給別人種田收租金</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，建議帶觀光客上山來收門票', this)" title="單獨聽選項 B">🔊</button>
+            <span class="opt-letter">(B)</span>
+            <span class="opt-text">建議帶觀光客上山來收門票</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，建議在水源地蓋工廠生產飲料', this)" title="單獨聽選項 C">🔊</button>
+            <span class="opt-letter">(C)</span>
+            <span class="opt-text">建議在水源地蓋工廠生產飲料</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，建議直接把這裡好喝的水拿去賣', this)" title="單獨聽選項 D">🔊</button>
+            <span class="opt-letter">(D)</span>
+            <span class="opt-text">建議直接把這裡好喝的水拿去賣</span>
+          </div>
+        </div>
+          <div class="teacher-ans-slot" data-qid="rq_1"></div>
+        </div>
+      
+        
+        <div class="q-card" id="card_rq_2">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 2 題</span>
+              <span class="q-type-tag tag-surface">[字面理解]</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 2 題，字面理解。作者看見獵人巧妙的引水裝置，水流最後是用什麼容器來接盛的？ 選項 A，底下用從山下帶來的寶特瓶接水。 選項 B，用很大的鐵桶在底下裝水。 選項 C，用天然挖空的大木頭當水缸。 選項 D，用陶土燒製的傳統大水甕接水。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">作者看見獵人巧妙的引水裝置，水流最後是用什麼容器來接盛的？</div>
+          <div class="opts-list">
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，底下用從山下帶來的寶特瓶接水', this)" title="單獨聽選項 A">🔊</button>
+            <span class="opt-letter">(A)</span>
+            <span class="opt-text">底下用從山下帶來的寶特瓶接水</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，用很大的鐵桶在底下裝水', this)" title="單獨聽選項 B">🔊</button>
+            <span class="opt-letter">(B)</span>
+            <span class="opt-text">用很大的鐵桶在底下裝水</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，用天然挖空的大木頭當水缸', this)" title="單獨聽選項 C">🔊</button>
+            <span class="opt-letter">(C)</span>
+            <span class="opt-text">用天然挖空的大木頭當水缸</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，用陶土燒製的傳統大水甕接水', this)" title="單獨聽選項 D">🔊</button>
+            <span class="opt-letter">(D)</span>
+            <span class="opt-text">用陶土燒製的傳統大水甕接水</span>
+          </div>
+        </div>
+          <div class="teacher-ans-slot" data-qid="rq_2"></div>
+        </div>
+      
+        
+        <div class="q-card" id="card_rq_3">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 3 題</span>
+              <span class="q-type-tag tag-surface">[字面理解]</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 3 題，字面理解。老獵人為了讓附近工作和打獵的人知道這裡有水，他在滴水處做了什麼巧思？ 選項 A，在路口掛上大招牌，寫上水源地的地圖指引。 選項 B，在樹上綁滿紅絲帶，並生起濃煙發出信號。 選項 C，在水滴落處放挖空的石板，讓滴水聲發出共鳴聲響。 選項 D，大聲對著山谷喊叫，呼喚大家過來裝水喝。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">老獵人為了讓附近工作和打獵的人知道這裡有水，他在滴水處做了什麼巧思？</div>
+          <div class="opts-list">
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，在路口掛上大招牌，寫上水源地的地圖指引', this)" title="單獨聽選項 A">🔊</button>
+            <span class="opt-letter">(A)</span>
+            <span class="opt-text">在路口掛上大招牌，寫上水源地的地圖指引</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，在樹上綁滿紅絲帶，並生起濃煙發出信號', this)" title="單獨聽選項 B">🔊</button>
+            <span class="opt-letter">(B)</span>
+            <span class="opt-text">在樹上綁滿紅絲帶，並生起濃煙發出信號</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，在水滴落處放挖空的石板，讓滴水聲發出共鳴聲響', this)" title="單獨聽選項 C">🔊</button>
+            <span class="opt-letter">(C)</span>
+            <span class="opt-text">在水滴落處放挖空的石板，讓滴水聲發出共鳴聲響</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，大聲對著山谷喊叫，呼喚大家過來裝水喝', this)" title="單獨聽選項 D">🔊</button>
+            <span class="opt-letter">(D)</span>
+            <span class="opt-text">大聲對著山谷喊叫，呼喚大家過來裝水喝</span>
+          </div>
+        </div>
+          <div class="teacher-ans-slot" data-qid="rq_3"></div>
+        </div>
+      
+        
+        <div class="q-card" id="card_rq_4">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 4 題</span>
+              <span class="q-type-tag tag-surface">[字面理解]</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 4 題，字面理解。作者剛來到水源地親眼看到水源時，他的當下反應是什麼？ 選項 A，高興地大聲歡呼，立刻跳進水池裡游泳。 選項 B，呆住地想笑，又說不出話來，難以置信水量這麼少。 選項 C，失望地哭了出來，責怪父親帶錯了路。 選項 D，覺得非常害怕，轉身想要逃跑離開獵場。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">作者剛來到水源地親眼看到水源時，他的當下反應是什麼？</div>
+          <div class="opts-list">
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，高興地大聲歡呼，立刻跳進水池裡游泳', this)" title="單獨聽選項 A">🔊</button>
+            <span class="opt-letter">(A)</span>
+            <span class="opt-text">高興地大聲歡呼，立刻跳進水池裡游泳</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，呆住地想笑，又說不出話來，難以置信水量這麼少', this)" title="單獨聽選項 B">🔊</button>
+            <span class="opt-letter">(B)</span>
+            <span class="opt-text">呆住地想笑，又說不出話來，難以置信水量這麼少</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，失望地哭了出來，責怪父親帶錯了路', this)" title="單獨聽選項 C">🔊</button>
+            <span class="opt-letter">(C)</span>
+            <span class="opt-text">失望地哭了出來，責怪父親帶錯了路</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，覺得非常害怕，轉身想要逃跑離開獵場', this)" title="單獨聽選項 D">🔊</button>
+            <span class="opt-letter">(D)</span>
+            <span class="opt-text">覺得非常害怕，轉身想要逃跑離開獵場</span>
+          </div>
+        </div>
+          <div class="teacher-ans-slot" data-qid="rq_4"></div>
+        </div>
+      
+        <div class="sub-group-banner">【第二部分：深層語意題（第 5～10 題）】—— 思考人物心情與背後道理！</div>
+        <div class="q-card" id="card_rq_5">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 5 題</span>
+              <span class="q-type-tag tag-deep">[字詞詮釋]</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 5 題，字詞詮釋。祖父曾說：「自然從未啞過，只是我們已經遺忘了與她溝通的語言。」這句話的深層涵義是什麼？ 選項 A，人類必須發明新的科技機器，才能聽懂樹木講話。 選項 B，大自然一直充滿生命律動，是現代人漸漸封閉感官而遠離了自然。 選項 C，大自然裡的動物現在都啞巴了，不會再發出叫聲。 選項 D，古代的獵人真的會說小鳥和森林的魔術咒語。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">祖父曾說：「自然從未啞過，只是我們已經遺忘了與她溝通的語言。」這句話的深層涵義是什麼？</div>
+          <div class="opts-list">
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，人類必須發明新的科技機器，才能聽懂樹木講話', this)" title="單獨聽選項 A">🔊</button>
+            <span class="opt-letter">(A)</span>
+            <span class="opt-text">人類必須發明新的科技機器，才能聽懂樹木講話</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，大自然一直充滿生命律動，是現代人漸漸封閉感官而遠離了自然', this)" title="單獨聽選項 B">🔊</button>
+            <span class="opt-letter">(B)</span>
+            <span class="opt-text">大自然一直充滿生命律動，是現代人漸漸封閉感官而遠離了自然</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，大自然裡的動物現在都啞巴了，不會再發出叫聲', this)" title="單獨聽選項 C">🔊</button>
+            <span class="opt-letter">(C)</span>
+            <span class="opt-text">大自然裡的動物現在都啞巴了，不會再發出叫聲</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，古代的獵人真的會說小鳥和森林的魔術咒語', this)" title="單獨聽選項 D">🔊</button>
+            <span class="opt-letter">(D)</span>
+            <span class="opt-text">古代的獵人真的會說小鳥和森林的魔術咒語</span>
+          </div>
+        </div>
+          <div class="teacher-ans-slot" data-qid="rq_5"></div>
+        </div>
+      
+        
+        <div class="q-card" id="card_rq_6">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 6 題</span>
+              <span class="q-type-tag tag-deep">[推論理解]</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 6 題，推論理解。舊部落遷走後水源就停了，直到老獵人回來對它說話才又冒出水，這故事主要想傳達什麼觀念？ 選項 A，在山林裡只要自言自語，地底下就會自動噴出泉水。 選項 B，舊部落的祖先故意把水關掉，是在懲罰搬走的族人。 選項 C，只要多翻開泥土上的蕨類，到處都能挖到大量的水源。 選項 D，唯有感念大自然恩典並懷抱真誠敬意，才能重新與土地連結。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">舊部落遷走後水源就停了，直到老獵人回來對它說話才又冒出水，這故事主要想傳達什麼觀念？</div>
+          <div class="opts-list">
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，在山林裡只要自言自語，地底下就會自動噴出泉水', this)" title="單獨聽選項 A">🔊</button>
+            <span class="opt-letter">(A)</span>
+            <span class="opt-text">在山林裡只要自言自語，地底下就會自動噴出泉水</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，舊部落的祖先故意把水關掉，是在懲罰搬走的族人', this)" title="單獨聽選項 B">🔊</button>
+            <span class="opt-letter">(B)</span>
+            <span class="opt-text">舊部落的祖先故意把水關掉，是在懲罰搬走的族人</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，只要多翻開泥土上的蕨類，到處都能挖到大量的水源', this)" title="單獨聽選項 C">🔊</button>
+            <span class="opt-letter">(C)</span>
+            <span class="opt-text">只要多翻開泥土上的蕨類，到處都能挖到大量的水源</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，唯有感念大自然恩典並懷抱真誠敬意，才能重新與土地連結', this)" title="單獨聽選項 D">🔊</button>
+            <span class="opt-letter">(D)</span>
+            <span class="opt-text">唯有感念大自然恩典並懷抱真誠敬意，才能重新與土地連結</span>
+          </div>
+        </div>
+          <div class="teacher-ans-slot" data-qid="rq_6"></div>
+        </div>
+      
+        
+        <div class="q-card" id="card_rq_7">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 7 題</span>
+              <span class="q-type-tag tag-deep">[統整詮釋]</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 7 題，統整詮釋。作者看到老獵人獵寮旁「整齊擺放裝滿水的寶特瓶」，心中產生了什麼體悟？ 選項 A，深刻體會到老獵人對自然恩典的珍惜，以及人回歸自然的踏實感。 選項 B，老獵人生活太無聊，整齊排瓶子純粹是為了打發時間。 選項 C，老獵人很愛囤積塑膠瓶，希望以後拿去資源回收賣錢。 選項 D，山上水源隨時會乾涸，必須趕快把水藏起來避免被偷。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">作者看到老獵人獵寮旁「整齊擺放裝滿水的寶特瓶」，心中產生了什麼體悟？</div>
+          <div class="opts-list">
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，深刻體會到老獵人對自然恩典的珍惜，以及人回歸自然的踏實感', this)" title="單獨聽選項 A">🔊</button>
+            <span class="opt-letter">(A)</span>
+            <span class="opt-text">深刻體會到老獵人對自然恩典的珍惜，以及人回歸自然的踏實感</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，老獵人生活太無聊，整齊排瓶子純粹是為了打發時間', this)" title="單獨聽選項 B">🔊</button>
+            <span class="opt-letter">(B)</span>
+            <span class="opt-text">老獵人生活太無聊，整齊排瓶子純粹是為了打發時間</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，老獵人很愛囤積塑膠瓶，希望以後拿去資源回收賣錢', this)" title="單獨聽選項 C">🔊</button>
+            <span class="opt-letter">(C)</span>
+            <span class="opt-text">老獵人很愛囤積塑膠瓶，希望以後拿去資源回收賣錢</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，山上水源隨時會乾涸，必須趕快把水藏起來避免被偷', this)" title="單獨聽選項 D">🔊</button>
+            <span class="opt-letter">(D)</span>
+            <span class="opt-text">山上水源隨時會乾涸，必須趕快把水藏起來避免被偷</span>
+          </div>
+        </div>
+          <div class="teacher-ans-slot" data-qid="rq_7"></div>
+        </div>
+      
+        
+        <div class="q-card" id="card_rq_8">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 8 題</span>
+              <span class="q-type-tag tag-deep">[推論理解]</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 8 題，推論理解。父親對作者說水源的水量「夠用就好了」，這句話蘊含了原住民怎樣的生態智慧？ 選項 A，因為水流太小沒辦法裝滿，只好勉強接受這種情況。 選項 B，暗示父親很懶惰，不想花力氣去把水源的洞口挖大。 選項 C，懂得珍惜資源、取用有節制，不貪心索取大於需求的資源。 選項 D，勸作者不要喝太多水，免得爬山時會想上廁所。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">父親對作者說水源的水量「夠用就好了」，這句話蘊含了原住民怎樣的生態智慧？</div>
+          <div class="opts-list">
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，因為水流太小沒辦法裝滿，只好勉強接受這種情況', this)" title="單獨聽選項 A">🔊</button>
+            <span class="opt-letter">(A)</span>
+            <span class="opt-text">因為水流太小沒辦法裝滿，只好勉強接受這種情況</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，暗示父親很懶惰，不想花力氣去把水源的洞口挖大', this)" title="單獨聽選項 B">🔊</button>
+            <span class="opt-letter">(B)</span>
+            <span class="opt-text">暗示父親很懶惰，不想花力氣去把水源的洞口挖大</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，懂得珍惜資源、取用有節制，不貪心索取大於需求的資源', this)" title="單獨聽選項 C">🔊</button>
+            <span class="opt-letter">(C)</span>
+            <span class="opt-text">懂得珍惜資源、取用有節制，不貪心索取大於需求的資源</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，勸作者不要喝太多水，免得爬山時會想上廁所', this)" title="單獨聽選項 D">🔊</button>
+            <span class="opt-letter">(D)</span>
+            <span class="opt-text">勸作者不要喝太多水，免得爬山時會想上廁所</span>
+          </div>
+        </div>
+          <div class="teacher-ans-slot" data-qid="rq_8"></div>
+        </div>
+      
+        
+        <div class="q-card" id="card_rq_9">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 9 題</span>
+              <span class="q-type-tag tag-deep">[統整詮釋]</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 9 題，統整詮釋。綜合全文，課文題目所謂「找尋失落的水源」，最主要的象徵意涵是什麼？ 選項 A，教導大家在荒野如何挖井取水的求生技巧。 選項 B，找回現代人遺忘已久的敬畏自然之心，重拾與土地真實的共存關係。 選項 C，鼓勵大家多喝深山甘甜的泉水，可以維持身體健康。 選項 D，在山林裡建造現代化的自來水管工程，解決缺水危機。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">綜合全文，課文題目所謂「找尋失落的水源」，最主要的象徵意涵是什麼？</div>
+          <div class="opts-list">
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，教導大家在荒野如何挖井取水的求生技巧', this)" title="單獨聽選項 A">🔊</button>
+            <span class="opt-letter">(A)</span>
+            <span class="opt-text">教導大家在荒野如何挖井取水的求生技巧</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，找回現代人遺忘已久的敬畏自然之心，重拾與土地真實的共存關係', this)" title="單獨聽選項 B">🔊</button>
+            <span class="opt-letter">(B)</span>
+            <span class="opt-text">找回現代人遺忘已久的敬畏自然之心，重拾與土地真實的共存關係</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，鼓勵大家多喝深山甘甜的泉水，可以維持身體健康', this)" title="單獨聽選項 C">🔊</button>
+            <span class="opt-letter">(C)</span>
+            <span class="opt-text">鼓勵大家多喝深山甘甜的泉水，可以維持身體健康</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，在山林裡建造現代化的自來水管工程，解決缺水危機', this)" title="單獨聽選項 D">🔊</button>
+            <span class="opt-letter">(D)</span>
+            <span class="opt-text">在山林裡建造現代化的自來水管工程，解決缺水危機</span>
+          </div>
+        </div>
+          <div class="teacher-ans-slot" data-qid="rq_9"></div>
+        </div>
+      
+        
+        <div class="q-card" id="card_rq_10">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 10 題</span>
+              <span class="q-type-tag tag-deep">[推論理解]</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 10 題，推論理解。父親為什麼反對把水源地的水裝去山下賣錢？他的核心考量是什麼？ 選項 A，山路太難走，把水搬下山的運費太貴不划算。 選項 B，怕山下的人喝了山泉水會拉肚子，會被罰錢。 選項 C，想把所有的水都留給自己喝，不願意跟別人分享。 選項 D，水是大地的恩典與禮物，唯有親自付出勞力走上山，才能體會被自然擁抱的珍貴。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">父親為什麼反對把水源地的水裝去山下賣錢？他的核心考量是什麼？</div>
+          <div class="opts-list">
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，山路太難走，把水搬下山的運費太貴不划算', this)" title="單獨聽選項 A">🔊</button>
+            <span class="opt-letter">(A)</span>
+            <span class="opt-text">山路太難走，把水搬下山的運費太貴不划算</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，怕山下的人喝了山泉水會拉肚子，會被罰錢', this)" title="單獨聽選項 B">🔊</button>
+            <span class="opt-letter">(B)</span>
+            <span class="opt-text">怕山下的人喝了山泉水會拉肚子，會被罰錢</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，想把所有的水都留給自己喝，不願意跟別人分享', this)" title="單獨聽選項 C">🔊</button>
+            <span class="opt-letter">(C)</span>
+            <span class="opt-text">想把所有的水都留給自己喝，不願意跟別人分享</span>
+          </div>
+        
+          <div class="opt-row">
+            <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，水是大地的恩典與禮物，唯有親自付出勞力走上山，才能體會被自然擁抱的珍貴', this)" title="單獨聽選項 D">🔊</button>
+            <span class="opt-letter">(D)</span>
+            <span class="opt-text">水是大地的恩典與禮物，唯有親自付出勞力走上山，才能體會被自然擁抱的珍貴</span>
+          </div>
+        </div>
+          <div class="teacher-ans-slot" data-qid="rq_10"></div>
+        </div>
+      
+      </section>
+    
+
+    <button type="button" class="back-top-wide-btn no-print" onclick="scrollToTopSmooth()">🔝 一鍵回到頁面頂端</button>
+
+    <footer class="copyright-footer">
+      <p>原版架構：米克師 ｜ 教學研發、意象多媒體與適性數位化：Jun的晨光慢步</p>
+      <p>授權條款：CC BY-NC-SA 4.0（姓名標示-非商業性-相同方式分享）</p>
+    </footer>
+  </main>
+
+  <!-- 🔑 對答案第一層密碼驗證視窗 -->
+  <div class="modal-backdrop" id="authModal" onclick="closeAuthModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3>🔑 開啟對答案模式</h3>
+      <p style="font-size:14pt; color:#475569;">請輸入第一層驗證碼以解鎖「逐題揭曉」與「全卷解答解析」：</p>
+      <input type="password" id="authPinInput" class="pin-input" placeholder="請輸入驗證碼..." autocomplete="off" onkeydown="if(event.key==='Enter') verifyTeacherPin()">
+      <div class="pin-msg" id="authPinMsg"></div>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button type="button" class="nav-btn primary" id="btnVerifySubmit" onclick="verifyTeacherPin()">確認解鎖</button>
+        <button type="button" class="nav-btn" onclick="closeAuthModal()">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔍 36pt 放大鏡視窗 -->
+  <div class="modal-backdrop" id="magModal" onclick="document.getElementById('magModal').classList.remove('open')">
+    <div class="modal-box" style="max-width:680px;" onclick="event.stopPropagation()">
+      <h3>🔍 放大檢視</h3>
+      <div id="magContent" style="font-size:36pt; font-weight:900; color:#0f172a; line-height:1.6; padding:18px 10px; word-break:break-word;"></div>
+      <div style="display:flex; gap:10px; justify-content:center; margin-top:10px;">
+        <button type="button" class="nav-btn primary" onclick="speakText(document.getElementById('magContent').innerText)">🔊 朗讀此段文字</button>
+        <button type="button" class="nav-btn" onclick="document.getElementById('magModal').classList.remove('open')">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MANAGEMENT_API_URL = "https://script.google.com/macros/s/AKfycbz55BvjA24C7uR5VN1oRvMGO9NvciNGBGIyrobwjHXhslDlZEMDCAnubqiNNvoBFWUemw/exec";
+    const SESSION_UNLOCK_KEY = "agy_audio_exam_teacher_unlocked_v1";
+    const ENCODED_ANSWERS = "eyJycV8xIjp7ImJhZGdlIjoi4piFIOaomea6luetlOahiO+8mihEKSDlu7rorbDnm7TmjqXmiorpgJnoo6Hlpb3llp3nmoTmsLTmi7/ljrvos6PjgIDvvZzjgIDjgJDooajpnaLoqp7mhI/jg7vlrZfpnaLnkIbop6PjgJEiLCJrZXl3b3JkcyI6IuS9nOiAheW7uuitsOeItuimquOAgeS4jeeUqOi+m+iLpuaOoem7g+iXpOW/gyIsInN0cmF0ZWd5Ijoi5ZyI5Ye644CM5oqK6YCZ6KOh5aW95Zad55qE5rC05ou/5Y676LOj44CN77yI5rG65a6a562U5qGI77yJ77yb5o6S6Zmk44CM6JOL5bel5bug44CN44CB44CM5pS26ZaA56Wo44CN44CB44CM56ef57Wm5Yil5Lq65pS256ef6YeR44CN44CCIiwiZGV0YWlsIjoi6Kqy5paH56ys5YWr5q6177ya44CM5oiR5bCN54i26Kaq6Kqq77ya44CO5Y2h55Gq77yM6YCZ6KOh55qE5rC05q+U6LOj55qE5rC06YKE6KaB5aW95Zad77yM5oiR55yL5L2g5Lul5b6M5Lmf5LiN55So6YKj6bq86L6b6Ium5Zyw5o6h6buD6Jek5b+D5Y676LOj77yM5L2g5bCx6LOj6YCZ6KOh55qE5rC05aW95LqG44CC44CP44CNIiwic3Bva2VuIjoi56ysIDEg6aGM5qiZ5rqW562U5qGI77ya6YG46aCFIETvvIzlu7rorbDnm7TmjqXmiorpgJnoo6Hlpb3llp3nmoTmsLTmi7/ljrvos6PjgILpoYznm67pl5zpjbXlrZfvvJrkvZzogIXlu7rorbDniLbopqrjgIHkuI3nlKjovpvoi6bmjqHpu4Pol6Tlv4PjgILop6PmnpDvvJroqrLmlofnrKzlhavmrrXvvJrjgIzmiJHlsI3niLbopqroqqrvvJrjgI7ljaHppqzvvIzpgJnoo6HnmoTmsLTmr5Tos6PnmoTmsLTpgoTopoHlpb3llp3vvIzmiJHnnIvkvaDku6XlvozkuZ/kuI3nlKjpgqPpurzovpvoi6blnLDmjqHpu4Pol6Tlv4Pljrvos6PvvIzkvaDlsLHos6PpgJnoo6HnmoTmsLTlpb3kuobjgILjgI/jgI0ifSwicnFfMiI6eyJiYWRnZSI6IuKYhSDmqJnmupbnrZTmoYjvvJooQSkg5bqV5LiL55So5b6e5bGx5LiL5bi25L6G55qE5a+254m555O25o6l5rC044CA772c44CA44CQ6KGo6Z2i6Kqe5oSP44O75a2X6Z2i55CG6Kej44CRIiwia2V5d29yZHMiOiLlvJXmsLToo53nva7jgIHmnIDlvozjgIHnlKjku4DpurzlrrnlmajmjqXmsLQiLCJzdHJhdGVneSI6IuWciOWHuuOAjOWxseS4i+W4tuS+hueahOWvtueJueeTtuOAje+8iOaxuuWumuetlOahiO+8ie+8m+aOkumZpOOAjOW+iOWkp+eahOmQteahtuOAjeOAgeOAjOWkqeeEtuWkp+acqOmgreOAjeOAgeOAjOmZtuWcn+Wkp+awtOeUleOAjeOAgiIsImRldGFpbCI6IuiqsuaWh+esrOWFreauteaPj+Wvq++8muOAjOacgOW+jOawtOe0sOe0sOWcsOiQveWcqOawtOmBk+eahOe1gum7nu+8jOW6leS4i+eUqOWxseS4i+W4tuS+hueahOWvtueJueeTtuaOpeawtOOAguOAjSIsInNwb2tlbiI6IuesrCAyIOmhjOaomea6luetlOahiO+8mumBuOmghSBB77yM5bqV5LiL55So5b6e5bGx5LiL5bi25L6G55qE5a+254m555O25o6l5rC044CC6aGM55uu6Zec6Y215a2X77ya5byV5rC06KOd572u44CB5pyA5b6M44CB55So5LuA6bq85a655Zmo5o6l5rC044CC6Kej5p6Q77ya6Kqy5paH56ys5YWt5q615o+P5a+r77ya44CM5pyA5b6M5rC057Sw57Sw5Zyw6JC95Zyo5rC06YGT55qE57WC6bue77yM5bqV5LiL55So5bGx5LiL5bi25L6G55qE5a+254m555O25o6l5rC044CC44CNIn0sInJxXzMiOnsiYmFkZ2UiOiLimIUg5qiZ5rqW562U5qGI77yaKEMpIOWcqOawtOa7tOiQveiZleaUvuaMluepuueahOefs+adv++8jOiuk+a7tOawtOiBsueZvOWHuuWFsemztOiBsumfv+OAgO+9nOOAgOOAkOihqOmdouiqnuaEj+ODu+Wtl+mdoueQhuino+OAkSIsImtleXdvcmRzIjoi6ICB54215Lq644CB55+l6YGT5pyJ5rC044CB5YGa5LqG5LuA6bq85ben5oCdIiwic3RyYXRlZ3kiOiLlnIjlh7rjgIzmlL7mjJbnqbrnmoTnn7Pmnb/jgI3jgIHjgIzmu7TmsLTogbLlhbHps7TjgI3vvIjmsbrlrprnrZTmoYjvvInvvJvmjpLpmaTjgIzmjpvlpKfmi5vniYzjgI3jgIHjgIzntoHntIXntbLluLbnlJ/nhZnjgI3jgIHjgIzlsI3lsbHosLflpKfllorjgI3jgIIiLCJkZXRhaWwiOiLoqrLmlofnrKzkupTmrrXmmI7norrlr6vlh7rvvJrjgIzlsLHlnKjmsLTmu7TokL3nmoTlnLDmlrnmlL7kuobkuIDloYrnn7Pmnb/vvIznn7Pmnb/kuIvmjJbnqbrvvIzorpPmsLTnmoTmu7TokL3ogbLog73otbflhbHps7TvvIzorpPkurrkvobliLDpgJnoo6Hlj5bmsLTjgILjgI0iLCJzcG9rZW4iOiLnrKwgMyDpoYzmqJnmupbnrZTmoYjvvJrpgbjpoIUgQ++8jOWcqOawtOa7tOiQveiZleaUvuaMluepuueahOefs+adv++8jOiuk+a7tOawtOiBsueZvOWHuuWFsemztOiBsumfv+OAgumhjOebrumXnOmNteWtl++8muiAgeeNteS6uuOAgeefpemBk+acieawtOOAgeWBmuS6huS7gOm6vOW3p+aAneOAguino+aekO+8muiqsuaWh+esrOS6lOauteaYjueiuuWvq+WHuu+8muOAjOWwseWcqOawtOa7tOiQveeahOWcsOaWueaUvuS6huS4gOWhiuefs+adv++8jOefs+adv+S4i+aMluepuu+8jOiuk+awtOeahOa7tOiQveiBsuiDvei1t+WFsemztO+8jOiuk+S6uuS+huWIsOmAmeijoeWPluawtOOAguOAjSJ9LCJycV80Ijp7ImJhZGdlIjoi4piFIOaomea6luetlOahiO+8mihCKSDlkYbkvY/lnLDmg7PnrJHvvIzlj4joqqrkuI3lh7roqbHkvobvvIzpm6Pku6Xnva7kv6HmsLTph4/pgJnpurzlsJHjgIDvvZzjgIDjgJDooajpnaLoqp7mhI/jg7vlrZfpnaLnkIbop6PjgJEiLCJrZXl3b3JkcyI6IuWJm+S+huWIsOawtOa6kOWcsOOAgeimquecvOeci+WIsOOAgeeVtuS4i+WPjeaHiSIsInN0cmF0ZWd5Ijoi5ZyI5Ye644CM5ZGG5L2P5oOz56yR44CN44CB44CM6Kqq5LiN5Ye66Kmx44CN44CB44CM6Zuj5Lul572u5L+h44CN77yI5rG65a6a562U5qGI77yJ77yb5o6S6Zmk44CM6Lez6YCy5rC05rGg5ri45rOz44CN44CB44CM5a6z5oCV6YCD6LeR44CN44CB44CM5aSx5pyb5ZOt5Ye65L6G44CN44CCIiwiZGV0YWlsIjoi6Kqy5paH56ys5LiJ5q615o+P5a+r5L2c6ICF5L6G5Yiw5rC05rqQ5Zyw5b6M77ya44CM5oiR56uf54S25ZGG5L2P5Zyw5oOz56yR77yM5Y+I6Kqq5LiN5Ye66Kmx5L6G4oCm4oCm54i26Kaq6KaL5oiR5pCW6aCt5b6I6Zuj572u5L+h55qE5qij5a2Q44CN44CCIiwic3Bva2VuIjoi56ysIDQg6aGM5qiZ5rqW562U5qGI77ya6YG46aCFIELvvIzlkYbkvY/lnLDmg7PnrJHvvIzlj4joqqrkuI3lh7roqbHkvobvvIzpm6Pku6Xnva7kv6HmsLTph4/pgJnpurzlsJHjgILpoYznm67pl5zpjbXlrZfvvJrliZvkvobliLDmsLTmupDlnLDjgIHopqrnnLznnIvliLDjgIHnlbbkuIvlj43mh4njgILop6PmnpDvvJroqrLmlofnrKzkuInmrrXmj4/lr6vkvZzogIXkvobliLDmsLTmupDlnLDlvozvvJrjgIzmiJHnq5/nhLblkYbkvY/lnLDmg7PnrJHvvIzlj4joqqrkuI3lh7roqbHkvobigKbigKbniLbopqropovmiJHmkJbpoK3lvojpm6Pnva7kv6HnmoTmqKPlrZDjgI3jgIIifSwicnFfNSI6eyJiYWRnZSI6IuKYhSDmqJnmupbnrZTmoYjvvJooQikg5aSn6Ieq54S25LiA55u05YWF5ru/55Sf5ZG95b6L5YuV77yM5piv54++5Luj5Lq65ry45ry45bCB6ZaJ5oSf5a6Y6ICM6YGg6Zui5LqG6Ieq54S244CA772c44CA44CQ5rex5bGk6Kqe5oSP44O75a2X6Kme6Kmu6YeL44CRIiwia2V5d29yZHMiOiLoh6rnhLblvp7mnKrllZ7pgY7jgIHpgbrlv5joqp7oqIDjgIHmt7HlsaTmtrXnvqkiLCJzdHJhdGVneSI6IuWciOWHuuOAjOWkp+iHqueEtuS4gOebtOWFhea7v+W+i+WLleOAjeOAgeOAjOePvuS7o+S6uuWwgemWieaEn+WumOmBoOmbouOAje+8iOaxuuWumuetlOahiO+8ie+8m+aOkumZpOOAjOWLleeJqeWVnuW3tOS6huOAjeOAgeOAjOenkeaKgOapn+WZqOOAjeOAgeOAjOmtlOihk+WSkuiqnuOAjeOAgiIsImRldGFpbCI6IuiHqueEtueahOWkqeexn+iIh+eUn+apn+Wni+e1gumDveWcqO+8jOaYr+S6uumhnuiiq+aWh+aYjueUn+a0u+iSmeiUveOAgeiDjOmbouiHqueEtu+8jOWkseWOu+S6hueUqOW/g+iBhuiBveiIh+aVrOeVj+Wcn+WcsOeahOiDveWKm+OAgiIsInNwb2tlbiI6IuesrCA1IOmhjOaomea6luetlOahiO+8mumBuOmghSBC77yM5aSn6Ieq54S25LiA55u05YWF5ru/55Sf5ZG95b6L5YuV77yM5piv54++5Luj5Lq65ry45ry45bCB6ZaJ5oSf5a6Y6ICM6YGg6Zui5LqG6Ieq54S244CC6aGM55uu6Zec6Y215a2X77ya6Ieq54S25b6e5pyq5ZWe6YGO44CB6YG65b+Y6Kqe6KiA44CB5rex5bGk5ra1576p44CC6Kej5p6Q77ya6Ieq54S255qE5aSp57Gf6IiH55Sf5qmf5aeL57WC6YO95Zyo77yM5piv5Lq66aGe6KKr5paH5piO55Sf5rS76JKZ6JS944CB6IOM6Zui6Ieq54S277yM5aSx5Y675LqG55So5b+D6IGG6IG96IiH5pWs55WP5Zyf5Zyw55qE6IO95Yqb44CCIn0sInJxXzYiOnsiYmFkZ2UiOiLimIUg5qiZ5rqW562U5qGI77yaKEQpIOWUr+acieaEn+W/teWkp+iHqueEtuaBqeWFuOS4puaHt+aKseecn+iqoOaVrOaEj++8jOaJjeiDvemHjeaWsOiIh+Wcn+WcsOmAo+e1kOOAgO+9nOOAgOOAkOa3seWxpOiqnuaEj+ODu+aOqOirlueQhuino+OAkSIsImtleXdvcmRzIjoi6YOo6JC96YG36LWw5rC05YGc44CB6ICB54215Lq65bCN5rC06Kqq6Kmx44CB5YKz6YGU6KeA5b+1Iiwic3RyYXRlZ3kiOiLlnIjlh7rjgIzmhJ/lv7XlpKfoh6rnhLbmganlhbjjgI3jgIHjgIzmh7fmirHnnJ/oqqDmlazmhI/jgI3vvIjmsbrlrprnrZTmoYjvvInvvJvmjpLpmaTjgIzoh6roqIDoh6roqp7mnIPlmbTms4njgI3jgIHjgIznpZblhYjmlYXmhI/mh7LnvbDjgI3jgIHjgIzliLDomZXog73mjJbliLDmsLTjgI3jgIIiLCJkZXRhaWwiOiLogIHnjbXkurroqqDmh4flkJHmsLTmupDoh7TmrYnkuKbooajpgZTmgJ3lv7XvvIzpq5Tnj77ljp/kvY/msJHokKznianmnInpnYjnmoTkv6Hku7DvvIzlgrPpgZTmlazmhJvoh6rnhLbjgIHoiIfoh6rnhLbnnJ/oqqDmup3pgJrnmoTlk7LnkIbjgIIiLCJzcG9rZW4iOiLnrKwgNiDpoYzmqJnmupbnrZTmoYjvvJrpgbjpoIUgRO+8jOWUr+acieaEn+W/teWkp+iHqueEtuaBqeWFuOS4puaHt+aKseecn+iqoOaVrOaEj++8jOaJjeiDvemHjeaWsOiIh+Wcn+WcsOmAo+e1kOOAgumhjOebrumXnOmNteWtl++8mumDqOiQvemBt+i1sOawtOWBnOOAgeiAgeeNteS6uuWwjeawtOiqquipseOAgeWCs+mBlOingOW/teOAguino+aekO+8muiAgeeNteS6uuiqoOaHh+WQkeawtOa6kOiHtOatieS4puihqOmBlOaAneW/te+8jOmrlOePvuWOn+S9j+awkeiQrOeJqeaciemdiOeahOS/oeS7sO+8jOWCs+mBlOaVrOaEm+iHqueEtuOAgeiIh+iHqueEtuecn+iqoOa6nemAmueahOWTsueQhuOAgiJ9LCJycV83Ijp7ImJhZGdlIjoi4piFIOaomea6luetlOahiO+8mihBKSDmt7HliLvpq5TmnIPliLDogIHnjbXkurrlsI3oh6rnhLbmganlhbjnmoTnj43mg5zvvIzku6Xlj4rkurrlm57mrbjoh6rnhLbnmoTouI/lr6bmhJ/jgIDvvZzjgIDjgJDmt7HlsaToqp7mhI/jg7vntbHmlbToqa7ph4vjgJEiLCJrZXl3b3JkcyI6IuaVtOm9iuaTuuaUvuWvtueJueeTtuOAgeW/g+S4remrlOaCnyIsInN0cmF0ZWd5Ijoi5ZyI5Ye644CM5bCN6Ieq54S25oGp5YW455qE54+N5oOc44CN44CB44CM5Zue5q246Ieq54S255qE6LiP5a+m5oSf44CN77yI5rG65a6a562U5qGI77yJ77yb5o6S6Zmk44CM5Zue5pS26LOj6Yyi44CN44CB44CM5oCV6KKr5YG344CN44CB44CM5omT55m85pmC6ZaT44CN44CCIiwiZGV0YWlsIjoi56+H5pyr5L2c6ICF5ZG85oeJ5YWo5paH5Li76aGM77yM5b6e5pW06b2K5pO65pS+55qE5rC055O25Lit55yL6KaL54215Lq65bCN5ru05rC05aaC6aO055qE5oSf5oGp77yM5om+5Zue5bCN5Zyf5Zyw6IiH6Ieq54S255qE5q245bGs5oSf44CCIiwic3Bva2VuIjoi56ysIDcg6aGM5qiZ5rqW562U5qGI77ya6YG46aCFIEHvvIzmt7HliLvpq5TmnIPliLDogIHnjbXkurrlsI3oh6rnhLbmganlhbjnmoTnj43mg5zvvIzku6Xlj4rkurrlm57mrbjoh6rnhLbnmoTouI/lr6bmhJ/jgILpoYznm67pl5zpjbXlrZfvvJrmlbTpvYrmk7rmlL7lr7bnibnnk7bjgIHlv4PkuK3pq5Tmgp/jgILop6PmnpDvvJrnr4fmnKvkvZzogIXlkbzmh4nlhajmlofkuLvpoYzvvIzlvp7mlbTpvYrmk7rmlL7nmoTmsLTnk7bkuK3nnIvopovnjbXkurrlsI3mu7TmsLTlpoLpo7TnmoTmhJ/mganvvIzmib7lm57lsI3lnJ/lnLDoiIfoh6rnhLbnmoTmrbjlsazmhJ/jgIIifSwicnFfOCI6eyJiYWRnZSI6IuKYhSDmqJnmupbnrZTmoYjvvJooQykg5oeC5b6X54+N5oOc6LOH5rqQ44CB5Y+W55So5pyJ56+A5Yi277yM5LiN6LKq5b+D57Si5Y+W5aSn5pa86ZyA5rGC55qE6LOH5rqQ44CA772c44CA44CQ5rex5bGk6Kqe5oSP44O75o6o6KuW55CG6Kej44CRIiwia2V5d29yZHMiOiLlpKDnlKjlsLHlpb3kuobjgIHljp/kvY/msJHjgIHnlJ/mhYvmmbrmhaciLCJzdHJhdGVneSI6IuWciOWHuuOAjOWPlueUqOacieevgOWItuOAjeOAgeOAjOS4jeiyquW/g+e0ouWPluOAje+8iOaxuuWumuetlOahiO+8ie+8m+aOkumZpOOAjOWLieW8t+aOpeWPl+OAjeOAgeOAjOWFjeW+l+aDs+S4iuW7geaJgOOAjeOAgeOAjOeItuimquW+iOaHtuaDsOOAjeOAgiIsImRldGFpbCI6IuiAgeeNteS6uuiIh+iHqueEtueahOe0hOWumuaYr+OAjOWkoOeUqOWwseWlveOAje+8jOaPkOmGkuS6uuaHiemghuaHieiHqueEtuWumueQhuOAgeaVrOWkqeaDnOeJqe+8jOWPquWPluaJgOmcgOiAjOS4jeiyquWpquegtOWjnuOAgiIsInNwb2tlbiI6IuesrCA4IOmhjOaomea6luetlOahiO+8mumBuOmghSBD77yM5oeC5b6X54+N5oOc6LOH5rqQ44CB5Y+W55So5pyJ56+A5Yi277yM5LiN6LKq5b+D57Si5Y+W5aSn5pa86ZyA5rGC55qE6LOH5rqQ44CC6aGM55uu6Zec6Y215a2X77ya5aSg55So5bCx5aW95LqG44CB5Y6f5L2P5rCR44CB55Sf5oWL5pm65oWn44CC6Kej5p6Q77ya6ICB54215Lq66IiH6Ieq54S255qE57SE5a6a5piv44CM5aSg55So5bCx5aW944CN77yM5o+Q6YaS5Lq65oeJ6aCG5oeJ6Ieq54S25a6a55CG44CB5pWs5aSp5oOc54mp77yM5Y+q5Y+W5omA6ZyA6ICM5LiN6LKq5amq56C05aOe44CCIn0sInJxXzkiOnsiYmFkZ2UiOiLimIUg5qiZ5rqW562U5qGI77yaKEIpIOaJvuWbnuePvuS7o+S6uumBuuW/mOW3suS5heeahOaVrOeVj+iHqueEtuS5i+W/g++8jOmHjeaLvuiIh+Wcn+WcsOecn+WvpueahOWFseWtmOmXnOS/guOAgO+9nOOAgOOAkOa3seWxpOiqnuaEj+ODu+e1seaVtOiprumHi+OAkSIsImtleXdvcmRzIjoi5om+5bCL5aSx6JC955qE5rC05rqQ44CB6LGh5b615oSP5ra1Iiwic3RyYXRlZ3kiOiLlnIjlh7rjgIzmib7lm57mlaznlY/oh6rnhLbkuYvlv4PjgI3jgIHjgIzph43mi77oiIflnJ/lnLDlhbHlrZjpl5zkv4LjgI3vvIjmsbrlrprnrZTmoYjvvInvvJvmjpLpmaTjgIzlu7rpgKDoh6rkvobmsLTnrqHjgI3jgIHjgIzmjJbkupXmsYLnlJ/mioDlt6fjgI3jgIHjgIzllp3mt7HlsbHms4nmsLTlgaXlurfjgI3jgIIiLCJkZXRhaWwiOiLmlofnq6DkuI3lg4XmmK/lsIvmib7niannkIbkuIrnmoTmsLTmu7TvvIzmm7TmmK/kuIDmrrXlv4PpnYjlsIvmoLnkuYvml4XvvIzmib7lsIvnj77ku6PkurrpgbrlpLHnmoTmlaznlY/jgIHorJnljZHoiIflkozoq6flhbHomZXnmoToh6rnhLblgKvnkIbjgIIiLCJzcG9rZW4iOiLnrKwgOSDpoYzmqJnmupbnrZTmoYjvvJrpgbjpoIUgQu+8jOaJvuWbnuePvuS7o+S6uumBuuW/mOW3suS5heeahOaVrOeVj+iHqueEtuS5i+W/g++8jOmHjeaLvuiIh+Wcn+WcsOecn+WvpueahOWFseWtmOmXnOS/guOAgumhjOebrumXnOmNteWtl++8muaJvuWwi+WkseiQveeahOawtOa6kOOAgeixoeW+teaEj+a2teOAguino+aekO+8muaWh+eroOS4jeWDheaYr+Wwi+aJvueJqeeQhuS4iueahOawtOa7tO+8jOabtOaYr+S4gOauteW/g+mdiOWwi+agueS5i+aXhe+8jOaJvuWwi+ePvuS7o+S6uumBuuWkseeahOaVrOeVj+OAgeismeWNkeiIh+WSjOirp+WFseiZleeahOiHqueEtuWAq+eQhuOAgiJ9LCJycV8xMCI6eyJiYWRnZSI6IuKYhSDmqJnmupbnrZTmoYjvvJooRCkg5rC05piv5aSn5Zyw55qE5oGp5YW46IiH56au54mp77yM5ZSv5pyJ6Kaq6Ieq5LuY5Ye65Yue5Yqb6LWw5LiK5bGx77yM5omN6IO96auU5pyD6KKr6Ieq54S25pOB5oqx55qE54+N6LK044CA772c44CA44CQ5rex5bGk6Kqe5oSP44O75o6o6KuW55CG6Kej44CRIiwia2V5d29yZHMiOiLlj43lsI3os6PmsLTjgIHmoLjlv4PogIPph48iLCJzdHJhdGVneSI6IuWciOWHuuOAjOWkp+WcsOeahOaBqeWFuOiIh+emrueJqeOAjeOAgeOAjOimquiHquS7mOWHuuWLnuWKm+aJjeiDvemrlOacg+OAje+8iOaxuuWumuetlOahiO+8ie+8m+aOkumZpOOAjOmBi+iyu+WkquiytOOAjeOAgeOAjOaAleaLieiCmuWtkOe9sOmMouOAjeOAgeOAjOeVmee1puiHquW3seWWneOAjeOAgiIsImRldGFpbCI6IueItuimquW8t+iqv+OAjOWUr+acieS7mOWHuuaJjeiDveefpemBk+S6q+eUqOOAgeWPl+ebiueahOaEn+imuuOAje+8jOiyt+izo+WPquiDveW+l+WIsOeJqeizqua7v+i2s++8jOimquiHqOWcn+WcsOaJjeiDveeNsuW+l+Wkp+iHqueEtuWmguimquaDheiIrOeahOaSq+aFsOOAgiIsInNwb2tlbiI6IuesrCAxMCDpoYzmqJnmupbnrZTmoYjvvJrpgbjpoIUgRO+8jOawtOaYr+Wkp+WcsOeahOaBqeWFuOiIh+emrueJqe+8jOWUr+acieimquiHquS7mOWHuuWLnuWKm+i1sOS4iuWxse+8jOaJjeiDvemrlOacg+iiq+iHqueEtuaTgeaKseeahOePjeiytOOAgumhjOebrumXnOmNteWtl++8muWPjeWwjeizo+awtOOAgeaguOW/g+iAg+mHj+OAguino+aekO+8mueItuimquW8t+iqv+OAjOWUr+acieS7mOWHuuaJjeiDveefpemBk+S6q+eUqOOAgeWPl+ebiueahOaEn+imuuOAje+8jOiyt+izo+WPquiDveW+l+WIsOeJqeizqua7v+i2s++8jOimquiHqOWcn+WcsOaJjeiDveeNsuW+l+Wkp+iHqueEtuWmguimquaDheiIrOeahOaSq+aFsOOAgiJ9LCJfX1NVTU1BUllfXyI6eyJxdWlja0tleUxpc3QiOiIxLihEKSDvvZwgMi4oQSkg772cIDMuKEMpIO+9nCA0LihCKSDvvZwgNS4oQikg772cIDYuKEQpIO+9nCA3LihBKSDvvZwgOC4oQykg772cIDkuKEIpIO+9nCAxMC4oRCkiLCJub3RlIjoi6KGo6Z2i6Kqe5oSPICgxfjTpoYwp77yaRCAtIEEgLSBDIC0gQiDvvZwg5rex5bGk6Kqe5oSPICg1fjEw6aGMKe+8mkIgLSBEIC0gQSAtIEMgLSBCIC0gRCJ9fQ==";
+
+    let speechRate = 0.88;
+    let activeSpeakBtn = null;
+    let isUnlocked = (sessionStorage.getItem(SESSION_UNLOCK_KEY) === "1" || sessionStorage.getItem("l8_teacher_check_mode") === "true");
+    let decodedAnswersCache = null;
+    let allAnswersExpanded = false;
+    const revealedSet = new Set();
+
+    function getAnswersData() {
+      if (!decodedAnswersCache) {
+        const bin = atob(ENCODED_ANSWERS);
+        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+        const jsonStr = new TextDecoder("utf-8").decode(bytes);
+        decodedAnswersCache = JSON.parse(jsonStr);
+      }
+      return decodedAnswersCache;
+    }
+
+    function escH(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // ─── Speech Synthesis ───
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (activeSpeakBtn) {
+        activeSpeakBtn.classList.remove('speaking');
+        activeSpeakBtn = null;
+      }
+    }
+
+    function speakText(text, btnEl) {
+      if (!('speechSynthesis' in window)) {
+        alert('您的瀏覽器不支援語音報讀功能，建議使用 Chrome、Edge 或 Safari 開啟。');
+        return;
+      }
+      if (btnEl && activeSpeakBtn === btnEl && window.speechSynthesis.speaking) {
+        stopSpeech();
+        return;
+      }
+      stopSpeech();
+      const u = new SpeechSynthesisUtterance(String(text || ''));
+      u.lang = 'zh-TW';
+      u.rate = speechRate;
+      if (btnEl) {
+        activeSpeakBtn = btnEl;
+        btnEl.classList.add('speaking');
+      }
+      u.onend = () => {
+        if (btnEl) btnEl.classList.remove('speaking');
+        if (activeSpeakBtn === btnEl) activeSpeakBtn = null;
+      };
+      u.onerror = () => {
+        if (btnEl) btnEl.classList.remove('speaking');
+        if (activeSpeakBtn === btnEl) activeSpeakBtn = null;
+      };
+      window.speechSynthesis.speak(u);
+    }
+
+    function cycleRate(btn) {
+      if (speechRate === 0.88) {
+        speechRate = 0.72;
+        btn.textContent = '🐢 語速：慢速';
+      } else if (speechRate === 0.72) {
+        speechRate = 1.02;
+        btn.textContent = '🐇 語速：稍快';
+      } else {
+        speechRate = 0.88;
+        btn.textContent = '🐢 語速：標準';
+      }
+    }
+
+    // ─── Top Bar & Font Controls ───
+    function toggleTopBar() {
+      const bar = document.getElementById('mainTopBar');
+      const pill = document.getElementById('topBarExpandPill');
+      const collapsed = bar.classList.toggle('collapsed');
+      pill.style.display = collapsed ? 'block' : 'none';
+    }
+
+    function toggleLargeFont() {
+      document.body.classList.toggle('large-font');
+      setTimeout(resizePenCanvas, 100);
+    }
+
+    function scrollToTopSmooth() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ─── Teacher Key Verification & Dual Answer Modes (逐題揭曉 + 全卷展開) ───
+    function handleKeyButtonClick() {
+      if (isUnlocked) {
+        // Lock back to pure student mode
+        isUnlocked = false;
+        allAnswersExpanded = false;
+        revealedSet.clear();
+        sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+        renderAnswerSlots();
+        return;
+      }
+      const modal = document.getElementById('authModal');
+      const input = document.getElementById('authPinInput');
+      const msg = document.getElementById('authPinMsg');
+      msg.textContent = '';
+      input.value = '';
+      modal.classList.add('open');
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.remove('open');
+    }
+
+    async function verifyTeacherPin() {
+      const input = document.getElementById('authPinInput');
+      const msg = document.getElementById('authPinMsg');
+      const btn = document.getElementById('btnVerifySubmit');
+      const pin = (input.value || '').trim();
+      if (!pin) {
+        msg.style.color = '#dc2626';
+        msg.textContent = '⚠️ 請先輸入驗證碼！';
+        return;
+      }
+      msg.style.color = '#0284c7';
+      msg.textContent = '⏳ 正在連線驗證第一層密碼...';
+      btn.disabled = true;
+      try {
+        const resp = await fetch(MANAGEMENT_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'verifyLevel1', password: pin })
+        });
+        const res = await resp.json();
+        btn.disabled = false;
+        if (res && res.status === 'success' && res.verified) {
+          isUnlocked = true;
+          sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');
+          closeAuthModal();
+          renderAnswerSlots();
+        } else {
+          msg.style.color = '#dc2626';
+          msg.textContent = (res && res.message) ? ('❌ ' + res.message) : '❌ 驗證碼錯誤，請重新確認！';
+        }
+      } catch (err) {
+        btn.disabled = false;
+        msg.style.color = '#dc2626';
+        msg.textContent = '❌ 網路連線失敗，請檢查網路狀態後再試。';
+      }
+    }
+
+    function toggleSingleAnswer(qid) {
+      if (!isUnlocked) return;
+      if (revealedSet.has(qid)) revealedSet.delete(qid);
+      else revealedSet.add(qid);
+      renderSingleSlot(qid);
+      syncShowAllBtnLabel();
+    }
+
+    function toggleShowAllAnswers() {
+      if (!isUnlocked) return;
+      const slots = document.querySelectorAll('.teacher-ans-slot');
+      allAnswersExpanded = !allAnswersExpanded;
+      slots.forEach(s => {
+        const qid = s.getAttribute('data-qid');
+        if (allAnswersExpanded) revealedSet.add(qid);
+        else revealedSet.delete(qid);
+      });
+      renderAnswerSlots();
+    }
+
+    function syncShowAllBtnLabel() {
+      const btnAll = document.getElementById('btnShowAllAns');
+      const totalSlots = document.querySelectorAll('.teacher-ans-slot').length;
+      allAnswersExpanded = (totalSlots > 0 && revealedSet.size === totalSlots);
+      if (btnAll) {
+        btnAll.textContent = allAnswersExpanded ? '🙈 全卷收合解答' : '👁️ 全卷顯示解答';
+      }
+    }
+
+    function renderSingleSlot(qid) {
+      const slot = document.querySelector('.teacher-ans-slot[data-qid="' + qid + '"]');
+      if (!slot) return;
+      if (!isUnlocked) {
+        slot.innerHTML = '';
+        return;
+      }
+      const data = getAnswersData()[qid];
+      if (!data) return;
+      const isOpen = revealedSet.has(qid);
+      let detailBlock = '';
+      if (isOpen) {
+        const kwLine = data.keywords ? '<div class="ans-meta-line"><strong>🎯 題目關鍵字：</strong>' + escH(data.keywords) + '</div>' : '';
+        const stLine = data.strategy ? '<div class="ans-meta-line"><strong>🔍 判定與排除策略：</strong>' + escH(data.strategy) + '</div>' : '';
+        const dtLine = data.detail ? '<div class="ans-meta-line"><strong>📖 詳細解析：</strong>' + escH(data.detail) + '</div>' : '';
+        detailBlock =
+          '<div class="ans-detail-card">' +
+            '<div class="ans-badge-line">' +
+              '<span>' + escH(data.badge) + '</span>' +
+              '<button type="button" class="btn-speak-sub" data-spoken="' + escH(data.spoken) + '" onclick="speakText(this.getAttribute(\'data-spoken\'), this)">🔊 聽解答</button>' +
+            '</div>' +
+            kwLine + stLine + dtLine +
+          '</div>';
+      }
+      slot.innerHTML =
+        '<div class="ans-toggle-wrap">' +
+          '<button type="button" class="btn-reveal-single" onclick="toggleSingleAnswer(\'' + qid + '\')">' +
+            (isOpen ? '🔼 隱藏本題解答' : '💡 看本題解答') +
+          '</button>' +
+          detailBlock +
+        '</div>';
+    }
+
+    function renderAnswerSlots() {
+      const btnKey = document.getElementById('btnTeacherKey');
+      const btnAll = document.getElementById('btnShowAllAns');
+      const quickStrip = document.getElementById('teacherQuickKeyBanner');
+
+      if (isUnlocked) {
+        btnKey.classList.add('unlocked');
+        btnKey.textContent = '🔒 結束對答案';
+        btnAll.style.display = 'inline-flex';
+        syncShowAllBtnLabel();
+        if (quickStrip) {
+          const sum = getAnswersData()['__SUMMARY__'];
+          if (sum && allAnswersExpanded) {
+            quickStrip.style.display = 'block';
+            quickStrip.innerHTML = '<div>📋 <strong>全卷快速對照解答：</strong>' + escH(sum.quickKeyList) + '</div>' +
+              '<div style="font-size:13.5pt; font-weight:normal; margin-top:4px;">' + escH(sum.note) + '</div>';
+          } else {
+            quickStrip.style.display = 'none';
+          }
+        }
+      } else {
+        btnKey.classList.remove('unlocked');
+        btnKey.textContent = '🔑 對答案';
+        btnAll.style.display = 'none';
+        if (quickStrip) {
+          quickStrip.style.display = 'none';
+          quickStrip.innerHTML = '';
+        }
+      }
+
+      document.querySelectorAll('.teacher-ans-slot').forEach(s => {
+        renderSingleSlot(s.getAttribute('data-qid'));
+      });
+      setTimeout(resizePenCanvas, 80);
+    }
+
+    // ─── Right Floating Toolbar Helpers ───
+    function getSelectedTextClean() {
+      const sel = window.getSelection();
+      return sel ? sel.toString().trim() : '';
+    }
+
+    function speakSelection() {
+      const txt = getSelectedTextClean();
+      if (!txt) {
+        speakText('請先在畫面上反白選取想要朗讀的文字，或直接點擊各題的報讀按鈕。');
+        return;
+      }
+      speakText(txt);
+    }
+
+    function highlightSelection() {
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+      const range = sel.getRangeAt(0);
+      const mark = document.createElement('mark');
+      mark.className = 'user-highlight';
+      try {
+        range.surroundContents(mark);
+        sel.removeAllRanges();
+      } catch (e) {
+        const frag = range.extractContents();
+        mark.appendChild(frag);
+        range.insertNode(mark);
+        sel.removeAllRanges();
+      }
+    }
+
+    function colorSelection(colorHex) {
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+      const range = sel.getRangeAt(0);
+      const span = document.createElement('span');
+      span.style.color = colorHex;
+      span.style.fontWeight = '900';
+      try {
+        range.surroundContents(span);
+        sel.removeAllRanges();
+      } catch (e) {
+        const frag = range.extractContents();
+        span.appendChild(frag);
+        range.insertNode(span);
+        sel.removeAllRanges();
+      }
+    }
+
+    function magnifySelection() {
+      const txt = getSelectedTextClean();
+      if (!txt) {
+        speakText('請先反白選取要放大的字詞，再點選放大鏡。');
+        return;
+      }
+      document.getElementById('magContent').textContent = txt;
+      document.getElementById('magModal').classList.add('open');
+    }
+
+    // ─── Full-Page Transparent Pen Canvas ───
+    const penCanvas = document.getElementById('penOverlayCanvas');
+    const penCtx = penCanvas.getContext('2d');
+    let penEnabled = false;
+    let isDrawing = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    function resizePenCanvas() {
+      const docW = Math.max(document.documentElement.scrollWidth, window.innerWidth);
+      const docH = Math.max(document.documentElement.scrollHeight, window.innerHeight);
+      if (penCanvas.width === docW && penCanvas.height === docH) return;
+      const snapshot = penCanvas.toDataURL();
+      penCanvas.width = docW;
+      penCanvas.height = docH;
+      const img = new Image();
+      img.onload = () => penCtx.drawImage(img, 0, 0);
+      img.src = snapshot;
+    }
+
+    function togglePenTool() {
+      penEnabled = !penEnabled;
+      resizePenCanvas();
+      penCanvas.classList.toggle('drawing', penEnabled);
+      document.getElementById('btnPenTool').classList.toggle('active', penEnabled);
+    }
+
+    function clearPenCanvas() {
+      penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+    }
+
+    function getCanvasPos(e) {
+      const rect = penCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    penCanvas.addEventListener('pointerdown', (e) => {
+      if (!penEnabled) return;
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      lastX = pos.x;
+      lastY = pos.y;
+    });
+    penCanvas.addEventListener('pointermove', (e) => {
+      if (!penEnabled || !isDrawing) return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      penCtx.strokeStyle = 'rgba(220, 38, 38, 0.85)';
+      penCtx.lineWidth = 3.5;
+      penCtx.lineCap = 'round';
+      penCtx.beginPath();
+      penCtx.moveTo(lastX, lastY);
+      penCtx.lineTo(pos.x, pos.y);
+      penCtx.stroke();
+      lastX = pos.x;
+      lastY = pos.y;
+    });
+    window.addEventListener('pointerup', () => { isDrawing = false; });
+    window.addEventListener('resize', resizePenCanvas);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAnswerSlots();
+      setTimeout(resizePenCanvas, 150);
+    });
+  </script>
+</body>
+</html>
