@@ -210,6 +210,74 @@
       color: #ffffff;
     }
 
+    /* 📋 編碼對照表 */
+    .code-table-card {
+      background: #ffffff;
+      border: 2px solid #fcd34d;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 26px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.1);
+    }
+    .code-table-card h2 {
+      font-size: 20px;
+      color: #92400e;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .code-table-card .ct-hint {
+      font-size: 15px;
+      color: #475569;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+    .ct-unit-select {
+      font-family: inherit;
+      font-size: 15px;
+      padding: 6px 12px;
+      border: 1.5px solid #fcd34d;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .ct-wrap { overflow-x: auto; }
+    table.code-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+    table.code-table th, table.code-table td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    table.code-table th {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    table.code-table tr:nth-child(even) td { background: #fffbeb; }
+    table.code-table td.ct-code {
+      font-weight: 900;
+      color: #0369a1;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+    .ct-open-btn {
+      font-family: inherit;
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ct-open-btn:hover { background: #0369a1; }
+
     /* 分類標籤篩選列 */
     .filter-bar {
       display: flex;
@@ -661,6 +729,28 @@
       </div>
     </section>
 
+    <!-- 📋 編碼對照表（紙本卷尚未印編碼時使用） -->
+    <section class="code-table-card" id="codeTableSection">
+      <h2>📋 考卷編碼對照表</h2>
+      <div class="ct-hint">
+        紙本考卷上<strong>如果沒有印編碼</strong>，請看紙本考卷的<strong>標題</strong>，在下表找到同樣名稱，再點「🎧 聽這一卷」或輸入左邊的編碼／數字。
+      </div>
+      <select class="ct-unit-select" id="ctUnitSelect" onchange="renderCodeTable()"></select>
+      <div class="ct-wrap">
+        <table class="code-table">
+          <thead>
+            <tr>
+              <th>英文編碼</th>
+              <th>數字碼</th>
+              <th>紙本考卷標題（請對照）</th>
+              <th>開啟</th>
+            </tr>
+          </thead>
+          <tbody id="codeTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- 篩選列 -->
     <div class="filter-bar">
       <span class="filter-label">課別單元：</span>
@@ -864,9 +954,37 @@
       }
     }
 
+    // 📋 編碼對照表
+    function initCodeTable() {
+      const sel = document.getElementById('ctUnitSelect');
+      const units = Array.from(new Set(getExamsList().map(e => e.unit).filter(u => u && u !== '示範考卷')));
+      sel.innerHTML = units.map(u => `<option value="${u}">${u}</option>`).join('') + '<option value="ALL">全部課別</option>';
+      renderCodeTable();
+    }
+
+    function renderCodeTable() {
+      const unit = document.getElementById('ctUnitSelect').value;
+      const rows = getExamsList().filter(e => e.unit !== '示範考卷' && (unit === 'ALL' || e.unit === unit));
+      document.getElementById('codeTableBody').innerHTML = rows.map(e => `
+        <tr>
+          <td class="ct-code">${e.code}</td>
+          <td class="ct-code">${e.numCode || '—'}</td>
+          <td>${e.title}</td>
+          <td><button type="button" class="ct-open-btn" onclick="openExamByCode('${e.code}')">🎧 聽這一卷</button></td>
+        </tr>`).join('');
+    }
+
+    function openExamByCode(code) {
+      const found = findExamByInput(code);
+      if (!found) return;
+      const win = window.open(found.htmlUrl, '_blank');
+      if (!win) window.location.href = found.htmlUrl;
+    }
+
     // 初始化渲染
     window.addEventListener('DOMContentLoaded', () => {
       syncPortalKeyBtn();
+      initCodeTable();
       initFilterPills();
       initQuickTags();
 
