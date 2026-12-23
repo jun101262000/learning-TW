@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎧 [L9-SC] 第九課〈一棵開花的樹〉相似字形音義學習單（卷 C）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --accent-warm: #f59e0b;
+      --accent-green: #10b981;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-card: #cbd5e1;
+      /* 規範 2.1: 上方功能列 16pt、有聲卷主體內容 16pt */
+      --topbar-font-size: 16pt;
+      --content-font-size: 16pt;
+    }
+    body.large-font {
+      --content-font-size: 19.5pt;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "標楷體", "DFKai-SB", "BiauKai", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: var(--content-font-size);
+      line-height: 1.75;
+      padding: 14px 76px 90px 16px;
+      position: relative;
+    }
+    @media (max-width: 768px) {
+      body { padding: 12px 60px 90px 10px; }
+    }
+
+    /* 規範 2.2: 上方功能列 (16pt、可一鍵同步收合與展開) */
+    #topBarExpandPill {
+      display: none;
+      position: fixed;
+      top: 12px;
+      left: 14px;
+      z-index: 2500;
+      background: rgba(2, 132, 199, 0.92);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-family: inherit;
+      font-size: 14pt;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+      backdrop-filter: blur(6px);
+    }
+    header.top-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 1500;
+      max-width: 980px;
+      margin: 0 auto 18px auto;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: var(--topbar-font-size);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
+    }
+    header.top-bar.collapsed { display: none !important; }
+    .top-bar-left, .top-bar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 14.5pt;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .nav-btn.primary { background: #0284c7; color: #ffffff; border-color: #0284c7; }
+    .nav-btn.primary:hover { background: #0369a1; }
+    .nav-btn.word-dl { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .nav-btn.word-dl:hover { background: #fde68a; }
+    .nav-btn.key-btn { background: #f8fafc; color: #0369a1; border-color: #7dd3fc; }
+    .nav-btn.key-btn.unlocked { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .nav-btn.danger { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+    .nav-btn.danger:hover { background: #fecaca; }
+
+    /* 主容器 */
+    .main-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* 試卷標頭卡 */
+    .exam-hero {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.06);
+    }
+    .code-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .code-pill {
+      background: #0284c7;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 15pt;
+      padding: 3px 14px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+    }
+    .num-code-pill {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1.5px solid #7dd3fc;
+      font-weight: 900;
+      font-size: 14pt;
+      padding: 2px 12px;
+      border-radius: 999px;
+    }
+    .unit-pill {
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: bold;
+      font-size: 13.5pt;
+      padding: 2px 12px;
+      border-radius: 8px;
+    }
+    .exam-hero h1 {
+      font-size: 22pt;
+      color: #0369a1;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+    .paper-notice {
+      background: #f0f9ff;
+      border-left: 5px solid #0284c7;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 15pt;
+      color: #1e293b;
+    }
+
+    /* 大題跳轉列 */
+    .section-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .jump-pill {
+      text-decoration: none;
+      background: #ffffff;
+      color: #0369a1;
+      border: 1.5px solid #7dd3fc;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 14.5pt;
+      transition: all 0.15s;
+    }
+    .jump-pill:hover { background: #0284c7; color: #ffffff; }
+
+    /* 大題區塊 */
+    .exam-section {
+      margin-bottom: 30px;
+    }
+    .section-banner {
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 16px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+    }
+    .section-banner h2 {
+      font-size: 18.5pt;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .section-banner p {
+      font-size: 14.5pt;
+      opacity: 0.96;
+      line-height: 1.6;
+    }
+    .sub-group-banner {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 2px solid #7dd3fc;
+      border-radius: 12px;
+      padding: 10px 18px;
+      margin: 18px 0 12px;
+      font-weight: 900;
+      font-size: 16.5pt;
+    }
+
+    /* 詞語參考庫 */
+    .word-bank-box {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .word-bank-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 15.5pt;
+      color: #0369a1;
+    }
+    .word-bank-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .word-bank-chip {
+      font-family: inherit;
+      font-size: 16.5pt;
+      font-weight: bold;
+      background: #f0f9ff;
+      color: #0f172a;
+      border: 2px solid #7dd3fc;
+      border-radius: 10px;
+      padding: 6px 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .word-bank-chip:hover { background: #bae6fd; transform: translateY(-1px); }
+    .word-bank-chip.speaking { background: #10b981; color: #ffffff; border-color: #059669; }
+
+    /* 題目卡片 */
+    .q-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-card);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.2s;
+    }
+    .q-card:hover { border-color: #7dd3fc; }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .q-num-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-num-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 900;
+      font-size: 15.5pt;
+      padding: 3px 12px;
+      border-radius: 8px;
+    }
+    .q-type-tag {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 13.5pt;
+      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+    .q-type-tag.tag-surface { background: #dbeafe; color: #1d4ed8; }
+    .q-type-tag.tag-deep { background: #dcfce7; color: #15803d; }
+
+    .btn-speak-main, .btn-speak-sub {
+      font-family: inherit;
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 16px;
+      font-size: 14.5pt;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-speak-sub { font-size: 13.5pt; padding: 5px 13px; }
+    .btn-speak-main:hover, .btn-speak-sub:hover { background: #0369a1; }
+    .btn-speak-main.speaking, .btn-speak-sub.speaking {
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    .q-stem {
+      font-size: var(--content-font-size);
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 12px;
+      line-height: 1.75;
+    }
+    .paper-write-hint {
+      font-size: 14pt;
+      color: #64748b;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 12px;
+    }
+
+    .opts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .opts-list.opts-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .opt-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: var(--content-font-size);
+    }
+    .btn-speak-opt {
+      font-family: inherit;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 13pt;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .btn-speak-opt:hover { background: #bae6fd; }
+    .btn-speak-opt.speaking { background: #10b981; color: #ffffff; border-color: #059669; }
+    .opt-letter {
+      font-weight: 900;
+      color: #0369a1;
+      flex-shrink: 0;
+    }
+    .opt-text {
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    /* 🔑 對答案（逐題揭曉 & 全卷展開）樣式 */
+    .teacher-quick-strip {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      color: #92400e;
+      font-size: 15pt;
+      font-weight: bold;
+      line-height: 1.65;
+    }
+    .ans-toggle-wrap {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+    }
+    .btn-reveal-single {
+      font-family: inherit;
+      background: #fffbeb;
+      color: #b45309;
+      border: 1.5px solid #fcd34d;
+      border-radius: 8px;
+      padding: 5px 14px;
+      font-size: 14pt;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-reveal-single:hover { background: #fef3c7; }
+    .ans-detail-card {
+      margin-top: 10px;
+      background: #fefce8;
+      border: 1.5px solid #fde047;
+      border-left: 5px solid #eab308;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 15.5pt;
+      color: #1e293b;
+      line-height: 1.7;
+    }
+    .ans-badge-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 900;
+      color: #b91c1c;
+      font-size: 16.5pt;
+      margin-bottom: 6px;
+    }
+    .ans-meta-line {
+      margin-top: 4px;
+      font-size: 15pt;
+      color: #334155;
+    }
+
+    /* 規範 2.3: 頁尾一鍵回頂按鈕與版權宣告 */
+    .back-top-wide-btn {
+      display: block;
+      width: 100%;
+      font-family: inherit;
+      font-size: 16pt;
+      font-weight: 900;
+      background: #ffffff;
+      color: #0369a1;
+      border: 2px solid #7dd3fc;
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      margin: 24px 0 18px;
+      transition: all 0.15s;
+    }
+    .back-top-wide-btn:hover { background: #e0f2fe; }
+    footer.copyright-footer {
+      text-align: center;
+      font-size: 12.5pt;
+      color: #64748b;
+      line-height: 1.7;
+      padding-top: 10px;
+    }
+
+    /* 規範 3: 右側常置多功能輔助工具列 */
+    aside.floating-sidebar {
+      position: fixed;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2200;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid #bae6fd;
+      border-radius: 16px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+    }
+    .side-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      font-size: 19px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .side-btn:hover { background: #e0f2fe; border-color: #7dd3fc; transform: scale(1.05); }
+    .side-btn.active { background: #0284c7; color: #ffffff; border-color: #0369a1; }
+    .color-dots {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 3px 0;
+    }
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+    mark.user-highlight {
+      background-color: #fef08a;
+      padding: 1px 3px;
+      border-radius: 4px;
+    }
+
+    /* 全頁透明塗鴉畫布 */
+    #penOverlayCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1800;
+      pointer-events: none;
+    }
+    #penOverlayCanvas.drawing {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* 密碼驗證與放大鏡彈窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+      text-align: center;
+    }
+    .modal-box h3 {
+      font-size: 19pt;
+      color: #0369a1;
+      margin-bottom: 10px;
+    }
+    .pin-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 17pt;
+      padding: 10px 14px;
+      border: 2px solid #7dd3fc;
+      border-radius: 10px;
+      text-align: center;
+      margin: 10px 0;
+      outline: none;
+    }
+    .pin-msg {
+      min-height: 24px;
+      font-size: 13.5pt;
+      font-weight: bold;
+      color: #dc2626;
+      margin-bottom: 10px;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      header.top-bar, #topBarExpandPill, aside.floating-sidebar, .no-print, .btn-speak-main, .btn-speak-sub, .btn-speak-opt {
+        display: none !important;
+      }
+      .q-card, .exam-hero { box-shadow: none; border-color: #94a3b8; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="penOverlayCanvas"></canvas>
+
+  <!-- 展開功能列浮動膠囊 -->
+  <button type="button" id="topBarExpandPill" onclick="toggleTopBar()">🔽 展開選單與功能列</button>
+
+  <!-- 規範 2.1 & 2.2: 16pt 可收合上方功能列 -->
+  <header class="top-bar" id="mainTopBar">
+    <div class="top-bar-left">
+      <a href="../../../audio_exams.html" class="nav-btn">🎧 有聲考卷專區</a>
+      <a href="../../../index.html" class="nav-btn">🏠 首頁</a>
+      <a href="../../word/L9/L9-SC_一棵開花的樹_相似字卷C_學生版.docx" download class="nav-btn word-dl" title="下載空白學生紙本 Word 卷">📄 下載紙本卷</a>
+    </div>
+    <div class="top-bar-right">
+      <button type="button" class="nav-btn" onclick="cycleRate(this)" id="btnSpeechRate" title="切換語音報讀速度">🐢 語速：標準</button>
+      <button type="button" class="nav-btn danger" onclick="stopSpeech()">⏹️ 停止</button>
+      <button type="button" class="nav-btn" onclick="toggleLargeFont()">🔠 大字</button>
+      <button type="button" class="nav-btn key-btn" id="btnTeacherKey" onclick="handleKeyButtonClick()">🔑 對答案</button>
+      <button type="button" class="nav-btn primary" id="btnShowAllAns" style="display:none;" onclick="toggleShowAllAnswers()">👁️ 全卷顯示解答</button>
+      <button type="button" class="nav-btn" onclick="toggleTopBar()">🔼 收合功能列</button>
+    </div>
+  </header>
+
+  <!-- 規範 3: 右側常置多功能輔助工具列 -->
+  <aside class="floating-sidebar" aria-label="輔助工具列">
+    <button type="button" class="side-btn" onclick="speakSelection()" title="🔊 報讀反白選取文字">🔊</button>
+    <button type="button" class="side-btn" id="btnPenTool" onclick="togglePenTool()" title="✏️ 畫筆塗鴉（圈關鍵字）">✏️</button>
+    <button type="button" class="side-btn" onclick="clearPenCanvas()" title="🧹 清除畫筆塗鴉">🧹</button>
+    <button type="button" class="side-btn" onclick="highlightSelection()" title="🖍️ 螢光筆標記反白文字">🖍️</button>
+    <button type="button" class="side-btn" onclick="magnifySelection()" title="🔍 36pt 特大字放大鏡">🔍</button>
+    <div class="color-dots" title="反白文字變色（紅／藍／綠）">
+      <button type="button" class="color-dot" style="background:#dc2626;" onclick="colorSelection('#dc2626')" aria-label="紅字"></button>
+      <button type="button" class="color-dot" style="background:#2563eb;" onclick="colorSelection('#2563eb')" aria-label="藍字"></button>
+      <button type="button" class="color-dot" style="background:#16a34a;" onclick="colorSelection('#16a34a')" aria-label="綠字"></button>
+    </div>
+    <button type="button" class="side-btn" onclick="scrollToTopSmooth()" title="🔝 回到頁面頂端">🔝</button>
+  </aside>
+
+  <!-- 試卷主體 -->
+  <main class="main-wrap">
+
+    <section class="exam-hero">
+      <div class="code-row">
+        <span class="code-pill">🏷️ 考卷編碼：L9-SC</span>
+        <span class="num-code-pill">🔢 數字快捷碼：963</span>
+        <span class="unit-pill">第九課〈一棵開花的樹〉</span>
+      </div>
+      <h1>第九課〈一棵開花的樹〉相似字形音義學習單（卷 C）</h1>
+      <div class="paper-notice">
+        💡 <strong>作答指引：</strong>請拿出您的<strong>紙本考卷（核對右上角代號 L9-SC 或 963）</strong>，點擊各題「🔊 報讀」按鈕聆聽題目與選項，並直接在紙本上書寫作答。
+      </div>
+    </section>
+    <div class="section-jump-bar no-print">
+      <a href="#sec_sim1" class="jump-pill">📌 題型一：字音與部首形義選擇題（10題｜有提示）</a>
+      <a href="#sec_sim2" class="jump-pill">📌 題型二：語境選字與用字辨識（12題｜無提示）</a>
+    </div>
+    <section class="exam-section" id="sec_sim1">
+      <div class="section-banner">
+        <div>
+          <h2>題型一：字音與部首形義選擇題（共 10 題單選）｜基礎／策略鷹架版</h2>
+          <p>說明：請細讀或聽讀題目與部首提示，從選項中選出最正確的答案，並在紙本括弧中填入代號 (A、B、C 或 D)。</p>
+        </div>
+      </div>
+      
+        <div class="q-card" id="card_s1_q1">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 1 題</span>
+              <span class="q-type-tag">異音字讀音辨識</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 1 題，異音字讀音辨識。「行事謹慎」的「慎」字，正確讀音是什麼？ 選項 A，ㄓㄣˋ。 選項 B，ㄔㄣ。 選項 C，ㄕㄣˋ。 選項 D，ㄓㄣˇ。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">「行事謹慎」的「慎」字，正確讀音是什麼？</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，ㄓㄣˋ', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">ㄓㄣˋ</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，ㄔㄣ', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">ㄔㄣ</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，ㄕㄣˋ', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">ㄕㄣˋ</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，ㄓㄣˇ', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">ㄓㄣˇ</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s1_q1"></div>
+        </div>
+
+        <div class="q-card" id="card_s1_q2">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 2 題</span>
+              <span class="q-type-tag">異音字讀音辨識</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 2 題，異音字讀音辨識。「思慮縝密」中，「縝」字的正確讀音是什麼？ 選項 A，ㄓㄣˋ。 選項 B，ㄔㄣ。 選項 C，ㄓㄣˇ。 選項 D，ㄕㄣˋ。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">「思慮縝密」中，「縝」字的正確讀音是什麼？</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，ㄓㄣˋ', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">ㄓㄣˋ</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，ㄔㄣ', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">ㄔㄣ</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，ㄓㄣˇ', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">ㄓㄣˇ</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，ㄕㄣˋ', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">ㄕㄣˋ</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s1_q2"></div>
+        </div>
+
+        <div class="q-card" id="card_s1_q3">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 3 題</span>
+              <span class="q-type-tag">異音字讀音辨識</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 3 題，異音字讀音辨識。下列哪一組「　」中的字，讀音完全相同？ 選項 A，「慎」重 ／ 「鎮」定。 選項 B，心驚膽「顫」 ／ 如坐針「氈」。 選項 C，「壇」前 ／ 「檀」香。 選項 D，「嗔」怒 ／ 「縝」密。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">下列哪一組「　」中的字，讀音完全相同？</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，「慎」重 ／ 「鎮」定', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">「慎」重 ／ 「鎮」定</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，心驚膽「顫」 ／ 如坐針「氈」', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">心驚膽「顫」 ／ 如坐針「氈」</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，「壇」前 ／ 「檀」香', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">「壇」前 ／ 「檀」香</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，「嗔」怒 ／ 「縝」密', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">「嗔」怒 ／ 「縝」密</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s1_q3"></div>
+        </div>
+
+        <div class="q-card" id="card_s1_q4">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 4 題</span>
+              <span class="q-type-tag">同字族情境選字（部首提示）</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 4 題，同字族情境選字（部首提示）。「思慮，空格，密」指心思細密如絲線般有條理（糸部），應填入哪一個字？ 選項 A，嗔。 選項 B，慎。 選項 C，鎮。 選項 D，縝。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">「思慮（　）密」指心思細密如絲線般有條理（糸部），應填入哪一個字？</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，嗔', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">嗔</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，慎', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">慎</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，鎮', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">鎮</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，縝', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">縝</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s1_q4"></div>
+        </div>
+
+        <div class="q-card" id="card_s1_q5">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 5 題</span>
+              <span class="q-type-tag">同字族情境選字（部首提示）</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 5 題，同字族情境選字（部首提示）。「如坐針，空格，」指獸毛製成的織物（毛部），應填入哪一個字？ 選項 A，壇。 選項 B，擅。 選項 C，氈。 選項 D，顫。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">「如坐針（　）」指獸毛製成的織物（毛部），應填入哪一個字？</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，壇', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">壇</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，擅', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">擅</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，氈', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">氈</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，顫', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">顫</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s1_q5"></div>
+        </div>
+
+        <div class="q-card" id="card_s1_q6">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 6 題</span>
+              <span class="q-type-tag">同字族情境選字（部首提示）</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 6 題，同字族情境選字（部首提示）。「有點腥，空格，」指羊臊味（羊部），應填入哪一個字？ 選項 A，嬗。 選項 B，檀。 選項 C，羶。 選項 D，氈。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">「有點腥（　）」指羊臊味（羊部），應填入哪一個字？</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，嬗', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">嬗</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，檀', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">檀</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，羶', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">羶</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，氈', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">氈</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s1_q6"></div>
+        </div>
+
+        <div class="q-card" id="card_s1_q7">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 7 題</span>
+              <span class="q-type-tag">同字族情境選字（部首提示）</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 7 題，同字族情境選字（部首提示）。「燃著，空格，香」指一種有香氣的植物樹木（木部），應填入哪一個字？ 選項 A，檀。 選項 B，嬗。 選項 C，壇。 選項 D，羶。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">「燃著（　）香」指一種有香氣的植物樹木（木部），應填入哪一個字？</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，檀', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">檀</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，嬗', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">嬗</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，壇', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">壇</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，羶', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">羶</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s1_q7"></div>
+        </div>
+
+        <div class="q-card" id="card_s1_q8">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 8 題</span>
+              <span class="q-type-tag">同字族情境選字（部首提示）</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 8 題，同字族情境選字（部首提示）。「，空格，怒不已」指生氣發怒的樣子，與嘴巴說話發怒（口部）有關，應填入哪一個字？ 選項 A，縝。 選項 B，嗔。 選項 C，鎮。 選項 D，慎。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">「（　）怒不已」指生氣發怒的樣子，與嘴巴說話發怒（口部）有關，應填入哪一個字？</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，縝', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">縝</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，嗔', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">嗔</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，鎮', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">鎮</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，慎', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">慎</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s1_q8"></div>
+        </div>
+
+        <div class="q-card" id="card_s1_q9">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 9 題</span>
+              <span class="q-type-tag">異音字讀音辨識</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 9 題，異音字讀音辨識。「心驚膽顫」與「四季遞嬗」的讀音分別為何？ 選項 A，ㄓㄢˋ ／ ㄕㄢˋ。 選項 B，ㄔㄢˋ ／ ㄊㄢˊ。 選項 C，ㄓㄢ ／ ㄕㄢ。 選項 D，ㄊㄢˊ ／ ㄕㄢˋ。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">「心驚膽顫」與「四季遞嬗」的讀音分別為何？</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，ㄓㄢˋ ／ ㄕㄢˋ', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">ㄓㄢˋ ／ ㄕㄢˋ</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，ㄔㄢˋ ／ ㄊㄢˊ', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">ㄔㄢˋ ／ ㄊㄢˊ</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，ㄓㄢ ／ ㄕㄢ', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">ㄓㄢ ／ ㄕㄢ</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，ㄊㄢˊ ／ ㄕㄢˋ', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">ㄊㄢˊ ／ ㄕㄢˋ</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s1_q9"></div>
+        </div>
+
+        <div class="q-card" id="card_s1_q10">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 10 題</span>
+              <span class="q-type-tag">同字族情境選字（部首提示）</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 10 題，同字族情境選字（部首提示）。「行事謹，空格，」指小心謹慎，屬於內心態度（心部），應填入哪一個字？ 選項 A，縝。 選項 B，嗔。 選項 C，慎。 選項 D，鎮。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">「行事謹（　）」指小心謹慎，屬於內心態度（心部），應填入哪一個字？</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，縝', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">縝</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，嗔', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">嗔</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，慎', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">慎</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，鎮', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">鎮</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s1_q10"></div>
+        </div>
+    </section>
+    <section class="exam-section" id="sec_sim2">
+      <div class="section-banner">
+        <div>
+          <h2>題型二：語境選字與用字辨識選擇題（共 12 題單選）｜進階／段考銜接版</h2>
+          <p>說明：請根據句子語境或詞語正確用字，在紙本括弧中填入最正確的選項代號 (A、B、C 或 D)。</p>
+        </div>
+      </div>
+      
+        <div class="q-card" id="card_s2_q1">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 1 題</span>
+              <span class="q-type-tag">同字族情境選字</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 1 題，同字族情境選字。每次登臺前看見臺下黑壓壓的人群，他還是免不了一陣心驚膽，空格，。 選項 A，氈。 選項 B，顫。 選項 C，擅。 選項 D，壇。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">每次登臺前看見臺下黑壓壓的人群，他還是免不了一陣心驚膽（　）。</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，氈', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">氈</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，顫', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">顫</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，擅', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">擅</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，壇', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">壇</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s2_q1"></div>
+        </div>
+
+        <div class="q-card" id="card_s2_q2">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 2 題</span>
+              <span class="q-type-tag">短詞用字完全正確</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 2 題，短詞用字完全正確。下列哪一個詞語的用字「完全正確」？ 選項 A，謹鎮小心。 選項 B，四季遞顫。 選項 C，神壇檀香。 選項 D，歌氈明星。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">下列哪一個詞語的用字「完全正確」？</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，謹鎮小心', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">謹鎮小心</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，四季遞顫', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">四季遞顫</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，神壇檀香', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">神壇檀香</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，歌氈明星', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">歌氈明星</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s2_q2"></div>
+        </div>
+
+        <div class="q-card" id="card_s2_q3">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 3 題</span>
+              <span class="q-type-tag">同字族情境選字</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 3 題，同字族情境選字。鄭店長思慮，空格，密，做事總是再三確認細節。 選項 A，鎮。 選項 B，縝。 選項 C，嗔。 選項 D，慎。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">鄭店長思慮（　）密，做事總是再三確認細節。</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，鎮', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">鎮</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，縝', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">縝</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，嗔', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">嗔</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，慎', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">慎</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s2_q3"></div>
+        </div>
+
+        <div class="q-card" id="card_s2_q4">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 4 題</span>
+              <span class="q-type-tag">同字族情境選字</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 4 題，同字族情境選字。他不但，空格，長詞曲創作，歌聲也美妙動人。 選項 A，壇。 選項 B，擅。 選項 C，顫。 選項 D，氈。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">他不但（　）長詞曲創作，歌聲也美妙動人。</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，壇', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">壇</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，擅', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">擅</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，顫', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">顫</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，氈', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">氈</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s2_q4"></div>
+        </div>
+
+        <div class="q-card" id="card_s2_q5">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 5 題</span>
+              <span class="q-type-tag">同字族情境選字</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 5 題，同字族情境選字。還沒輪到他上臺報告時，他緊張得如坐針，空格，。 選項 A，顫。 選項 B，擅。 選項 C，氈。 選項 D，壇。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">還沒輪到他上臺報告時，他緊張得如坐針（　）。</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，顫', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">顫</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，擅', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">擅</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，氈', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">氈</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，壇', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">壇</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s2_q5"></div>
+        </div>
+
+        <div class="q-card" id="card_s2_q6">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 6 題</span>
+              <span class="q-type-tag">同字族情境選字</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 6 題，同字族情境選字。四季遞，空格，，秋去冬來，天氣漸漸變冷。 選項 A，壇。 選項 B，檀。 選項 C，嬗。 選項 D，羶。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">四季遞（　），秋去冬來，天氣漸漸變冷。</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，壇', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">壇</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，檀', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">檀</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，嬗', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">嬗</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，羶', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">羶</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s2_q6"></div>
+        </div>
+
+        <div class="q-card" id="card_s2_q7">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 7 題</span>
+              <span class="q-type-tag">短詞用字完全正確</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 7 題，短詞用字完全正確。下列哪一個詞語的用字「完全正確」？ 選項 A，心驚膽擅。 選項 B，思慮慎密。 選項 C，如坐針氈。 選項 D，行事謹縝。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">下列哪一個詞語的用字「完全正確」？</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，心驚膽擅', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">心驚膽擅</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，思慮慎密', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">思慮慎密</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，如坐針氈', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">如坐針氈</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，行事謹縝', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">行事謹縝</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s2_q7"></div>
+        </div>
+
+        <div class="q-card" id="card_s2_q8">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 8 題</span>
+              <span class="q-type-tag">同字族情境選字</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 8 題，同字族情境選字。面對無理取鬧的顧客，他依然能，空格，定應付，毫不慌亂。 選項 A，鎮。 選項 B，嗔。 選項 C，縝。 選項 D，慎。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">面對無理取鬧的顧客，他依然能（　）定應付，毫不慌亂。</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，鎮', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">鎮</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，嗔', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">嗔</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，縝', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">縝</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，慎', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">慎</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s2_q8"></div>
+        </div>
+
+        <div class="q-card" id="card_s2_q9">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 9 題</span>
+              <span class="q-type-tag">同字族情境選字</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 9 題，同字族情境選字。在警方強力增援下，混亂的場面才得以，空格，住。 選項 A，鎮。 選項 B，慎。 選項 C，縝。 選項 D，嗔。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">在警方強力增援下，混亂的場面才得以（　）住。</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，鎮', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">鎮</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，慎', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">慎</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，縝', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">縝</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，嗔', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">嗔</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s2_q9"></div>
+        </div>
+
+        <div class="q-card" id="card_s2_q10">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 10 題</span>
+              <span class="q-type-tag">短詞用字完全正確</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 10 題，短詞用字完全正確。下列哪一個詞語的用字「完全正確」？ 選項 A，有點腥羶。 選項 B，鎮怒不已。 選項 C，四季遞檀。 選項 D，擅長詞曲。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">下列哪一個詞語的用字「完全正確」？</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，有點腥羶', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">有點腥羶</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，鎮怒不已', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">鎮怒不已</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，四季遞檀', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">四季遞檀</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，擅長詞曲', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">擅長詞曲</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s2_q10"></div>
+        </div>
+
+        <div class="q-card" id="card_s2_q11">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 11 題</span>
+              <span class="q-type-tag">同字族情境選字</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 11 題，同字族情境選字。他憑著優異的創作才華，在歌，空格，占有一席之地。 選項 A，壇。 選項 B，氈。 選項 C，顫。 選項 D，擅。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">他憑著優異的創作才華，在歌（　）占有一席之地。</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，壇', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">壇</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，氈', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">氈</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，顫', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">顫</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，擅', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">擅</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s2_q11"></div>
+        </div>
+
+        <div class="q-card" id="card_s2_q12">
+          <div class="q-header">
+            <div class="q-num-wrap">
+              <span class="q-num-badge">第 12 題</span>
+              <span class="q-type-tag">同字族情境選字</span>
+            </div>
+            <button type="button" class="btn-speak-main" onclick="speakText('第 12 題，同字族情境選字。走進廟宇，神壇前燃著清雅的，空格，香，讓人心情平靜。 選項 A，嬗。 選項 B，羶。 選項 C，氈。 選項 D，檀。', this)">🔊 整題報讀</button>
+          </div>
+          <div class="q-stem">走進廟宇，神壇前燃著清雅的（　）香，讓人心情平靜。</div>
+          <div class="opts-list opts-grid-2">
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 A，嬗', this)" title="單獨聽選項 A">🔊</button>
+          <span class="opt-letter">(A)</span>
+          <span class="opt-text">嬗</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 B，羶', this)" title="單獨聽選項 B">🔊</button>
+          <span class="opt-letter">(B)</span>
+          <span class="opt-text">羶</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 C，氈', this)" title="單獨聽選項 C">🔊</button>
+          <span class="opt-letter">(C)</span>
+          <span class="opt-text">氈</span>
+        </div>
+
+        <div class="opt-row">
+          <button type="button" class="btn-speak-opt" onclick="speakText('選項 D，檀', this)" title="單獨聽選項 D">🔊</button>
+          <span class="opt-letter">(D)</span>
+          <span class="opt-text">檀</span>
+        </div></div>
+          <div class="teacher-ans-slot" data-qid="s2_q12"></div>
+        </div>
+    </section>
+  </main>
+
+  <!-- 🔑 對答案第一層密碼驗證視窗 -->
+  <div class="modal-backdrop" id="authModal" onclick="closeAuthModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3>🔑 開啟對答案模式</h3>
+      <p style="font-size:14pt; color:#475569;">請輸入第一層驗證碼以解鎖「逐題揭曉」與「全卷解答解析」：</p>
+      <input type="password" id="authPinInput" class="pin-input" placeholder="請輸入驗證碼..." autocomplete="off" onkeydown="if(event.key==='Enter') verifyTeacherPin()">
+      <div class="pin-msg" id="authPinMsg"></div>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button type="button" class="nav-btn primary" id="btnVerifySubmit" onclick="verifyTeacherPin()">確認解鎖</button>
+        <button type="button" class="nav-btn" onclick="closeAuthModal()">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔍 36pt 放大鏡視窗 -->
+  <div class="modal-backdrop" id="magModal" onclick="document.getElementById('magModal').classList.remove('open')">
+    <div class="modal-box" style="max-width:680px;" onclick="event.stopPropagation()">
+      <h3>🔍 放大檢視</h3>
+      <div id="magContent" style="font-size:36pt; font-weight:900; color:#0f172a; line-height:1.6; padding:18px 10px; word-break:break-word;"></div>
+      <div style="display:flex; gap:10px; justify-content:center; margin-top:10px;">
+        <button type="button" class="nav-btn primary" onclick="speakText(document.getElementById('magContent').innerText)">🔊 朗讀此段文字</button>
+        <button type="button" class="nav-btn" onclick="document.getElementById('magModal').classList.remove('open')">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MANAGEMENT_API_URL = "https://script.google.com/macros/s/AKfycbz55BvjA24C7uR5VN1oRvMGO9NvciNGBGIyrobwjHXhslDlZEMDCAnubqiNNvoBFWUemw/exec";
+    const SESSION_UNLOCK_KEY = "agy_audio_exam_teacher_unlocked_v1";
+    const ENCODED_ANSWERS = "eyJzMV9xMSI6eyJiYWRnZSI6IuKclO+4jyDmqJnmupbnrZTmoYjvvJooQykg44SV44Sjy4siLCJkZXRhaWwiOiLmraPnorrpgbjpoIUgKEMpIOOEleOEo8uL44CCIiwic3Bva2VuIjoi56ysIDEg6aGM5qiZ5rqW562U5qGI77ya6YG46aCFIEPvvIzjhJXjhKPLi+OAgiJ9LCJzMV9xMiI6eyJiYWRnZSI6IuKclO+4jyDmqJnmupbnrZTmoYjvvJooQykg44ST44Sjy4ciLCJkZXRhaWwiOiLmraPnorrpgbjpoIUgKEMpIOOEk+OEo8uH44CCIiwic3Bva2VuIjoi56ysIDIg6aGM5qiZ5rqW562U5qGI77ya6YG46aCFIEPvvIzjhJPjhKPLh+OAgiJ9LCJzMV9xMyI6eyJiYWRnZSI6IuKclO+4jyDmqJnmupbnrZTmoYjvvJooQykg44CM5aOH44CN5YmNIO+8jyDjgIzmqoDjgI3pppkiLCJkZXRhaWwiOiLmraPnorrpgbjpoIUgKEMpIOOAjOWjh+OAjeWJjSDvvI8g44CM5qqA44CN6aaZ44CCIiwic3Bva2VuIjoi56ysIDMg6aGM5qiZ5rqW562U5qGI77ya6YG46aCFIEPvvIzjgIzlo4fjgI3liY0g77yPIOOAjOaqgOOAjemmmeOAgiJ9LCJzMV9xNCI6eyJiYWRnZSI6IuKclO+4jyDmqJnmupbnrZTmoYjvvJooRCkg57idIiwiZGV0YWlsIjoi5q2j56K66YG46aCFIChEKSDnuJ3jgIIiLCJzcG9rZW4iOiLnrKwgNCDpoYzmqJnmupbnrZTmoYjvvJrpgbjpoIUgRO+8jOe4neOAgiJ9LCJzMV9xNSI6eyJiYWRnZSI6IuKclO+4jyDmqJnmupbnrZTmoYjvvJooQykg5rCIIiwiZGV0YWlsIjoi5q2j56K66YG46aCFIChDKSDmsIjjgIIiLCJzcG9rZW4iOiLnrKwgNSDpoYzmqJnmupbnrZTmoYjvvJrpgbjpoIUgQ++8jOawiOOAgiJ9LCJzMV9xNiI6eyJiYWRnZSI6IuKclO+4jyDmqJnmupbnrZTmoYjvvJooQykg5762IiwiZGV0YWlsIjoi5q2j56K66YG46aCFIChDKSDnvrbjgIIiLCJzcG9rZW4iOiLnrKwgNiDpoYzmqJnmupbnrZTmoYjvvJrpgbjpoIUgQ++8jOe+tuOAgiJ9LCJzMV9xNyI6eyJiYWRnZSI6IuKclO+4jyDmqJnmupbnrZTmoYjvvJooQSkg5qqAIiwiZGV0YWlsIjoi5q2j56K66YG46aCFIChBKSDmqoDjgIIiLCJzcG9rZW4iOiLnrKwgNyDpoYzmqJnmupbnrZTmoYjvvJrpgbjpoIUgQe+8jOaqgOOAgiJ9LCJzMV9xOCI6eyJiYWRnZSI6IuKclO+4jyDmqJnmupbnrZTmoYjvvJooQikg5ZeUIiwiZGV0YWlsIjoi5q2j56K66YG46aCFIChCKSDll5TjgIIiLCJzcG9rZW4iOiLnrKwgOCDpoYzmqJnmupbnrZTmoYjvvJrpgbjpoIUgQu+8jOWXlOOAgiJ9LCJzMV9xOSI6eyJiYWRnZSI6IuKclO+4jyDmqJnmupbnrZTmoYjvvJooQSkg44ST44Siy4sg77yPIOOEleOEosuLIiwiZGV0YWlsIjoi5q2j56K66YG46aCFIChBKSDjhJPjhKLLiyDvvI8g44SV44Siy4vjgIIiLCJzcG9rZW4iOiLnrKwgOSDpoYzmqJnmupbnrZTmoYjvvJrpgbjpoIUgQe+8jOOEk+OEosuLIO+8jyDjhJXjhKLLi+OAgiJ9LCJzMV9xMTAiOnsiYmFkZ2UiOiLinJTvuI8g5qiZ5rqW562U5qGI77yaKEMpIOaFjiIsImRldGFpbCI6Iuato+eiuumBuOmghSAoQykg5oWO44CCIiwic3Bva2VuIjoi56ysIDEwIOmhjOaomea6luetlOahiO+8mumBuOmghSBD77yM5oWO44CCIn0sInMyX3ExIjp7ImJhZGdlIjoi4pyU77iPIOaomea6luetlOahiO+8mihCKSDpoasiLCJkZXRhaWwiOiLmraPnorrpgbjpoIUgKEIpIOmhq+OAgiIsInNwb2tlbiI6IuesrCAxIOmhjOaomea6luetlOahiO+8mumBuOmghSBC77yM6aGr44CCIn0sInMyX3EyIjp7ImJhZGdlIjoi4pyU77iPIOaomea6luetlOahiO+8mihDKSDnpZ7lo4fmqoDpppkiLCJkZXRhaWwiOiLmraPnorrpgbjpoIUgKEMpIOelnuWjh+aqgOmmmeOAgiIsInNwb2tlbiI6IuesrCAyIOmhjOaomea6luetlOahiO+8mumBuOmghSBD77yM56We5aOH5qqA6aaZ44CCIn0sInMyX3EzIjp7ImJhZGdlIjoi4pyU77iPIOaomea6luetlOahiO+8mihCKSDnuJ0iLCJkZXRhaWwiOiLmraPnorrpgbjpoIUgKEIpIOe4neOAgiIsInNwb2tlbiI6IuesrCAzIOmhjOaomea6luetlOahiO+8mumBuOmghSBC77yM57id44CCIn0sInMyX3E0Ijp7ImJhZGdlIjoi4pyU77iPIOaomea6luetlOahiO+8mihCKSDmk4UiLCJkZXRhaWwiOiLmraPnorrpgbjpoIUgKEIpIOaTheOAgiIsInNwb2tlbiI6IuesrCA0IOmhjOaomea6luetlOahiO+8mumBuOmghSBC77yM5pOF44CCIn0sInMyX3E1Ijp7ImJhZGdlIjoi4pyU77iPIOaomea6luetlOahiO+8mihDKSDmsIgiLCJkZXRhaWwiOiLmraPnorrpgbjpoIUgKEMpIOawiOOAgiIsInNwb2tlbiI6IuesrCA1IOmhjOaomea6luetlOahiO+8mumBuOmghSBD77yM5rCI44CCIn0sInMyX3E2Ijp7ImJhZGdlIjoi4pyU77iPIOaomea6luetlOahiO+8mihDKSDlrJciLCJkZXRhaWwiOiLmraPnorrpgbjpoIUgKEMpIOWsl+OAgiIsInNwb2tlbiI6IuesrCA2IOmhjOaomea6luetlOahiO+8mumBuOmghSBD77yM5ayX44CCIn0sInMyX3E3Ijp7ImJhZGdlIjoi4pyU77iPIOaomea6luetlOahiO+8mihDKSDlpoLlnZDph53msIgiLCJkZXRhaWwiOiLmraPnorrpgbjpoIUgKEMpIOWmguWdkOmHneawiOOAgiIsInNwb2tlbiI6IuesrCA3IOmhjOaomea6luetlOahiO+8mumBuOmghSBD77yM5aaC5Z2Q6Yed5rCI44CCIn0sInMyX3E4Ijp7ImJhZGdlIjoi4pyU77iPIOaomea6luetlOahiO+8mihBKSDpjq4iLCJkZXRhaWwiOiLmraPnorrpgbjpoIUgKEEpIOmOruOAgiIsInNwb2tlbiI6IuesrCA4IOmhjOaomea6luetlOahiO+8mumBuOmghSBB77yM6Y6u44CCIn0sInMyX3E5Ijp7ImJhZGdlIjoi4pyU77iPIOaomea6luetlOahiO+8mihBKSDpjq4iLCJkZXRhaWwiOiLmraPnorrpgbjpoIUgKEEpIOmOruOAgiIsInNwb2tlbiI6IuesrCA5IOmhjOaomea6luetlOahiO+8mumBuOmghSBB77yM6Y6u44CCIn0sInMyX3ExMCI6eyJiYWRnZSI6IuKclO+4jyDmqJnmupbnrZTmoYjvvJooRCkg5pOF6ZW36Kme5puyIiwiZGV0YWlsIjoi5q2j56K66YG46aCFIChEKSDmk4XplbfoqZ7mm7LjgIIiLCJzcG9rZW4iOiLnrKwgMTAg6aGM5qiZ5rqW562U5qGI77ya6YG46aCFIETvvIzmk4XplbfoqZ7mm7LjgIIifSwiczJfcTExIjp7ImJhZGdlIjoi4pyU77iPIOaomea6luetlOahiO+8mihBKSDlo4ciLCJkZXRhaWwiOiLmraPnorrpgbjpoIUgKEEpIOWjh+OAgiIsInNwb2tlbiI6IuesrCAxMSDpoYzmqJnmupbnrZTmoYjvvJrpgbjpoIUgQe+8jOWjh+OAgiJ9LCJzMl9xMTIiOnsiYmFkZ2UiOiLinJTvuI8g5qiZ5rqW562U5qGI77yaKEQpIOaqgCIsImRldGFpbCI6Iuato+eiuumBuOmghSAoRCkg5qqA44CCIiwic3Bva2VuIjoi56ysIDEyIOmhjOaomea6luetlOahiO+8mumBuOmghSBE77yM5qqA44CCIn19";
+
+    let speechRate = 0.88;
+    let activeSpeakBtn = null;
+    let isUnlocked = (sessionStorage.getItem(SESSION_UNLOCK_KEY) === "1" || sessionStorage.getItem("l9_teacher_check_mode") === "true");
+    let decodedAnswersCache = null;
+    let allAnswersExpanded = false;
+    const revealedSet = new Set();
+
+    function getAnswersData() {
+      if (!decodedAnswersCache) {
+        const bin = atob(ENCODED_ANSWERS);
+        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+        const jsonStr = new TextDecoder("utf-8").decode(bytes);
+        decodedAnswersCache = JSON.parse(jsonStr);
+      }
+      return decodedAnswersCache;
+    }
+
+    function escH(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // ─── Speech Synthesis ───
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (activeSpeakBtn) {
+        activeSpeakBtn.classList.remove('speaking');
+        activeSpeakBtn = null;
+      }
+    }
+
+    function speakText(text, btnEl) {
+      if (!('speechSynthesis' in window)) {
+        alert('您的瀏覽器不支援語音報讀功能，建議使用 Chrome、Edge 或 Safari 開啟。');
+        return;
+      }
+      if (btnEl && activeSpeakBtn === btnEl && window.speechSynthesis.speaking) {
+        stopSpeech();
+        return;
+      }
+      stopSpeech();
+      const u = new SpeechSynthesisUtterance(String(text || ''));
+      u.lang = 'zh-TW';
+      u.rate = speechRate;
+      if (btnEl) {
+        activeSpeakBtn = btnEl;
+        btnEl.classList.add('speaking');
+      }
+      u.onend = () => {
+        if (btnEl) btnEl.classList.remove('speaking');
+        if (activeSpeakBtn === btnEl) activeSpeakBtn = null;
+      };
+      u.onerror = () => {
+        if (btnEl) btnEl.classList.remove('speaking');
+        if (activeSpeakBtn === btnEl) activeSpeakBtn = null;
+      };
+      window.speechSynthesis.speak(u);
+    }
+
+    function cycleRate(btn) {
+      if (speechRate === 0.88) {
+        speechRate = 0.72;
+        btn.textContent = '🐢 語速：慢速';
+      } else if (speechRate === 0.72) {
+        speechRate = 1.02;
+        btn.textContent = '🐇 語速：稍快';
+      } else {
+        speechRate = 0.88;
+        btn.textContent = '🐢 語速：標準';
+      }
+    }
+
+    // ─── Top Bar & Font Controls ───
+    function toggleTopBar() {
+      const bar = document.getElementById('mainTopBar');
+      const pill = document.getElementById('topBarExpandPill');
+      const collapsed = bar.classList.toggle('collapsed');
+      pill.style.display = collapsed ? 'block' : 'none';
+    }
+
+    function toggleLargeFont() {
+      document.body.classList.toggle('large-font');
+      setTimeout(resizePenCanvas, 100);
+    }
+
+    function scrollToTopSmooth() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ─── Teacher Key Verification & Dual Answer Modes (逐題揭曉 + 全卷展開) ───
+    function handleKeyButtonClick() {
+      if (isUnlocked) {
+        // Lock back to pure student mode
+        isUnlocked = false;
+        allAnswersExpanded = false;
+        revealedSet.clear();
+        sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+        renderAnswerSlots();
+        return;
+      }
+      const modal = document.getElementById('authModal');
+      const input = document.getElementById('authPinInput');
+      const msg = document.getElementById('authPinMsg');
+      msg.textContent = '';
+      input.value = '';
+      modal.classList.add('open');
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.remove('open');
+    }
+
+    async function verifyTeacherPin() {
+      const input = document.getElementById('authPinInput');
+      const msg = document.getElementById('authPinMsg');
+      const btn = document.getElementById('btnVerifySubmit');
+      const pin = (input.value || '').trim();
+      if (!pin) {
+        msg.style.color = '#dc2626';
+        msg.textContent = '⚠️ 請先輸入驗證碼！';
+        return;
+      }
+      msg.style.color = '#0284c7';
+      msg.textContent = '⏳ 正在連線驗證第一層密碼...';
+      btn.disabled = true;
+      try {
+        const resp = await fetch(MANAGEMENT_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'verifyLevel1', password: pin })
+        });
+        const res = await resp.json();
+        btn.disabled = false;
+        if (res && res.status === 'success' && res.verified) {
+          isUnlocked = true;
+          sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');
+          closeAuthModal();
+          renderAnswerSlots();
+        } else {
+          msg.style.color = '#dc2626';
+          msg.textContent = (res && res.message) ? ('❌ ' + res.message) : '❌ 驗證碼錯誤，請重新確認！';
+        }
+      } catch (err) {
+        btn.disabled = false;
+        msg.style.color = '#dc2626';
+        msg.textContent = '❌ 網路連線失敗，請檢查網路狀態後再試。';
+      }
+    }
+
+    function toggleSingleAnswer(qid) {
+      if (!isUnlocked) return;
+      if (revealedSet.has(qid)) revealedSet.delete(qid);
+      else revealedSet.add(qid);
+      renderSingleSlot(qid);
+      syncShowAllBtnLabel();
+    }
+
+    function toggleShowAllAnswers() {
+      if (!isUnlocked) return;
+      const slots = document.querySelectorAll('.teacher-ans-slot');
+      allAnswersExpanded = !allAnswersExpanded;
+      slots.forEach(s => {
+        const qid = s.getAttribute('data-qid');
+        if (allAnswersExpanded) revealedSet.add(qid);
+        else revealedSet.delete(qid);
+      });
+      renderAnswerSlots();
+    }
+
+    function syncShowAllBtnLabel() {
+      const btnAll = document.getElementById('btnShowAllAns');
+      const totalSlots = document.querySelectorAll('.teacher-ans-slot').length;
+      allAnswersExpanded = (totalSlots > 0 && revealedSet.size === totalSlots);
+      if (btnAll) {
+        btnAll.textContent = allAnswersExpanded ? '🙈 全卷收合解答' : '👁️ 全卷顯示解答';
+      }
+    }
+
+    function renderSingleSlot(qid) {
+      const slot = document.querySelector('.teacher-ans-slot[data-qid="' + qid + '"]');
+      if (!slot) return;
+      if (!isUnlocked) {
+        slot.innerHTML = '';
+        return;
+      }
+      const data = getAnswersData()[qid];
+      if (!data) return;
+      const isOpen = revealedSet.has(qid);
+      let detailBlock = '';
+      if (isOpen) {
+        const kwLine = data.keywords ? '<div class="ans-meta-line"><strong>🎯 題目關鍵字：</strong>' + escH(data.keywords) + '</div>' : '';
+        const stLine = data.strategy ? '<div class="ans-meta-line"><strong>🔍 判定與排除策略：</strong>' + escH(data.strategy) + '</div>' : '';
+        const dtLine = data.detail ? '<div class="ans-meta-line"><strong>📖 詳細解析：</strong>' + escH(data.detail) + '</div>' : '';
+        detailBlock =
+          '<div class="ans-detail-card">' +
+            '<div class="ans-badge-line">' +
+              '<span>' + escH(data.badge) + '</span>' +
+              '<button type="button" class="btn-speak-sub" data-spoken="' + escH(data.spoken) + '" onclick="speakText(this.getAttribute(\'data-spoken\'), this)">🔊 聽解答</button>' +
+            '</div>' +
+            kwLine + stLine + dtLine +
+          '</div>';
+      }
+      slot.innerHTML =
+        '<div class="ans-toggle-wrap">' +
+          '<button type="button" class="btn-reveal-single" onclick="toggleSingleAnswer(\'' + qid + '\')">' +
+            (isOpen ? '🔼 隱藏本題解答' : '💡 看本題解答') +
+          '</button>' +
+          detailBlock +
+        '</div>';
+    }
+
+    function renderAnswerSlots() {
+      const btnKey = document.getElementById('btnTeacherKey');
+      const btnAll = document.getElementById('btnShowAllAns');
+      const quickStrip = document.getElementById('teacherQuickKeyBanner');
+
+      if (isUnlocked) {
+        btnKey.classList.add('unlocked');
+        btnKey.textContent = '🔒 結束對答案';
+        btnAll.style.display = 'inline-flex';
+        syncShowAllBtnLabel();
+        if (quickStrip) {
+          const sum = getAnswersData()['__SUMMARY__'];
+          if (sum && allAnswersExpanded) {
+            quickStrip.style.display = 'block';
+            quickStrip.innerHTML = '<div>📋 <strong>全卷快速對照解答：</strong>' + escH(sum.quickKeyList) + '</div>' +
+              '<div style="font-size:13.5pt; font-weight:normal; margin-top:4px;">' + escH(sum.note) + '</div>';
+          } else {
+            quickStrip.style.display = 'none';
+          }
+        }
+      } else {
+        btnKey.classList.remove('unlocked');
+        btnKey.textContent = '🔑 對答案';
+        btnAll.style.display = 'none';
+        if (quickStrip) {
+          quickStrip.style.display = 'none';
+          quickStrip.innerHTML = '';
+        }
+      }
+
+      document.querySelectorAll('.teacher-ans-slot').forEach(s => {
+        renderSingleSlot(s.getAttribute('data-qid'));
+      });
+      setTimeout(resizePenCanvas, 80);
+    }
+
+    // ─── Right Floating Toolbar Helpers ───
+    function getSelectedTextClean() {
+      const sel = window.getSelection();
+      return sel ? sel.toString().trim() : '';
+    }
+
+    function speakSelection() {
+      const txt = getSelectedTextClean();
+      if (!txt) {
+        speakText('請先在畫面上反白選取想要朗讀的文字，或直接點擊各題的報讀按鈕。');
+        return;
+      }
+      speakText(txt);
+    }
+
+    function highlightSelection() {
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+      const range = sel.getRangeAt(0);
+      const mark = document.createElement('mark');
+      mark.className = 'user-highlight';
+      try {
+        range.surroundContents(mark);
+        sel.removeAllRanges();
+      } catch (e) {
+        const frag = range.extractContents();
+        mark.appendChild(frag);
+        range.insertNode(mark);
+        sel.removeAllRanges();
+      }
+    }
+
+    function colorSelection(colorHex) {
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+      const range = sel.getRangeAt(0);
+      const span = document.createElement('span');
+      span.style.color = colorHex;
+      span.style.fontWeight = '900';
+      try {
+        range.surroundContents(span);
+        sel.removeAllRanges();
+      } catch (e) {
+        const frag = range.extractContents();
+        span.appendChild(frag);
+        range.insertNode(span);
+        sel.removeAllRanges();
+      }
+    }
+
+    function magnifySelection() {
+      const txt = getSelectedTextClean();
+      if (!txt) {
+        speakText('請先反白選取要放大的字詞，再點選放大鏡。');
+        return;
+      }
+      document.getElementById('magContent').textContent = txt;
+      document.getElementById('magModal').classList.add('open');
+    }
+
+    // ─── Full-Page Transparent Pen Canvas ───
+    const penCanvas = document.getElementById('penOverlayCanvas');
+    const penCtx = penCanvas.getContext('2d');
+    let penEnabled = false;
+    let isDrawing = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    function resizePenCanvas() {
+      const docW = Math.max(document.documentElement.scrollWidth, window.innerWidth);
+      const docH = Math.max(document.documentElement.scrollHeight, window.innerHeight);
+      if (penCanvas.width === docW && penCanvas.height === docH) return;
+      const snapshot = penCanvas.toDataURL();
+      penCanvas.width = docW;
+      penCanvas.height = docH;
+      const img = new Image();
+      img.onload = () => penCtx.drawImage(img, 0, 0);
+      img.src = snapshot;
+    }
+
+    function togglePenTool() {
+      penEnabled = !penEnabled;
+      resizePenCanvas();
+      penCanvas.classList.toggle('drawing', penEnabled);
+      document.getElementById('btnPenTool').classList.toggle('active', penEnabled);
+    }
+
+    function clearPenCanvas() {
+      penCtx.clearRect(0, 0, penCanvas.width, penCanvas.height);
+    }
+
+    function getCanvasPos(e) {
+      const rect = penCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    penCanvas.addEventListener('pointerdown', (e) => {
+      if (!penEnabled) return;
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      lastX = pos.x;
+      lastY = pos.y;
+    });
+    penCanvas.addEventListener('pointermove', (e) => {
+      if (!penEnabled || !isDrawing) return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      penCtx.strokeStyle = 'rgba(220, 38, 38, 0.85)';
+      penCtx.lineWidth = 3.5;
+      penCtx.lineCap = 'round';
+      penCtx.beginPath();
+      penCtx.moveTo(lastX, lastY);
+      penCtx.lineTo(pos.x, pos.y);
+      penCtx.stroke();
+      lastX = pos.x;
+      lastY = pos.y;
+    });
+    window.addEventListener('pointerup', () => { isDrawing = false; });
+    window.addEventListener('resize', resizePenCanvas);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAnswerSlots();
+      setTimeout(resizePenCanvas, 150);
+    });
+  </script>
+</body>
+</html>
