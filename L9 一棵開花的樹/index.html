@@ -6079,7 +6079,7 @@ const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbz55BvjA24C7uR5
     str = str.replace(/歲月不待人/g, '歲月鯱帶人');
 
     // 【1. 羽「翮」念羽隔】
-    str = str.replace(/席慕蓉/g, '席木容').replace(/朝暾/g, '招吞').replace(/開闔/g, '開合').replace(/跌宕/g, '蝶當').replace(/祝禱/g, '祝島').replace(/視若無睹/g, '視若無賭');
+    str = str.replace(/席慕蓉/g, '席木容').replace(/朝暾/g, '招吞').replace(/開闔/g, '開合').replace(/跌宕/g, '蝶盪').replace(/祝禱/g, '祝島').replace(/視若無睹/g, '視若無賭').replace(/長在/g, '掌在').replace(/顫/g, '站');
     str = str.replace(/羽[「『]?翮[」』]?/g, '羽隔');
     str = str.replace(/翮/g, '隔');
 
@@ -6407,14 +6407,14 @@ const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbz55BvjA24C7uR5
           // 特教音準同音字校正，確保 TTS 發音與拼音 100% 正確
           if (ch.c === '暾') charWord = '吞';
           if (ch.c === '闔') charWord = '合';
-          if (ch.c === '宕') charWord = '當';
+          if (ch.c === '宕') charWord = '盪';
           if (ch.c === '禱') charWord = '島';
           if (ch.c === '睹') charWord = '賭';
           if (ch.c === '顫') charWord = '站';
           return `${ch.m} ${toneText} ${charWord}`;
         });
         let spokenWord = item.word;
-        spokenWord = spokenWord.replace(/席慕蓉/g, '席木容').replace(/朝暾/g, '招吞').replace(/開闔/g, '開合').replace(/跌宕/g, '蝶當').replace(/祝禱/g, '祝島').replace(/視若無睹/g, '視若無賭');
+        spokenWord = spokenWord.replace(/席慕蓉/g, '席木容').replace(/朝暾/g, '招吞').replace(/開闔/g, '開合').replace(/跌宕/g, '蝶盪').replace(/祝禱/g, '祝島').replace(/視若無睹/g, '視若無賭').replace(/長在/g, '掌在').replace(/顫/g, '站');
         
         
         
@@ -6422,7 +6422,7 @@ const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbz55BvjA24C7uR5
         return `${spokenWord}。${parts.join('，')}。`;
       }
       let spokenWord = item.word;
-      spokenWord = spokenWord.replace(/席慕蓉/g, '席木容').replace(/朝暾/g, '招吞').replace(/開闔/g, '開合').replace(/跌宕/g, '蝶當').replace(/祝禱/g, '祝島').replace(/視若無睹/g, '視若無賭');
+      spokenWord = spokenWord.replace(/席慕蓉/g, '席木容').replace(/朝暾/g, '招吞').replace(/開闔/g, '開合').replace(/跌宕/g, '蝶盪').replace(/祝禱/g, '祝島').replace(/視若無睹/g, '視若無賭').replace(/長在/g, '掌在').replace(/顫/g, '站');
       
       
       
